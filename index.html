@@ -176,6 +176,49 @@ main.container { padding-block: 32px 55px; }
   .picker-footer .btn { flex: 1; }
 }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .assignment-tile, .option { transition: none; } }
+
+
+/* Refined, restrained kesariya theme. Make every selected name easier to scan. */
+body{background:linear-gradient(180deg,#fbf8f3 0,#f7f4ef 420px,#faf8f4 100%)}
+.topbar{box-shadow:0 2px 12px rgba(80,55,38,.025)}
+.topbar-inner{min-height:92px;padding-block:18px}
+.brand-mark{background:#f9ebe0;color:#a65838;border:1px solid #f0ddcc;border-radius:14px}
+.brand h1{letter-spacing:0;font-size:clamp(21px,2.4vw,27px)}
+.btn{border-radius:10px;min-height:44px}
+.top-actions #imageBtn{border-color:#e7c7b5;background:#fff7f0;color:#8b432c}
+.top-actions #imageBtn:hover{background:#fbe9dc;border-color:#c99b80}
+main.container{padding-top:28px}
+.section-intro{margin-bottom:18px}
+.section-intro p{font-size:13px}
+.overview{gap:10px;font-size:13px}
+.overview>span:not(.dot){background:#fff;border:1px solid #eddfd3;border-radius:9px;padding:6px 11px}
+.overview .dot{display:none}
+.cards{gap:15px}
+.card{border-radius:17px;padding:18px;box-shadow:0 6px 20px rgba(73,46,29,.026)}
+.card-header{border-bottom:1px solid #f1e7de;padding-bottom:12px;margin-bottom:12px}
+.card-index{background:#fbede3;border:1px solid #f1dfd1}
+.card-name{font-size:19px}
+.assignment-tile{border-color:#e9ded4;border-radius:11px;padding:12px 14px;background:#fffefd}
+.assignment-tile.has-selection{background:#fffcf8;border-color:#dfc5b0}
+.assignment-tile:hover{border-color:#c69a80;background:#fff9f3;box-shadow:0 4px 14px rgba(125,64,39,.035)}
+.tile-icon{width:32px;height:32px;background:#f8ede4;color:#a65838}
+.tile-title{font-size:15px}
+.tile-count{background:#f8ebdf;color:#9d5336;padding:4px 9px}
+.tile-preview{padding:7px 0 0 42px;white-space:normal;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;font-size:13px;line-height:1.58;min-height:26px}
+.assignment-tile.has-selection .tile-preview{color:#57483e}
+.card-notes{margin-top:11px}
+.card-notes textarea{min-height:34px}
+@media(max-width:600px){
+ .topbar-inner{padding-block:16px}
+ .overview{margin-top:12px}
+ .overview>span:not(.dot){padding:5px 8px}
+ .card{padding:14px}
+ .card-header{margin-bottom:10px}
+ .assignment-tile{padding:12px}
+ .tile-preview{padding-left:42px;font-size:12px}
+ .top-actions .btn{font-size:13px;min-height:46px}
+}
+
 </style>
 </head>
 <body>
@@ -188,7 +231,7 @@ main.container { padding-block: 32px 55px; }
       <div><h1>સંત વિચરણ આયોજન</h1><p>ગામડાં અને સંતોની વિભાગવાર ફાળવણી</p></div>
     </div>
     <div class="top-actions">
-      <button class="btn" id="pdfBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4.5 17.5v3h15v-3"/></svg>PDF બનાવો</button>
+      <button class="btn" id="imageBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4.5 17.5v3h15v-3"/></svg>ફોટો ડાઉનલોડ</button>
       <button class="btn primary" id="addBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>નવો વિભાગ</button>
     </div>
   </div>
@@ -254,7 +297,7 @@ const icons={
  note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v12l-4 4H4V4.5Z"/><path d="M7.5 9h9M7.5 13h7"/></svg>'
 };
 function element(tag,cls,text) {const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
-function initial(){return {sections:Array.from({length:5},(_,i)=>({id:'d'+(i+1),name:'વિભાગ '+(i+1),notes:''})),assignments:{villages:{},saints:{}}};}
+function initial(){return {sections:Array.from({length:5},(_,i)=>({id:'d'+(i+1),name:'વિભાગ '+gu(i+1),notes:''})),assignments:{villages:{},saints:{}}};}
 function validLoaded(s){
  if(!s||!Array.isArray(s.sections)||s.sections.length>100||!s.assignments||typeof s.assignments!=='object')return false;
  const ids=new Set();for(const section of s.sections){if(!section||typeof section.id!=='string'||typeof section.name!=='string'||ids.has(section.id))return false;ids.add(section.id);}
@@ -294,7 +337,7 @@ function render(){
    line.append(element('span','tile-count',gu(names.length)+' પસંદ'));
    const arrow=element('span','tile-chevron');arrow.innerHTML=icons.chevron;arrow.setAttribute('aria-hidden','true');line.append(arrow);
    tile.append(line);
-   const preview=names.length?(names.slice(0,2).join(' · ')+(names.length>2?'  +'+gu(names.length-2):'')):'પસંદ કરવા ક્લિક કરો';
+   const preview=names.length?names.join(' · '):'પસંદ કરવા ક્લિક કરો';
    tile.append(element('span','tile-preview',preview));
    tile.addEventListener('click',()=>openPicker(section.id,type));tiles.append(tile);
   }
@@ -405,83 +448,178 @@ function savePicker(){
  for(const name of selected)map[name]=sectionId;
  save();closePicker();render();
 }
-function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
-function printAssignedPdf(){
+/* Native Canvas export: sharp Gujarati text, flexible height, no PDF or external screenshot library. */
+const PHOTO_W=1100;
+const PHOTO_PAD=46;
+const PHOTO_FONT='"Bhujmandir Hari","Noto Sans Gujarati","Nirmala UI","Shruti",sans-serif';
+const PHOTO_COLOR={page:'#f8f5ef',card:'#ffffff',ink:'#302c29',muted:'#87796e',accent:'#a45c3e',accentDark:'#80432e',soft:'#f9ece2',line:'#e8dace',number:'#a76649'};
+function photoFont(size,weight=400){return `${weight} ${size}px ${PHOTO_FONT}`;}
+function photoRounded(ctx,x,y,w,h,r,color){
+ ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+}
+function photoLine(ctx,x1,y1,x2,y2,color=PHOTO_COLOR.line,width=1){
+ ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+}
+function photoWrap(ctx,value,maxWidth){
+ const output=[];
+ const string=String(value??'');
+ for(const paragraph of string.replace(/\r/g,'').split('\n')){
+  if(!paragraph.trim()){output.push('');continue;}
+  let line='';
+  const words=paragraph.trim().split(/\s+/);
+  for(const word of words){
+   const candidate=line?line+' '+word:word;
+   if(ctx.measureText(candidate).width<=maxWidth){line=candidate;continue;}
+   if(line){output.push(line);line='';}
+   if(ctx.measureText(word).width<=maxWidth){line=word;continue;}
+   // Extremely long individual words: break at Gujarati grapheme boundaries.
+   const parts=(typeof Intl.Segmenter==='function')
+    ?Array.from(new Intl.Segmenter('gu',{granularity:'grapheme'}).segment(word),p=>p.segment)
+    :Array.from(word);
+   for(const part of parts){
+    if(line&&ctx.measureText(line+part).width>maxWidth){output.push(line);line='';}
+    line+=part;
+   }
+  }
+  if(line)output.push(line);
+ }
+ return output.length?output:[''];
+}
+function photoItems(ctx,names,width){
+ ctx.font=photoFont(27);
+ const entries=names.map((name,i)=>({serial:gu(i+1)+'.',lines:photoWrap(ctx,name,width-45)}));
+ const heights=entries.map(item=>Math.max(40,item.lines.length*37+5));
+ return {entries,heights,height:heights.reduce((sum,n)=>sum+n,0)};
+}
+function photoBuildLayout(ctx){
+ const cardX=PHOTO_PAD,cardW=PHOTO_W-PHOTO_PAD*2;
  const rows=state.sections.map((section,index)=>({section,index,v:selectedFor('villages',section.id),s:selectedFor('saints',section.id)}))
   .filter(row=>row.v.length||row.s.length);
- if(!rows.length){alert('PDF બનાવવા પહેલાં કોઈ વિભાગમાં ગામડાં અથવા સંતો પસંદ કરો.');return;}
- const totalV=rows.reduce((sum,row)=>sum+row.v.length,0),totalS=rows.reduce((sum,row)=>sum+row.s.length,0);
- const numList=items=>items.length?`<ol>${items.map((name,i)=>`<li><span class="serial">${gu(i+1)}.</span><span class="entry">${escapeHtml(name)}</span></li>`).join('')}</ol>`:'<p class="no-entry">—</p>';
- const report=rows.map(({section,index,v,s})=>`<section class="division">
-  <header class="division-head"><span class="division-index">${gu(index+1)}</span><h2>${escapeHtml(section.name)}</h2><span class="division-total">${gu(v.length)} ગામડાં · ${gu(s.length)} સંતો</span></header>
-  <div class="division-columns${!v.length||!s.length?' one-side':''}">
-   ${v.length?`<div class="division-part"><h3>ગામડાં</h3>${numList(v)}</div>`:''}
-   ${s.length?`<div class="division-part"><h3>સંતો</h3>${numList(s)}</div>`:''}
-  </div>
-  ${section.notes?.trim()?`<p class="division-note"><strong>નોંધ :</strong> ${escapeHtml(section.notes)}</p>`:''}
- </section>`).join('');
- const repoFont='https://raw.githubusercontent.com/SwamiNilkanthjivandasji/gaam-vicharan-vibhag/main/fonts/';
- let localFont=repoFont;try{localFont=new URL('fonts/',document.baseURI).href;}catch(error){}
- // Browser printing uses the same Gujarati typefaces as the app, not tiny raster text.
- const html=`<!doctype html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>સંત વિચરણ — વિભાગવાર આયોજન</title>
- <style>
- @font-face{font-family:Bhujmandir;src:url('${localFont}Bhujmandir-Hari.ttf') format('truetype'),url('${repoFont}Bhujmandir-Hari.ttf') format('truetype');font-style:normal;font-weight:400 600;font-display:swap}
- @font-face{font-family:Bhujmandir;src:url('${localFont}Bhujmandir-Hari-B.ttf') format('truetype'),url('${repoFont}Bhujmandir-Hari-B.ttf') format('truetype');font-style:normal;font-weight:700 900;font-display:swap}
- @page{size:A4 portrait;margin:9mm 10mm}
- :root{--ink:#302b26;--warm:#a45c3b;--border:#e9d8c9;--font:Bhujmandir,'Noto Sans Gujarati','Nirmala UI','Shruti',sans-serif}
- *{box-sizing:border-box}
- body{margin:0;background:#f7f1e9;color:var(--ink);font:16px/1.54 var(--font);-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .report{max-width:850px;margin:0 auto;padding:24px 26px 30px;background:white}
- .toolbar{display:flex;justify-content:center;align-items:center;gap:12px;padding:12px;background:#f9f0e7;border:1px solid var(--border);border-radius:10px;margin-bottom:19px}
- .toolbar button{background:#a95c3b;color:white;border:0;border-radius:8px;padding:10px 19px;font:700 15px var(--font);cursor:pointer}
- .toolbar span{font-size:12px;color:#806b5b}
- .report-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:2px solid #b56d4b;padding-bottom:11px;margin-bottom:2px}
- .report-head h1{margin:0;font-size:23px;font-weight:800;line-height:1.5}
- .report-head .sub{margin:1px 0 0;font-size:13px;color:#826e5d}
- .report-stats{font-size:12.5px;color:#8a6a52;text-align:right;white-space:nowrap;padding-bottom:3px}
- .division{margin:0;padding:7px 0 6px;border-bottom:1px solid var(--border);break-inside:auto;page-break-inside:auto}
- .division:last-child{border-bottom:0}
- .division-head{display:flex;align-items:center;gap:9px;margin:0 0 5px;break-after:avoid;page-break-after:avoid}
- .division-index{display:inline-grid;place-items:center;flex:0 0 auto;min-width:30px;height:30px;border-radius:7px;background:#f8ede5;color:#a35435;font-size:14px;font-weight:800}
- .division h2{flex:1;margin:0;font-size:19px;font-weight:800;line-height:1.4}
- .division-total{color:#917865;font-size:12px;white-space:nowrap}
- .division-columns{display:grid;grid-template-columns:minmax(0, 36fr) minmax(0, 64fr);gap:16px;align-items:start}
- .division-columns.one-side{display:block}
- .division-part{min-width:0;break-inside:auto}
- .division-part+ .division-part{border-left:1px solid #f1e4d9;padding-left:12px}
- .division-columns.one-side .division-part{border-left:0;padding-left:0}
- .division-part h3{font-size:15.5px;color:#a05b3e;margin:0 0 4px;font-weight:800;break-after:avoid}
- ol{margin:0;padding:0;list-style:none}
- li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:3px;margin:0 0 0;font-size:16.3px;line-height:1.38;break-inside:avoid;page-break-inside:avoid}
- .serial{font-size:13px;color:#a26e52;text-align:left;padding-top:2px}
- .entry{overflow-wrap:anywhere}
- .no-entry{color:#9b8878;margin:0}
- .division-note{white-space:pre-wrap;font-size:13.5px;line-height:1.5;margin:9px 0 0;color:#655447}
- .division-note strong{color:#a45c3b}
- @media print {
-  html,body{background:#fff!important;width:auto!important}
-  .report{width:100%;max-width:none;margin:0;padding:0;background:#fff}
-  .toolbar{display:none!important}
-  .division{orphans:2;widows:2}
+ let y=232;
+ const cards=[];
+ for(const row of rows){
+  const twoColumns=row.v.length>0&&row.s.length>0;
+  const innerX=cardX+26,innerW=cardW-52;
+  const villageWidth=twoColumns?Math.floor(innerW*.415):innerW;
+  const saintWidth=twoColumns?innerW-villageWidth-24:innerW;
+  const villageX=innerX;
+  const saintX=twoColumns?innerX+villageWidth+24:innerX;
+  ctx.font=photoFont(31,700);
+  const heading=photoWrap(ctx,row.section.name,cardW-91-245);
+  const headH=Math.max(81,26+heading.length*39+20);
+  const left=photoItems(ctx,row.v,villageWidth);
+  const right=photoItems(ctx,row.s,saintWidth);
+  const listHeight=Math.max(row.v.length?left.height:0,row.s.length?right.height:0);
+  const bodyH=20+34+10+listHeight+23;
+  const noteText=(row.section.notes||'').trim();
+  let noteLines=[];let noteH=0;
+  if(noteText){ctx.font=photoFont(21);noteLines=photoWrap(ctx,'નોંધ : '+noteText,innerW-34);noteH=18+noteLines.length*31+22;}
+  const h=headH+bodyH+noteH;
+  cards.push({...row,x:cardX,y,w:cardW,h,innerX,innerW,headH,villageX,villageWidth,saintX,saintWidth,twoColumns,left,right,noteLines,noteH,heading});
+  y+=h+17;
  }
- @media screen and (max-width:580px){
-  body{font-size:16px}.report{padding:15px}
-  .toolbar{display:block;text-align:center}.toolbar span{display:block;margin-top:8px}
-  .report-head{display:block}.report-stats{text-align:left;margin-top:6px}
-  .division-columns{display:block}.division-part+.division-part{margin-top:12px;padding:11px 0 0;border-left:0;border-top:1px solid #f1e4d9}
-  .division-total{display:none}
+ return {rows,cards,height:Math.ceil(y+40),totalV:rows.reduce((s,r)=>s+r.v.length,0),totalS:rows.reduce((s,r)=>s+r.s.length,0)};
+}
+function drawPhotoList(ctx,items,x,y){
+ let yy=y;
+ for(let i=0;i<items.entries.length;i++){
+  const item=items.entries[i];
+  ctx.font=photoFont(20,700);ctx.fillStyle=PHOTO_COLOR.number;ctx.fillText(item.serial,x,yy+5);
+  ctx.font=photoFont(27);ctx.fillStyle=PHOTO_COLOR.ink;
+  item.lines.forEach((line,j)=>ctx.fillText(line,x+43,yy+j*37));
+  yy+=items.heights[i];
  }
- </style></head><body><main class="report">
- <div class="toolbar"><button type="button" id="doPrint">PDF તરીકે સાચવો</button><span>પ્રિન્ટમાં “Save as PDF” પસંદ કરો.</span></div>
- <header class="report-head"><div><h1>સંત વિચરણ — વિભાગવાર આયોજન</h1><p class="sub">ગામડાં અને સંતોની ફાળવણી</p></div><div class="report-stats">${gu(rows.length)} વિભાગ · ${gu(totalV)} ગામડાં · ${gu(totalS)} સંતો</div></header>
- ${report}</main><script>
-  document.getElementById('doPrint').addEventListener('click',async()=>{await document.fonts.ready;window.print()});
- <\/script></body></html>`;
- const popup=window.open('','_blank');if(!popup){alert('PDF બનાવવાનું પાનું ખોલવા માટે pop-up મંજૂર કરો.');return;}
- popup.document.open();popup.document.write(html);popup.document.close();popup.focus();
+}
+function drawPhoto(ctx,layout){
+ const {cards,rows,totalV,totalS}=layout;
+ ctx.fillStyle=PHOTO_COLOR.page;ctx.fillRect(0,0,PHOTO_W,layout.height);
+ const w=PHOTO_W-PHOTO_PAD*2;
+ // Restrained title panel; a report-style image rather than a tiny screenshot.
+ photoRounded(ctx,PHOTO_PAD,40,w,164,20,PHOTO_COLOR.card);
+ photoRounded(ctx,PHOTO_PAD,40,7,164,[20,0,0,20],PHOTO_COLOR.accent);
+ ctx.fillStyle=PHOTO_COLOR.accent;ctx.font=photoFont(19,700);
+ ctx.fillText('વિચરણ આયોજન',PHOTO_PAD+31,60);
+ ctx.fillStyle=PHOTO_COLOR.ink;ctx.font=photoFont(39,700);
+ ctx.fillText('સંત વિચરણ વિભાગો',PHOTO_PAD+31,88);
+ ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(21);
+ ctx.fillText('ગામડાં અને સંતોની વિભાગવાર ફાળવણી',PHOTO_PAD+31,150);
+ // Compact facts, aligned to the upper-right of the heading.
+ const badgeX=PHOTO_W-PHOTO_PAD-286;
+ photoRounded(ctx,badgeX,82,262,76,12,'#fbf0e7');
+ ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(22,700);
+ ctx.fillText(gu(rows.length)+' વિભાગ',badgeX+18,90);
+ ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(18);
+ ctx.fillText(gu(totalV)+' ગામડાં  ·  '+gu(totalS)+' સંતો',badgeX+18,128);
+ for(const c of cards){
+  photoRounded(ctx,c.x,c.y,c.w,c.h,17,PHOTO_COLOR.card);
+  // Thin perimeter for a print-like visual hierarchy.
+  ctx.strokeStyle=PHOTO_COLOR.line;ctx.lineWidth=1;
+  ctx.beginPath();ctx.roundRect(c.x+.5,c.y+.5,c.w-1,c.h-1,17);ctx.stroke();
+  photoRounded(ctx,c.x+20,c.y+19,54,48,11,PHOTO_COLOR.soft);
+  ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(23,700);
+  ctx.fillText(gu(String(c.index+1).padStart(2,'0')),c.x+31,c.y+29);
+  ctx.fillStyle=PHOTO_COLOR.ink;ctx.font=photoFont(31,700);
+  c.heading.forEach((line,j)=>ctx.fillText(line,c.x+91,c.y+25+j*39));
+  // Group stats on right of header.
+  ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(18);
+  const counts=gu(c.v.length)+' ગામડાં · '+gu(c.s.length)+' સંતો';
+  ctx.fillText(counts,c.x+c.w-ctx.measureText(counts).width-25,c.y+36);
+  const dividerY=c.y+c.headH;
+  photoLine(ctx,c.x+26,dividerY,c.x+c.w-26,dividerY);
+  const headingY=dividerY+19;
+  const listY=headingY+44;
+  if(c.v.length){
+   ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(23,700);
+   ctx.fillText('ગામડાં',c.villageX,headingY);
+   drawPhotoList(ctx,c.left,c.villageX,listY);
+  }
+  if(c.s.length){
+   ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(23,700);
+   ctx.fillText('સંતો',c.saintX,headingY);
+   drawPhotoList(ctx,c.right,c.saintX,listY);
+  }
+  if(c.twoColumns){
+   const x=c.villageX+c.villageWidth+11;
+   photoLine(ctx,x,headingY,x,c.y+c.headH+20+34+10+Math.max(c.left.height,c.right.height), '#ecdfd4');
+  }
+  if(c.noteLines.length){
+   const nY=c.y+c.h-c.noteH+5;
+   photoLine(ctx,c.innerX,nY,c.innerX+c.innerW,nY);
+   ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(21);
+   c.noteLines.forEach((line,j)=>ctx.fillText(line,c.innerX+10,nY+13+j*31));
+  }
+ }
+}
+async function exportPhoto(){
+ const button=document.getElementById('imageBtn');
+ if(button.disabled)return;
+ const hasAny=state.sections.some(s=>selectedFor('villages',s.id).length||selectedFor('saints',s.id).length);
+ if(!hasAny){alert('ફોટો બનાવવા પહેલાં કોઈ વિભાગમાં ગામડાં અથવા સંતો પસંદ કરો.');return;}
+ const label=button.innerHTML;button.disabled=true;button.textContent='ફોટો તૈયાર થાય છે…';
+ try{
+  // Wait for Bhujmandir Gujarati typefaces; system Gujarati font is the fallback.
+  await Promise.allSettled([document.fonts.load(photoFont(27)),document.fonts.load(photoFont(31,700))]);
+  const work=document.createElement('canvas');const measure=work.getContext('2d');
+  if(!measure)throw Error('Canvas unavailable');
+  const layout=photoBuildLayout(measure);
+  // Target a crisp PNG while controlling memory on older mobile phones.
+  const scale=Math.min(1.6,Math.sqrt(24000000/(PHOTO_W*layout.height)),14000/layout.height);
+  if(scale<0.75)throw Error('Too many divisions for one image');
+  work.width=Math.round(PHOTO_W*scale);work.height=Math.round(layout.height*scale);
+  const ctx=work.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
+  ctx.scale(scale,scale);ctx.textBaseline='top';
+  drawPhoto(ctx,layout);
+  const blob=await new Promise(resolve=>work.toBlob(resolve,'image/png'));
+  if(!blob)throw Error('Could not create PNG');
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='Sant-Vicharan-Vibhag.png';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }catch(error){console.error(error);alert('ફોટો ડાઉનલોડ થઈ શક્યો નથી. બ્રાઉઝર અપડેટ કરીને ફરી પ્રયાસ કરો.');}
+ finally{button.disabled=false;button.innerHTML=label;}
 }
 document.getElementById('addBtn').addEventListener('click',addSection);
-document.getElementById('pdfBtn').addEventListener('click',printAssignedPdf);
+document.getElementById('imageBtn').addEventListener('click',exportPhoto);
 document.getElementById('pickerSearch').addEventListener('input',()=>{document.getElementById('pickerList').scrollTop=0;renderPickerList();});
 document.getElementById('cancelPicker').addEventListener('click',closePicker);
 document.getElementById('closePicker').addEventListener('click',closePicker);
