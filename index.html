@@ -54,22 +54,22 @@ body {
   -webkit-font-smoothing: antialiased; 
   min-height: 100vh;
 }
-button, input, textarea { font: inherit; }
+button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
-button:focus-visible, input:focus-visible, textarea:focus-visible, .option:focus-within { outline: 3px solid #d97706; outline-offset: 2px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, .option:focus-within { outline: 3px solid #d97706; outline-offset: 2px; }
 svg { width: 19px; height: 19px; flex: 0 0 auto; }
 .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
 
 /* Topbar */
 .topbar { background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 2px 14px rgba(68, 38, 18, 0.04); }
-.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 94px; padding-block: 16px; flex-wrap: wrap; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 90px; padding-block: 14px; flex-wrap: wrap; }
 .brand { display: flex; gap: 14px; align-items: center; min-width: 0; }
 .brand-mark { width: 48px; height: 48px; flex: 0 0 auto; display: grid; place-items: center; background: linear-gradient(135deg, #fde8d7, #fbd5b5); color: var(--accent); border: 1px solid #f5c29b; border-radius: 14px; }
 .brand-mark svg { width: 25px; height: 25px; }
-.brand h1 { margin: 0; font-size: clamp(21px, 2.5vw, 27px); font-weight: 800; line-height: 1.35; color: #3b180b; }
+.brand h1 { margin: 0; font-size: clamp(21px, 2.5vw, 26px); font-weight: 800; line-height: 1.35; color: #3b180b; }
 .brand p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); font-weight: 500; }
-.top-actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 9px 14px; border-radius: 11px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; font-size: 13.5px; white-space: nowrap; transition: all .15s ease; }
+.top-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 41px; padding: 8px 13px; border-radius: 11px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; font-size: 13.5px; white-space: nowrap; transition: all .15s ease; }
 .btn:hover { background: var(--soft); border-color: #cfa98a; }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -83,7 +83,7 @@ svg { width: 19px; height: 19px; flex: 0 0 auto; }
 #imageBtn:hover { background: #fde8d7; border-color: #c98a63; }
 
 /* Sync Bar */
-.sync-banner { background: #fff8f1; border-bottom: 1px solid #ead8c5; padding: 8px 0; font-size: 13px; color: #5c3a24; }
+.sync-banner { background: #fff8f1; border-bottom: 1px solid #ead8c5; padding: 7px 0; font-size: 12.5px; color: #5c3a24; }
 .sync-banner-inner { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .sync-status { display: flex; align-items: center; gap: 7px; font-weight: 600; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; display: inline-block; }
@@ -91,9 +91,19 @@ svg { width: 19px; height: 19px; flex: 0 0 auto; }
 .dot.warn { background: #d97706; }
 .dot.err { background: #dc2626; }
 
+/* Desh Selector Bar */
+.desh-bar { background: var(--surface); border: 1.5px solid #e6c6aa; border-radius: 16px; padding: 14px 18px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; box-shadow: var(--shadow); }
+.desh-selector-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; flex: 1; min-width: 260px; }
+.desh-label { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 15px; color: #3b180b; white-space: nowrap; }
+.desh-label svg { color: var(--accent); }
+.desh-select { flex: 1; max-width: 340px; min-width: 210px; height: 44px; padding: 0 14px; border-radius: 11px; border: 1.5px solid #d4a37f; background: #fffaf5; color: #3b180b; font-size: 16px; font-weight: 800; cursor: pointer; }
+.desh-select:hover { border-color: var(--accent); }
+.desh-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.desh-pill { background: var(--accent-light); color: var(--accent); border: 1px solid #f5c29b; padding: 5px 12px; border-radius: 9px; font-size: 13px; font-weight: 800; }
+
 /* Main Content */
-main.container { padding-block: 26px 55px; }
-.section-intro { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; }
+main.container { padding-block: 22px 55px; }
+.section-intro { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px; }
 .section-intro h2 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 20px; line-height: 1.35; font-weight: 800; color: #3b180b; }
 .section-count { color: var(--accent); background: var(--accent-light); border: 1px solid #f5c29b; border-radius: 9px; padding: 2px 10px; font-size: 14px; font-weight: 800; }
 .section-intro p { color: var(--muted); margin: 4px 0 0; font-size: 13px; }
@@ -110,8 +120,9 @@ main.container { padding-block: 26px 55px; }
 .card-name { flex: 1; min-width: 0; height: 38px; border: 1px solid transparent; border-radius: 8px; padding-inline: 6px; background: transparent; color: #3b180b; font-size: 19px; font-weight: 800; }
 .card-name:hover { background: rgba(255, 255, 255, 0.6); }
 .card-name:focus { border-color: #c98a63; background: #ffffff; outline: none; }
-.icon-btn { border: 0; background: transparent; display: grid; place-items: center; color: #8c7365; border-radius: 9px; width: 38px; height: 38px; padding: 0; transition: all .15s ease; }
+.icon-btn { border: 0; background: transparent; display: grid; place-items: center; color: #8c7365; border-radius: 9px; width: 36px; height: 36px; padding: 0; transition: all .15s ease; }
 .icon-btn:hover { color: #b91c1c; background: #fee2e2; }
+.icon-btn.edit-btn:hover { color: #1e3a8a; background: #dbeafe; }
 
 /* Assignment Tiles */
 .tile-list { display: grid; gap: 12px; }
@@ -148,11 +159,11 @@ main.container { padding-block: 26px 55px; }
 
 .empty-state { grid-column: 1/-1; padding: 56px 20px; background: #fff; border: 2px dashed #d6bfa9; border-radius: 16px; text-align: center; color: var(--muted); font-weight: 600; }
 
-/* Modal Picker & Settings */
+/* Modals */
 .modal-open { overflow: hidden; }
 .modal-backdrop[hidden] { display: none; }
 .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: center; align-items: center; padding: 20px; background: rgba(28, 19, 13, 0.58); backdrop-filter: blur(4px); }
-.picker { display: flex; flex-direction: column; width: min(580px, 100%); max-height: min(740px, calc(100dvh - 40px)); min-height: 280px; background: #fffdfa; border: 1px solid #ead8c5; border-radius: 20px; box-shadow: 0 26px 70px rgba(28, 19, 13, 0.3); overflow: hidden; }
+.picker { display: flex; flex-direction: column; width: min(620px, 100%); max-height: min(780px, calc(100dvh - 40px)); min-height: 280px; background: #fffdfa; border: 1px solid #ead8c5; border-radius: 20px; box-shadow: 0 26px 70px rgba(28, 19, 13, 0.3); overflow: hidden; }
 .picker-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 20px 24px 12px; background: #fdf8f2; border-bottom: 1px solid #f0e2d3; }
 .picker-kicker { color: var(--accent); font-weight: 800; font-size: 13px; margin: 0 0 2px; }
 .picker-header h2 { font-size: 21px; margin: 0; line-height: 1.35; font-weight: 800; color: #291d16; }
@@ -166,13 +177,29 @@ main.container { padding-block: 26px 55px; }
 .picker-subline { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 10px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
 .picker-selection { color: var(--accent); font-weight: 800; }
 
-/* Settings Form */
+/* Settings & Master Data Manager */
 .settings-body { padding: 20px 24px; overflow-y: auto; display: grid; gap: 15px; }
 .field-group { display: grid; gap: 6px; }
 .field-group label { font-size: 13.5px; font-weight: 800; color: #3b180b; }
 .field-group input { height: 44px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font-size: 14px; font-family: monospace; }
 .field-group input:focus { border-color: var(--accent); outline: none; }
 .field-help { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 0; background: #fdf6ee; padding: 10px 12px; border-radius: 10px; border: 1px solid #ead8c5; }
+
+/* Manager Tabs & List */
+.mgr-tabs { display: flex; gap: 8px; padding: 12px 24px 0; background: #fdf8f2; border-bottom: 1px solid #ead8c5; }
+.mgr-tab { padding: 10px 16px; border: 1px solid transparent; border-bottom: 0; border-radius: 11px 11px 0 0; background: transparent; color: var(--muted); font-weight: 800; font-size: 14px; margin-bottom: -1px; }
+.mgr-tab.active { background: #fffdfa; color: var(--accent); border-color: #ead8c5; border-bottom-color: #fffdfa; }
+.mgr-body { padding: 16px 24px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.mgr-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.mgr-controls select, .mgr-controls input { height: 42px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font-size: 14px; }
+.mgr-controls select { font-weight: 700; min-width: 180px; }
+.mgr-controls input { flex: 1; min-width: 170px; }
+.mgr-desh-actions { display: flex; gap: 6px; }
+.mgr-list { display: grid; gap: 6px; border: 1px solid #ead8c5; border-radius: 12px; padding: 8px; background: #fff; max-height: 360px; overflow-y: auto; }
+.mgr-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 9px; background: #fdfbf8; border: 1px solid #f0e4d6; }
+.mgr-item-name { font-weight: 700; font-size: 14.5px; color: var(--ink); word-break: break-word; }
+.mgr-item-num { font-size: 12px; color: var(--muted); font-weight: 800; margin-right: 6px; }
+.mgr-item-btns { display: flex; gap: 4px; flex: 0 0 auto; }
 
 /* Nearby Chips */
 .nearby-panel { padding: 10px 24px 12px; border-top: 1px solid #f0e2d3; background: #faf5ee; }
@@ -206,8 +233,8 @@ main.container { padding-block: 26px 55px; }
 .picker.is-villages .option.selected .option-label { color: #14532d; }
 .picker.is-saints .option.selected .option-label { color: #1e3a8a; }
 
-.picker-footer { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 24px 18px; border-top: 1px solid var(--line); background: #fdf8f2; }
-.picker-hint { font-size: 12px; color: var(--muted); max-width: 230px; line-height: 1.5; }
+.picker-footer { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 24px 16px; border-top: 1px solid var(--line); background: #fdf8f2; }
+.picker-hint { font-size: 12px; color: var(--muted); max-width: 240px; line-height: 1.5; }
 .picker-footer-actions { display: flex; gap: 10px; }
 
 @media(max-width: 880px) {
@@ -216,8 +243,11 @@ main.container { padding-block: 26px 55px; }
 }
 @media(max-width: 600px) {
   .container { width: min(100% - 28px, 1120px); }
-  .topbar-inner { flex-direction: column; align-items: stretch; gap: 14px; padding-block: 14px; }
+  .topbar-inner { flex-direction: column; align-items: stretch; gap: 12px; padding-block: 14px; }
   .top-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
+  #addBtn { grid-column: 1 / -1; }
+  .desh-bar { flex-direction: column; align-items: stretch; padding: 12px 14px; }
+  .desh-select { max-width: 100%; }
   .card { padding: 14px; border-radius: 15px; }
   .card-header { margin: -14px -14px 14px; padding: 13px 14px; }
   .modal-backdrop { align-items: flex-end; padding: 0; }
@@ -236,9 +266,13 @@ main.container { padding-block: 26px 55px; }
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17M5.5 19.5V10.8L12 5l6.5 5.8v8.7M9 19.5v-5h6v5M7.8 8.8h8.4M12 5V2.5"/></svg>
       </span>
-      <div><h1>સંત વિચરણ આયોજન</h1><p>ગામડાં અને સંતોની વિભાગવાર ફાળવણી</p></div>
+      <div><h1>સંત વિચરણ આયોજન</h1><p>દેશ મુજબ ગામડાં અને સંતોની વિભાગવાર ફાળવણી</p></div>
     </div>
     <div class="top-actions">
+      <button class="btn" id="manageMasterBtn" type="button" title="દેશ, ગામડાં અને સંતોની યાદી સુધારો">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        યાદી મેનેજ
+      </button>
       <button class="btn github-btn" id="syncSaveBtn" type="button" title="GitHub માં કાયમી સેવ કરો">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
         <span id="syncSaveText">GitHub સેવ</span>
@@ -264,6 +298,21 @@ main.container { padding-block: 26px 55px; }
 </div>
 
 <main class="container">
+  <!-- Active Desh Selector Bar -->
+  <div class="desh-bar">
+    <div class="desh-selector-wrap">
+      <label class="desh-label" for="deshSelect">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        વિચરણ દેશ પસંદ કરો:
+      </label>
+      <select id="deshSelect" class="desh-select" aria-label="વિચરણ દેશ પસંદ કરો"></select>
+    </div>
+    <div class="desh-meta">
+      <span class="desh-pill" id="deshVillageCountPill">કુલ ૨૫ ગામડાં</span>
+      <button class="btn" id="quickEditDeshBtn" type="button" style="min-height:38px;font-size:13px;">આ દેશનાં ગામડાં ઉમેરો/સુધારો</button>
+    </div>
+  </div>
+
   <div class="section-intro">
     <div><h2>વિભાગો <span class="section-count" id="sectionCount">૫</span></h2><p>ગામડાં અથવા સંતોના બોક્સ પર ક્લિક કરીને નામ પસંદ કરો.</p></div>
     <div class="overview"><span class="status-villages"><strong id="villageStatus">૦/૨૫</strong> ગામડાં</span><span class="status-saints"><strong id="saintStatus">૦/૨૩</strong> સંતો</span></div>
@@ -289,6 +338,55 @@ main.container { padding-block: 26px 55px; }
     </div>
     <div class="picker-list" id="pickerList" role="group" aria-label="પસંદગીની યાદી"></div>
     <footer class="picker-footer"><span class="picker-hint" id="pickerHint">એક નામ માત્ર એક જ વિભાગમાં રહેશે.</span><div class="picker-footer-actions"><button class="btn" id="cancelPicker" type="button">રદ કરો</button><button class="btn primary" id="savePicker" type="button">પસંદગી સાચવો</button></div></footer>
+  </section>
+</div>
+
+<!-- Master Data Manager Modal (Desh, Villages, Saints) -->
+<div class="modal-backdrop" id="managerBackdrop" hidden>
+  <section class="picker" role="dialog" aria-modal="true" aria-labelledby="mgrTitle">
+    <header class="picker-header">
+      <div><p class="picker-kicker">માસ્ટર યાદી સંચાલન</p><h2 id="mgrTitle">દેશ, ગામડાં અને સંતો મેનેજ કરો</h2></div>
+      <button class="icon-btn" id="closeManager" type="button" aria-label="બંધ કરો"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </header>
+    <div class="mgr-tabs">
+      <button type="button" class="mgr-tab active" id="tabVillages">દેશ અને ગામડાં</button>
+      <button type="button" class="mgr-tab" id="tabSaints">સંતોની યાદી</button>
+    </div>
+
+    <!-- Tab 1: Desh & Villages -->
+    <div class="mgr-body" id="paneVillages">
+      <div class="mgr-controls" style="background:#fdf6ee;padding:10px;border-radius:11px;border:1px solid #ead8c5;">
+        <select id="mgrDeshSelect" aria-label="દેશ પસંદ કરો"></select>
+        <div class="mgr-desh-actions">
+          <button type="button" class="btn" id="addDeshBtn" style="min-height:38px;padding:6px 10px;font-size:12.5px;">+ નવો દેશ</button>
+          <button type="button" class="btn" id="renameDeshBtn" style="min-height:38px;padding:6px 10px;font-size:12.5px;">નામ બદલો</button>
+          <button type="button" class="btn" id="deleteDeshBtn" style="min-height:38px;padding:6px 10px;font-size:12.5px;color:#b91c1c;">દેશ કાઢો</button>
+        </div>
+      </div>
+      <div class="mgr-controls">
+        <input type="text" id="newVillageInput" placeholder="નવું ગામ ઉમેરો (અલ્પવિરામથી એકસાથે પણ ઉમેરી શકાય)..." autocomplete="off">
+        <button type="button" class="btn primary" id="addVillageBtn">ગામ ઉમેરો</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);font-weight:700;" id="mgrVillageCountText"></div>
+      <div class="mgr-list" id="mgrVillageList"></div>
+    </div>
+
+    <!-- Tab 2: Saints -->
+    <div class="mgr-body" id="paneSaints" hidden>
+      <div class="mgr-controls">
+        <input type="text" id="newSaintInput" placeholder="નવા સંતનું નામ ઉમેરો..." autocomplete="off">
+        <button type="button" class="btn primary" id="addSaintBtn">સંત ઉમેરો</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);font-weight:700;" id="mgrSaintCountText"></div>
+      <div class="mgr-list" id="mgrSaintList"></div>
+    </div>
+
+    <footer class="picker-footer">
+      <span class="picker-hint">તમામ ફેરફારો આપમેળે GitHub માં સેવ થશે.</span>
+      <div class="picker-footer-actions">
+        <button class="btn primary" id="doneManagerBtn" type="button">પૂર્ણ (Done)</button>
+      </div>
+    </footer>
   </section>
 </div>
 
@@ -328,26 +426,71 @@ main.container { padding-block: 26px 55px; }
 
 <script>
 'use strict';
-const villages=['માધાપર જુનાવાસ','માધાપર નવાવાસ','હરિપર','ભચાઉ','નવાગામ','ખોખરા','ચીરઈ','ખારોઈ','ચોબારી','આધોઈ','કંથકોટ','સરદાર નગર','ધાણેટી','દુધઈ','ઈન્દ્રપ્રસ્થ','ધમડકા','ભીમાસર','હિરાપર','મોડસર','નિંગાળ','મનફરા','સિનોગ્રા','દેવડિયા','કુંભારીયા','ગોલ્ડન સિટી'];
-const saints=['સ.ગુ. સ્વામી સનાતનદાસજી','સ.ગુ. પુરાણી સ્વામી કેશવજીવનદાસજી','સ.ગુ. પુરાણી સ્વામી માધવપ્રસાદદાસજી','સ.ગુ. શાસ્ત્રી સ્વામી સૂર્યપ્રકાશદાસજી','સ્વામી કૃષ્ણચરણદાસજી','પુરાણી સ્વામી પરમેશ્વરસ્વરૂપદાસજી','પુરાણી સ્વામી સત્યપ્રકાશદાસજી','સ્વામી રઘુવીરચરણદાસજી','પુરાણી સ્વામી પરબ્રહ્મજીવનદાસજી','શાસ્ત્રી સ્વામી શુકદેવસ્વરૂપદાસજી','સ્વામી ઘનશ્યામજીવનદાસજી','સ્વામી બ્રહ્મમુનીદાસજી','શાસ્ત્રી સ્વામી શૌનકમુનીદાસજી','સ્વામી વ્યાસસ્વરૂપદાસજી','સ્વામી સત્યસ્વરૂપદાસજી','સ્વામી સદ્ગુણસ્વરૂપદાસજી','સ્વામી બ્રહ્મવિહારીદાસજી','સ્વામી નીલકંઠજીવનદાસજી','સ્વામી શ્રીવેદસ્વરૂપદાસજી','સ્વામી હરિવદનદાસજી','સ્વામી વિષ્ણુસેવકદાસજી','સ્વામી નિર્દોષમુનીદાસજી','સ્વામી પ્રિયવદનદાસજી'];
 
-const nearbyAreas = [
- {id:'bhuj',label:'માધાપર–ભુજ',villages:['માધાપર જુનાવાસ','માધાપર નવાવાસ','હરિપર','સરદાર નગર']},
- {id:'modsar',label:'ધાણેટી–મોડસર',villages:['ધાણેટી','મોડસર','ખોખરા']},
- {id:'dudhai',label:'નવાગામ–દુધઈ',villages:['નવાગામ','હિરાપર','દુધઈ','ધમડકા','ઈન્દ્રપ્રસ્થ']},
- {id:'anjar',label:'અંજાર આસપાસ',villages:['નિંગાળ','સિનોગ્રા','કુંભારીયા']},
- {id:'adipur',label:'આદિપુર તરફ',villages:['દેવડિયા','ગોલ્ડન સિટી']},
- {id:'chirai',label:'ચીરઈ–ભીમાસર',villages:['ભચાઉ','ચીરઈ','ભીમાસર']},
- {id:'chobari',label:'ચોબારી–ખારોઈ',villages:['ચોબારી','મનફરા','ખારોઈ']},
- {id:'adhoi',label:'આધોઈ–કંથકોટ',villages:['આધોઈ','કંથકોટ']}
+/* =========================================================================
+   DEFAULT MASTER DATA (5 DESH + SAINTS)
+   ========================================================================= */
+const DEFAULT_DESH_LIST = [
+  {
+    id: 'madhapar-vagad',
+    name: 'માધાપર–વાગડ દેશ',
+    villages: ['માધાપર જુનાવાસ','માધાપર નવાવાસ','હરિપર','ભચાઉ','નવાગામ','ખોખરા','ચીરઈ','ખારોઈ','ચોબારી','આધોઈ','કંથકોટ','સરદાર નગર','ધાણેટી','દુધઈ','ઈન્દ્રપ્રસ્થ','ધમડકા','ભીમાસર','હિરાપર','મોડસર','નિંગાળ','મનફરા','સિનોગ્રા','દેવડિયા','કુંભારીયા','ગોલ્ડન સિટી'],
+    nearbyAreas: [
+      {id:'bhuj',label:'માધાપર–ભુજ',villages:['માધાપર જુનાવાસ','માધાપર નવાવાસ','હરિપર','સરદાર નગર']},
+      {id:'modsar',label:'ધાણેટી–મોડસર',villages:['ધાણેટી','મોડસર','ખોખરા']},
+      {id:'dudhai',label:'નવાગામ–દુધઈ',villages:['નવાગામ','હિરાપર','દુધઈ','ધમડકા','ઈન્દ્રપ્રસ્થ']},
+      {id:'anjar',label:'અંજાર આસપાસ',villages:['નિંગાળ','સિનોગ્રા','કુંભારીયા']},
+      {id:'adipur',label:'આદિપુર તરફ',villages:['દેવડિયા','ગોલ્ડન સિટી']},
+      {id:'chirai',label:'ચીરઈ–ભીમાસર',villages:['ભચાઉ','ચીરઈ','ભીમાસર']},
+      {id:'chobari',label:'ચોબારી–ખારોઈ',villages:['ચોબારી','મનફરા','ખારોઈ']},
+      {id:'adhoi',label:'આધોઈ–કંથકોટ',villages:['આધોઈ','કંથકોટ']}
+    ]
+  },
+  {
+    id: 'rampar',
+    name: 'રામપર દેશ',
+    villages: ['મીરજાપર','ગોડપર','દહીંસરા','સરલી','રામપર જુનોવાસ','રામપર નવોવાસ','વેકરા','વાડાસર','સામત્રા','મેઘપર','નારાણપર ઉપલોવાસ','નારાણપર નીચલોવાસ','સુરજપર'],
+    nearbyAreas: []
+  },
+  {
+    id: 'abdasa',
+    name: 'અબડાસા દેશ',
+    villages: ['સુખપર રોહા','અંગીયા','રવાપર','નેત્રા','ઘડાણી','આમારા','દયાપર','દોલતપર','ભારાસર'],
+    nearbyAreas: []
+  },
+  {
+    id: 'rapar-vagad',
+    name: 'રાપર (વાગડ) દેશ',
+    villages: ['રાપર','નવાપરા (રતનપરા)','કલ્યાણપર','રત્નેશ્વર','સેલારી','સગરામસર','શિવગઢ','ઉમૈયા','પદમપર','સણવા','આડેસર','પલાંસવા','ગાગોદર'],
+    nearbyAreas: []
+  },
+  {
+    id: 'sukhpar',
+    name: 'સુખપર દેશ',
+    villages: ['સુખપર','મદનપુર','નરનારાયણ નગર','માનકુવા','ભક્તિનગર','કોડકી','ફોટડી','કેરા','કુન્દનપુર','બળદિયા ઉપલોવાસ','બળદિયા નીચલોવાસ','મુન્દ્રા'],
+    nearbyAreas: []
+  }
 ];
 
-const STORE = 'sant-vicharan-planner-v1';
+const DEFAULT_SAINTS = [
+  'સ.ગુ. સ્વામી સનાતનદાસજી','સ.ગુ. પુરાણી સ્વામી કેશવજીવનદાસજી','સ.ગુ. પુરાણી સ્વામી માધવપ્રસાદદાસજી',
+  'સ.ગુ. શાસ્ત્રી સ્વામી સૂર્યપ્રકાશદાસજી','સ્વામી કૃષ્ણચરણદાસજી','પુરાણી સ્વામી પરમેશ્વરસ્વરૂપદાસજી',
+  'પુરાણી સ્વામી સત્યપ્રકાશદાસજી','સ્વામી રઘુવીરચરણદાસજી','પુરાણી સ્વામી પરબ્રહ્મજીવનદાસજી',
+  'શાસ્ત્રી સ્વામી શુકદેવસ્વરૂપદાસજી','સ્વામી ઘનશ્યામજીવનદાસજી','સ્વામી બ્રહ્મમુનીદાસજી',
+  'શાસ્ત્રી સ્વામી શૌનકમુનીદાસજી','સ્વામી વ્યાસસ્વરૂપદાસજી','સ્વામી સત્યસ્વરૂપદાસજી',
+  'સ્વામી સદ્ગુણસ્વરૂપદાસજી','સ્વામી બ્રહ્મવિહારીદાસજી','સ્વામી નીલકંઠજીવનદાસજી',
+  'સ્વામી શ્રીવેદસ્વરૂપદાસજી','સ્વામી હરિવદનદાસજી','સ્વામી વિષ્ણુસેવકદાસજી',
+  'સ્વામી નિર્દોષમુનીદાસજી','સ્વામી પ્રિયવદનદાસજી'
+];
+
+const STORE = 'sant-vicharan-planner-v2';
+const LEGACY_STORE = 'sant-vicharan-planner-v1';
 const GH_CFG_KEY = 'sant-vicharan-gh-config-v1';
 const DATA_FILE_PATH = 'data.json';
 
 const digits='૦૧૨૩૪૫૬૭૮૯';
 const gu=n=>String(n).replace(/\d/g,d=>digits[Number(d)]);
+const clone = obj => JSON.parse(JSON.stringify(obj));
 
 /* =========================================================================
    GITHUB CLOUD SYNC ENGINE
@@ -365,16 +508,12 @@ let autoSaveTimer = null;
 function loadGhConfig() {
   try {
     const saved = JSON.parse(localStorage.getItem(GH_CFG_KEY));
-    if (saved && typeof saved === 'object') {
-      ghConfig = { ...ghConfig, ...saved };
-    }
+    if (saved && typeof saved === 'object') ghConfig = { ...ghConfig, ...saved };
   } catch (e) {}
 }
 
 function saveGhConfig() {
-  try {
-    localStorage.setItem(GH_CFG_KEY, JSON.stringify(ghConfig));
-  } catch (e) {}
+  try { localStorage.setItem(GH_CFG_KEY, JSON.stringify(ghConfig)); } catch (e) {}
 }
 
 function setSyncUI(status, text) {
@@ -386,7 +525,6 @@ function setSyncUI(status, text) {
   btn.classList.toggle('has-unsaved', hasUnsavedChanges);
 }
 
-// UTF-8 Safe Base64 Encode/Decode for Gujarati Text
 function utf8ToBase64(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = '';
@@ -425,8 +563,9 @@ async function fetchFromGitHub() {
     const decodedText = base64ToUtf8(fileObj.content);
     const parsedData = JSON.parse(decodedText);
 
-    if (validLoaded(parsedData)) {
-      state = parsedData;
+    const normalized = normalizeState(parsedData);
+    if (normalized) {
+      state = normalized;
       localStorage.setItem(STORE, JSON.stringify(state));
       hasUnsavedChanges = false;
       render();
@@ -462,7 +601,6 @@ async function pushToGitHub(isSilent = false) {
   };
 
   try {
-    // Get latest SHA first to avoid conflict if edited from another device
     const checkRes = await fetch(`${apiUrl}?ref=${ghConfig.branch}&t=${Date.now()}`, {
       headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${ghConfig.token}` }
     });
@@ -513,50 +651,152 @@ function scheduleAutoGitHubSave() {
   }
   setSyncUI('warn', 'ફેરફાર સેવ થઈ રહ્યા છે...');
   clearTimeout(autoSaveTimer);
-  autoSaveTimer = setTimeout(() => {
-    pushToGitHub(true);
-  }, 1500);
+  autoSaveTimer = setTimeout(() => { pushToGitHub(true); }, 1500);
 }
 
 /* =========================================================================
-   CORE APP LOGIC
+   STATE MANAGEMENT & MIGRATION
+   ========================================================================= */
+function initialState() {
+  return {
+    activeDeshId: DEFAULT_DESH_LIST[0].id,
+    deshList: clone(DEFAULT_DESH_LIST),
+    saints: [...DEFAULT_SAINTS],
+    sections: Array.from({ length: 5 }, (_, i) => ({ id: 'd' + (i + 1), name: 'વિભાગ ' + gu(i + 1), notes: '' })),
+    assignments: { villages: {}, saints: {} }
+  };
+}
+
+function normalizeState(s) {
+  if (!s || !Array.isArray(s.sections) || !s.assignments || typeof s.assignments !== 'object') return null;
+  const base = initialState();
+
+  // If upgrading from v1 data.json or v1 localStorage, preserve existing sections & assignments!
+  const deshList = Array.isArray(s.deshList) && s.deshList.length
+    ? s.deshList.map(d => ({
+        id: String(d.id || 'desh_' + Math.random().toString(36).slice(2, 7)),
+        name: String(d.name || 'નવો દેશ'),
+        villages: Array.isArray(d.villages) ? d.villages.map(String) : [],
+        nearbyAreas: Array.isArray(d.nearbyAreas) ? d.nearbyAreas : []
+      }))
+    : base.deshList;
+
+  const saints = Array.isArray(s.saints) && s.saints.length ? s.saints.map(String) : base.saints;
+  const activeDeshId = deshList.some(d => d.id === s.activeDeshId) ? s.activeDeshId : deshList[0].id;
+
+  const sectionIds = new Set();
+  const sections = [];
+  for (const sec of s.sections) {
+    if (!sec || typeof sec.id !== 'string' || typeof sec.name !== 'string' || sectionIds.has(sec.id)) continue;
+    sectionIds.add(sec.id);
+    sections.push({ id: sec.id, name: sec.name, notes: typeof sec.notes === 'string' ? sec.notes : '' });
+  }
+
+  const allAllowedVillages = new Set(deshList.flatMap(d => d.villages));
+  const allowedSaints = new Set(saints);
+  const cleanVillages = {};
+  const cleanSaints = {};
+
+  if (s.assignments.villages && typeof s.assignments.villages === 'object') {
+    for (const [v, secId] of Object.entries(s.assignments.villages)) {
+      if (allAllowedVillages.has(v) && sectionIds.has(secId)) cleanVillages[v] = secId;
+    }
+  }
+  if (s.assignments.saints && typeof s.assignments.saints === 'object') {
+    for (const [st, secId] of Object.entries(s.assignments.saints)) {
+      if (allowedSaints.has(st) && sectionIds.has(secId)) cleanSaints[st] = secId;
+    }
+  }
+
+  return {
+    activeDeshId,
+    deshList,
+    saints,
+    sections,
+    assignments: { villages: cleanVillages, saints: cleanSaints }
+  };
+}
+
+function load() {
+  try {
+    const rawV2 = localStorage.getItem(STORE);
+    if (rawV2) {
+      const parsed = normalizeState(JSON.parse(rawV2));
+      if (parsed) return parsed;
+    }
+    const rawV1 = localStorage.getItem(LEGACY_STORE);
+    if (rawV1) {
+      const migrated = normalizeState(JSON.parse(rawV1));
+      if (migrated) return migrated;
+    }
+  } catch (e) {}
+  return initialState();
+}
+
+let state = load();
+
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+  scheduleAutoGitHubSave();
+}
+
+function getActiveDesh() {
+  let desh = state.deshList.find(d => d.id === state.activeDeshId);
+  if (!desh) {
+    if (!state.deshList.length) state.deshList = clone(DEFAULT_DESH_LIST);
+    desh = state.deshList[0];
+    state.activeDeshId = desh.id;
+  }
+  return desh;
+}
+
+function activeVillages() {
+  return getActiveDesh().villages;
+}
+
+function selectedFor(type, sectionId) {
+  const list = type === 'villages' ? activeVillages() : state.saints;
+  return list.filter(name => state.assignments[type][name] === sectionId);
+}
+
+/* =========================================================================
+   UI RENDERING
    ========================================================================= */
 const icons={
  village:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m3 11 9-7 9 7v9H3v-9Z"/><path d="M9 20v-7h6v7"/></svg>',
  saint:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7" r="3.3"/><path d="M4.5 20v-2.3a7.5 7.5 0 0 1 15 0V20H4.5Z"/></svg>',
  chevron:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>',
  delete:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7m-8.5 0 .8 12.5h10.4L18 7M10 10.5v5.5m4-5.5v5.5"/></svg>',
+ edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
  note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v12l-4 4H4V4.5Z"/><path d="M7.5 9h9M7.5 13h7"/></svg>'
 };
 
 function element(tag,cls,text) {const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
-function initial(){return {sections:Array.from({length:5},(_,i)=>({id:'d'+(i+1),name:'વિભાગ '+gu(i+1),notes:''})),assignments:{villages:{},saints:{}}};}
 
-function validLoaded(s){
- if(!s||!Array.isArray(s.sections)||s.sections.length>100||!s.assignments||typeof s.assignments!=='object')return false;
- const ids=new Set();for(const section of s.sections){if(!section||typeof section.id!=='string'||typeof section.name!=='string'||ids.has(section.id))return false;ids.add(section.id);}
- for(const [type,arr] of [['villages',villages],['saints',saints]]){
-  if(!s.assignments[type]||typeof s.assignments[type]!=='object'||Array.isArray(s.assignments[type]))return false;
-  const allowed=new Set(arr);
-  for(const [name,id] of Object.entries(s.assignments[type]))if(!allowed.has(name)||!ids.has(id))return false;
- }
- return true;
+function renderDeshSelector() {
+  const sel = document.getElementById('deshSelect');
+  sel.replaceChildren();
+  for (const desh of state.deshList) {
+    const opt = document.createElement('option');
+    opt.value = desh.id;
+    opt.textContent = `${desh.name} (${gu(desh.villages.length)} ગામ)`;
+    if (desh.id === state.activeDeshId) opt.selected = true;
+    sel.append(opt);
+  }
+  const active = getActiveDesh();
+  document.getElementById('deshVillageCountPill').textContent = `કુલ ${gu(active.villages.length)} ગામડાં`;
 }
-
-function load(){try{const data=JSON.parse(localStorage.getItem(STORE));if(validLoaded(data))return data;}catch(error){}return initial();}
-let state=load();
-
-function save(){
-  try{localStorage.setItem(STORE,JSON.stringify(state));}catch(error){console.warn('બ્રાઉઝરમાં સાચવી શકાયું નથી.',error);}
-  scheduleAutoGitHubSave();
-}
-
-function selectedFor(type,id){return (type==='villages'?villages:saints).filter(name=>state.assignments[type][name]===id);}
 
 function render(){
+ renderDeshSelector();
+ const currentVillages = activeVillages();
+ const currentVillageSet = new Set(currentVillages);
+ const assignedVillagesInDesh = Object.keys(state.assignments.villages).filter(v => currentVillageSet.has(v)).length;
+
  document.getElementById('sectionCount').textContent=gu(state.sections.length);
- document.getElementById('villageStatus').textContent=gu(Object.keys(state.assignments.villages).length)+'/'+gu(villages.length);
- document.getElementById('saintStatus').textContent=gu(Object.keys(state.assignments.saints).length)+'/'+gu(saints.length);
+ document.getElementById('villageStatus').textContent=gu(assignedVillagesInDesh)+'/'+gu(currentVillages.length);
+ document.getElementById('saintStatus').textContent=gu(Object.keys(state.assignments.saints).length)+'/'+gu(state.saints.length);
+
  const cards=document.getElementById('cards');cards.replaceChildren();
  state.sections.forEach((section,index)=>{
   const card=element('article','card');card.dataset.sectionId=section.id;
@@ -593,6 +833,12 @@ function render(){
  if(!state.sections.length)cards.append(element('div','empty-state','હજુ કોઈ વિભાગ નથી. “નવો વિભાગ” બટનથી શરૂઆત કરો.'));
 }
 
+document.getElementById('deshSelect').addEventListener('change', e => {
+  state.activeDeshId = e.target.value;
+  save();
+  render();
+});
+
 function addSection(){
  const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  state.sections.push({id,name:'વિભાગ '+gu(state.sections.length+1),notes:''});save();render();
@@ -610,14 +856,18 @@ function removeSection(section){
  save();render();
 }
 
+/* =========================================================================
+   VILLAGE / SAINT SELECTION PICKER MODAL
+   ========================================================================= */
 const backdrop=document.getElementById('pickerBackdrop');
 let picker=null;
 
 function openPicker(sectionId,type){
  const section=state.sections.find(s=>s.id===sectionId);if(!section)return;
- const arr=type==='villages'?villages:saints;
+ const desh = getActiveDesh();
+ const arr = type==='villages' ? desh.villages : state.saints;
  picker={sectionId,type,selected:new Set(arr.filter(name=>state.assignments[type][name]===sectionId)),opener:document.activeElement};
- document.getElementById('pickerSection').textContent=gu(section.name);
+ document.getElementById('pickerSection').textContent = type==='villages' ? `${gu(section.name)} · ${desh.name}` : gu(section.name);
  document.getElementById('pickerTitle').textContent=type==='villages'?'ગામડાં પસંદ કરો':'સંતો પસંદ કરો';
  document.getElementById('pickerTotal').textContent='કુલ '+gu(arr.length)+' નામ';
  const search=document.getElementById('pickerSearch');search.value='';search.placeholder=type==='villages'?'ગામનું નામ શોધો…':'સંતનું નામ શોધો…';
@@ -626,8 +876,11 @@ function openPicker(sectionId,type){
  const dialog=backdrop.querySelector('.picker');
  dialog.classList.toggle('is-villages',type==='villages');
  dialog.classList.toggle('is-saints',type==='saints');
- areaPanel.hidden=type!=='villages';
- if(type==='villages')renderNearbyGroups();
+
+ const hasNearby = type==='villages' && Array.isArray(desh.nearbyAreas) && desh.nearbyAreas.length > 0;
+ areaPanel.hidden = !hasNearby;
+ if(hasNearby) renderNearbyGroups();
+
  backdrop.hidden=false;document.body.classList.add('modal-open');document.getElementById('pickerList').scrollTop=0;renderPickerList();
  requestAnimationFrame(()=>{
   const mobile=window.matchMedia('(max-width:600px), (pointer:coarse)').matches;
@@ -636,33 +889,41 @@ function openPicker(sectionId,type){
 }
 
 function renderNearbyGroups(){
- if(!picker || picker.type!=='villages')return;
+ const desh = getActiveDesh();
+ if(!picker || picker.type!=='villages' || !desh.nearbyAreas?.length)return;
  const host=document.getElementById('nearbyGroups');host.replaceChildren();
- for(const area of nearbyAreas){
-  const isAll=area.villages.every(name=>picker.selected.has(name));
+ for(const area of desh.nearbyAreas){
+  const validAreaVillages = area.villages.filter(v => desh.villages.includes(v));
+  if(!validAreaVillages.length) continue;
+  const isAll=validAreaVillages.every(name=>picker.selected.has(name));
   const btn=element('button','nearby-chip'+(isAll?' is-selected':''));btn.type='button';btn.dataset.area=area.id;
-  btn.setAttribute('aria-pressed',String(isAll));btn.title=area.villages.join(' · ');
-  btn.append(document.createTextNode(area.label+'  '),element('span','chip-count',gu(area.villages.length)));
+  btn.setAttribute('aria-pressed',String(isAll));btn.title=validAreaVillages.join(' · ');
+  btn.append(document.createTextNode(area.label+'  '),element('span','chip-count',gu(validAreaVillages.length)));
   btn.addEventListener('click',()=>selectNearbyArea(area.id));host.append(btn);
  }
 }
 
 function refreshNearbyGroups(){
- if(!picker || picker.type!=='villages')return;
+ const desh = getActiveDesh();
+ if(!picker || picker.type!=='villages' || !desh.nearbyAreas?.length)return;
  for(const btn of document.querySelectorAll('.nearby-chip')){
-  const area=nearbyAreas.find(group=>group.id===btn.dataset.area);
-  const isAll=area.villages.every(name=>picker.selected.has(name));
+  const area=desh.nearbyAreas.find(group=>group.id===btn.dataset.area);
+  if(!area) continue;
+  const validAreaVillages = area.villages.filter(v => desh.villages.includes(v));
+  const isAll=validAreaVillages.every(name=>picker.selected.has(name));
   btn.classList.toggle('is-selected',isAll);btn.setAttribute('aria-pressed',String(isAll));
  }
 }
 
 function selectNearbyArea(id){
- if(!picker || picker.type!=='villages')return;
- const area=nearbyAreas.find(group=>group.id===id);if(!area)return;
- const all=area.villages.every(name=>picker.selected.has(name));
- for(const name of area.villages){if(all)picker.selected.delete(name);else picker.selected.add(name);}
+ const desh = getActiveDesh();
+ if(!picker || picker.type!=='villages' || !desh.nearbyAreas?.length)return;
+ const area=desh.nearbyAreas.find(group=>group.id===id);if(!area)return;
+ const validAreaVillages = area.villages.filter(v => desh.villages.includes(v));
+ const all=validAreaVillages.every(name=>picker.selected.has(name));
+ for(const name of validAreaVillages){if(all)picker.selected.delete(name);else picker.selected.add(name);}
  document.getElementById('nearbyCaption').textContent=all?
-  'જૂથની પસંદગી દૂર કરી.':'“'+area.label+'” વિસ્તારનાં '+gu(area.villages.length)+' ગામ પસંદ થયાં. સાચવતાં ફાળવણી બદલાશે.';
+  'જૂથની પસંદગી દૂર કરી.':'“'+area.label+'” વિસ્તારનાં '+gu(validAreaVillages.length)+' ગામ પસંદ થયાં. સાચવતાં ફાળવણી બદલાશે.';
  document.getElementById('pickerSearch').value='';
  renderPickerList();
 }
@@ -670,7 +931,7 @@ function selectNearbyArea(id){
 function renderPickerList(){
  if(!picker)return;
  const list=document.getElementById('pickerList');list.replaceChildren();
- const arr=picker.type==='villages'?villages:saints;
+ const arr=picker.type==='villages'?activeVillages():state.saints;
  const text=document.getElementById('pickerSearch').value.trim().toLowerCase();
  let count=0;
  for(const name of arr){
@@ -690,7 +951,7 @@ function renderPickerList(){
   });
   list.append(option);
  }
- if(!count)list.append(element('div','no-results','આ નામથી કોઈ પરિણામ મળ્યું નથી.'));
+ if(!count)list.append(element('div','no-results', arr.length ? 'આ નામથી કોઈ પરિણામ મળ્યું નથી.' : 'આ દેશમાં હજુ કોઈ ગામ ઉમેરાયું નથી.'));
  updatePickerCount();refreshNearbyGroups();
 }
 
@@ -700,13 +961,232 @@ function closePicker(){if(!picker)return;const opener=picker.opener;picker=null;
 function savePicker(){
  if(!picker)return;
  const {type,sectionId,selected}=picker;
- const map=state.assignments[type];const arr=type==='villages'?villages:saints;
+ const map=state.assignments[type];const arr=type==='villages'?activeVillages():state.saints;
  for(const name of arr)if(map[name]===sectionId&&!selected.has(name))delete map[name];
  for(const name of selected)map[name]=sectionId;
  save();closePicker();render();
 }
 
-/* Settings Modal Logic */
+/* =========================================================================
+   MASTER DATA MANAGER (ADD / EDIT / REMOVE DESH, VILLAGES, SAINTS)
+   ========================================================================= */
+const managerBackdrop = document.getElementById('managerBackdrop');
+let mgrSelectedDeshId = null;
+
+function openManager(initialTab = 'villages') {
+  mgrSelectedDeshId = state.activeDeshId;
+  switchMgrTab(initialTab);
+  renderManager();
+  managerBackdrop.hidden = false;
+  document.body.classList.add('modal-open');
+}
+
+function closeManager() {
+  managerBackdrop.hidden = true;
+  document.body.classList.remove('modal-open');
+  render();
+}
+
+function switchMgrTab(tab) {
+  const isV = tab === 'villages';
+  document.getElementById('tabVillages').classList.toggle('active', isV);
+  document.getElementById('tabSaints').classList.toggle('active', !isV);
+  document.getElementById('paneVillages').hidden = !isV;
+  document.getElementById('paneSaints').hidden = isV;
+}
+
+function renderManager() {
+  // 1. Render Desh Dropdown inside Manager
+  const deshSel = document.getElementById('mgrDeshSelect');
+  deshSel.replaceChildren();
+  for (const d of state.deshList) {
+    const opt = document.createElement('option');
+    opt.value = d.id;
+    opt.textContent = d.name;
+    if (d.id === mgrSelectedDeshId) opt.selected = true;
+    deshSel.append(opt);
+  }
+  const desh = state.deshList.find(d => d.id === mgrSelectedDeshId) || state.deshList[0];
+  mgrSelectedDeshId = desh.id;
+
+  // 2. Render Villages of selected Desh
+  document.getElementById('mgrVillageCountText').textContent = `${desh.name} નાં કુલ ${gu(desh.villages.length)} ગામડાં:`;
+  const vList = document.getElementById('mgrVillageList');
+  vList.replaceChildren();
+  desh.villages.forEach((vName, idx) => {
+    const row = element('div', 'mgr-item');
+    const left = element('div');
+    left.append(element('span', 'mgr-item-num', gu(idx + 1) + '.'), element('span', 'mgr-item-name', vName));
+    const btns = element('div', 'mgr-item-btns');
+
+    const editBtn = element('button', 'icon-btn edit-btn');
+    editBtn.type = 'button'; editBtn.innerHTML = icons.edit; editBtn.title = 'ગામનું નામ સુધારો';
+    editBtn.addEventListener('click', () => {
+      const updated = window.prompt('ગામનું નવું નામ લખો:', vName);
+      if (updated === null) return;
+      const trimmed = updated.trim();
+      if (!trimmed || trimmed === vName) return;
+      if (desh.villages.includes(trimmed)) { alert('આ ગામનું નામ પહેલેથી યાદીમાં છે.'); return; }
+      desh.villages[idx] = trimmed;
+      if (state.assignments.villages[vName]) {
+        state.assignments.villages[trimmed] = state.assignments.villages[vName];
+        delete state.assignments.villages[vName];
+      }
+      if (Array.isArray(desh.nearbyAreas)) {
+        desh.nearbyAreas.forEach(a => {
+          const i = a.villages.indexOf(vName);
+          if (i !== -1) a.villages[i] = trimmed;
+        });
+      }
+      save(); renderManager();
+    });
+
+    const delBtn = element('button', 'icon-btn');
+    delBtn.type = 'button'; delBtn.innerHTML = icons.delete; delBtn.title = 'ગામ કાઢો';
+    delBtn.addEventListener('click', () => {
+      if (!window.confirm(`“${vName}” ગામને યાદીમાંથી કાઢવું છે?`)) return;
+      desh.villages.splice(idx, 1);
+      delete state.assignments.villages[vName];
+      save(); renderManager();
+    });
+
+    btns.append(editBtn, delBtn);
+    row.append(left, btns);
+    vList.append(row);
+  });
+
+  // 3. Render Saints List
+  document.getElementById('mgrSaintCountText').textContent = `કુલ ${gu(state.saints.length)} સંતો:`;
+  const sList = document.getElementById('mgrSaintList');
+  sList.replaceChildren();
+  state.saints.forEach((sName, idx) => {
+    const row = element('div', 'mgr-item');
+    const left = element('div');
+    left.append(element('span', 'mgr-item-num', gu(idx + 1) + '.'), element('span', 'mgr-item-name', sName));
+    const btns = element('div', 'mgr-item-btns');
+
+    const editBtn = element('button', 'icon-btn edit-btn');
+    editBtn.type = 'button'; editBtn.innerHTML = icons.edit; editBtn.title = 'સંતનું નામ સુધારો';
+    editBtn.addEventListener('click', () => {
+      const updated = window.prompt('સંતનું નવું નામ લખો:', sName);
+      if (updated === null) return;
+      const trimmed = updated.trim();
+      if (!trimmed || trimmed === sName) return;
+      if (state.saints.includes(trimmed)) { alert('આ સંતનું નામ પહેલેથી યાદીમાં છે.'); return; }
+      state.saints[idx] = trimmed;
+      if (state.assignments.saints[sName]) {
+        state.assignments.saints[trimmed] = state.assignments.saints[sName];
+        delete state.assignments.saints[sName];
+      }
+      save(); renderManager();
+    });
+
+    const delBtn = element('button', 'icon-btn');
+    delBtn.type = 'button'; delBtn.innerHTML = icons.delete; delBtn.title = 'સંત કાઢો';
+    delBtn.addEventListener('click', () => {
+      if (!window.confirm(`“${sName}” ને યાદીમાંથી કાઢવા છે?`)) return;
+      state.saints.splice(idx, 1);
+      delete state.assignments.saints[sName];
+      save(); renderManager();
+    });
+
+    btns.append(editBtn, delBtn);
+    row.append(left, btns);
+    sList.append(row);
+  });
+}
+
+document.getElementById('manageMasterBtn').addEventListener('click', () => openManager('villages'));
+document.getElementById('quickEditDeshBtn').addEventListener('click', () => openManager('villages'));
+document.getElementById('closeManager').addEventListener('click', closeManager);
+document.getElementById('doneManagerBtn').addEventListener('click', closeManager);
+managerBackdrop.addEventListener('mousedown', e => { if (e.target === managerBackdrop) closeManager(); });
+
+document.getElementById('tabVillages').addEventListener('click', () => switchMgrTab('villages'));
+document.getElementById('tabSaints').addEventListener('click', () => switchMgrTab('saints'));
+document.getElementById('mgrDeshSelect').addEventListener('change', e => {
+  mgrSelectedDeshId = e.target.value;
+  state.activeDeshId = mgrSelectedDeshId;
+  save();
+  renderManager();
+});
+
+document.getElementById('addDeshBtn').addEventListener('click', () => {
+  const name = window.prompt('નવા દેશનું નામ લખો (દા.ત. ભુજ દેશ):');
+  if (!name || !name.trim()) return;
+  const trimmed = name.trim();
+  const id = 'desh_' + Date.now().toString(36);
+  state.deshList.push({ id, name: trimmed, villages: [], nearbyAreas: [] });
+  mgrSelectedDeshId = id;
+  state.activeDeshId = id;
+  save(); renderManager();
+});
+
+document.getElementById('renameDeshBtn').addEventListener('click', () => {
+  const desh = state.deshList.find(d => d.id === mgrSelectedDeshId);
+  if (!desh) return;
+  const updated = window.prompt('દેશનું નવું નામ લખો:', desh.name);
+  if (!updated || !updated.trim()) return;
+  desh.name = updated.trim();
+  save(); renderManager();
+});
+
+document.getElementById('deleteDeshBtn').addEventListener('click', () => {
+  if (state.deshList.length <= 1) { alert('ઓછામાં ઓછો એક દેશ રાખવો જરૂરી છે.'); return; }
+  const desh = state.deshList.find(d => d.id === mgrSelectedDeshId);
+  if (!desh) return;
+  if (!window.confirm(`“${desh.name}” અને તેનાં બધાં ગામડાં કાઢી નાખવા છે?`)) return;
+  for (const v of desh.villages) delete state.assignments.villages[v];
+  state.deshList = state.deshList.filter(d => d.id !== desh.id);
+  mgrSelectedDeshId = state.deshList[0].id;
+  state.activeDeshId = mgrSelectedDeshId;
+  save(); renderManager();
+});
+
+function handleAddVillage() {
+  const input = document.getElementById('newVillageInput');
+  const raw = input.value.trim();
+  if (!raw) return;
+  const desh = state.deshList.find(d => d.id === mgrSelectedDeshId);
+  if (!desh) return;
+  const items = raw.split(/[,،\n]+/).map(x => x.trim()).filter(Boolean);
+  let added = 0;
+  for (const item of items) {
+    if (!desh.villages.includes(item)) {
+      desh.villages.push(item);
+      added++;
+    }
+  }
+  input.value = '';
+  if (added > 0) { save(); renderManager(); }
+  else alert('આ ગામનું નામ પહેલેથી યાદીમાં છે.');
+}
+
+function handleAddSaint() {
+  const input = document.getElementById('newSaintInput');
+  const raw = input.value.trim();
+  if (!raw) return;
+  const items = raw.split(/[,،\n]+/).map(x => x.trim()).filter(Boolean);
+  let added = 0;
+  for (const item of items) {
+    if (!state.saints.includes(item)) {
+      state.saints.push(item);
+      added++;
+    }
+  }
+  input.value = '';
+  if (added > 0) { save(); renderManager(); }
+  else alert('આ સંતનું નામ પહેલેથી યાદીમાં છે.');
+}
+
+document.getElementById('addVillageBtn').addEventListener('click', handleAddVillage);
+document.getElementById('newVillageInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); handleAddVillage(); } });
+document.getElementById('addSaintBtn').addEventListener('click', handleAddSaint);
+document.getElementById('newSaintInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); handleAddSaint(); } });
+
+/* =========================================================================
+   GITHUB SETTINGS MODAL
+   ========================================================================= */
 const settingsBackdrop = document.getElementById('settingsBackdrop');
 function openSettings() {
   document.getElementById('ghOwner').value = ghConfig.owner;
@@ -729,15 +1209,12 @@ document.getElementById('saveSettingsBtn').addEventListener('click', () => {
   ghConfig.token = document.getElementById('ghToken').value.trim();
   saveGhConfig();
   closeSettings();
-  if (ghConfig.token) {
-    pushToGitHub(false);
-  } else {
-    fetchFromGitHub();
-  }
+  if (ghConfig.token) pushToGitHub(false);
+  else fetchFromGitHub();
 });
 
 /* =========================================================================
-   UPGRADED HIGH-CONTRAST EXPORT PHOTO GENERATOR
+   HIGH-CONTRAST EXPORT PHOTO GENERATOR (WITH ACTIVE DESH NAME)
    ========================================================================= */
 const PHOTO_W = 1080;
 const PHOTO_PAD = 30;
@@ -871,6 +1348,7 @@ function photoBuildLayout(ctx) {
 
   return {
     rows, cards, height: Math.ceil(y + 44),
+    deshName: getActiveDesh().name,
     totalVillages: rows.reduce((n, r) => n + r.villages.length, 0),
     totalSaints: rows.reduce((n, r) => n + r.saints.length, 0)
   };
@@ -901,8 +1379,8 @@ function drawPhoto(ctx, layout) {
 
   ctx.fillStyle = PHOTO_COLOR.accent; ctx.font = photoFont(20, 800);
   ctx.fillText('॥ શ્રી સ્વામિનારાયણો વિજયતે ॥', PHOTO_PAD + 26, 35);
-  ctx.fillStyle = PHOTO_COLOR.ink; ctx.font = photoFont(42, 800);
-  ctx.fillText('સંત વિચરણ વિભાગો', PHOTO_PAD + 26, 62);
+  ctx.fillStyle = PHOTO_COLOR.ink; ctx.font = photoFont(40, 800);
+  ctx.fillText(`સંત વિચરણ — ${layout.deshName}`, PHOTO_PAD + 26, 62);
   ctx.fillStyle = PHOTO_COLOR.muted; ctx.font = photoFont(21, 600);
   ctx.fillText('ગામડાં અને સંતોની વિભાગવાર ફાળવણી યાદી', PHOTO_PAD + 27, 113);
 
@@ -992,7 +1470,7 @@ function drawPhoto(ctx, layout) {
   const today = new Date();
   const dateStr = gu(`${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`);
   ctx.fillStyle = PHOTO_COLOR.muted; ctx.font = photoFont(18, 600);
-  const footerLeft = 'સંત વિચરણ આયોજન';
+  const footerLeft = `સંત વિચરણ આયોજન · ${layout.deshName}`;
   const footerRight = 'તારીખ : ' + dateStr;
   ctx.fillText(footerLeft, PHOTO_PAD + 6, layout.height - 32);
   ctx.fillText(footerRight, PHOTO_W - PHOTO_PAD - ctx.measureText(footerRight).width - 6, layout.height - 32);
@@ -1007,7 +1485,7 @@ async function exportPhoto(){
  try{
   await Promise.allSettled([
    document.fonts.load(photoFont(28,700)),document.fonts.load(photoFont(29,700)),
-   document.fonts.load(photoFont(35,800)),document.fonts.load(photoFont(42,800))
+   document.fonts.load(photoFont(35,800)),document.fonts.load(photoFont(40,800))
   ]);
   const measure=document.createElement('canvas').getContext('2d');
   if(!measure)throw Error('Canvas unavailable');
@@ -1023,7 +1501,8 @@ async function exportPhoto(){
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!blob)throw Error('PNG creation failed');
   const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download='Sant-Vicharan-Vibhag.png';
+  const a=document.createElement('a');a.href=url;
+  a.download=`Sant-Vicharan-${getActiveDesh().name}.png`;
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
  }catch(error){console.error(error);alert('ફોટો ડાઉનલોડ થઈ શક્યો નથી. બ્રાઉઝર અપડેટ કરીને ફરી પ્રયાસ કરો.');}
@@ -1042,6 +1521,7 @@ backdrop.addEventListener('mousedown',event=>{if(event.target===backdrop)closePi
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'){
    if(!settingsBackdrop.hidden){closeSettings();return;}
+   if(!managerBackdrop.hidden){closeManager();return;}
    if(picker){event.preventDefault();closePicker();}
  }
  if(!picker)return;
