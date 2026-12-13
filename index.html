@@ -448,147 +448,183 @@ function savePicker(){
  for(const name of selected)map[name]=sectionId;
  save();closePicker();render();
 }
-/* Native Canvas export: sharp Gujarati text, flexible height, no PDF or external screenshot library. */
-const PHOTO_W=1100;
-const PHOTO_PAD=46;
+/* Compact one-image export. Each section occupies only as much space as its content. */
+const PHOTO_W=1080;
+const PHOTO_PAD=32;
 const PHOTO_FONT='"Bhujmandir Hari","Noto Sans Gujarati","Nirmala UI","Shruti",sans-serif';
-const PHOTO_COLOR={page:'#f8f5ef',card:'#ffffff',ink:'#302c29',muted:'#87796e',accent:'#a45c3e',accentDark:'#80432e',soft:'#f9ece2',line:'#e8dace',number:'#a76649'};
+const PHOTO_COLOR={
+ page:'#f7f4ee',white:'#ffffff',ink:'#312923',muted:'#7c6d62',accent:'#a65a39',
+ accentDark:'#85452e',accentSoft:'#fae9dc',accentPale:'#fff8f1',line:'#eadcd0',
+ label:'#f9f3ec',tag:'#fff5ea',tagLine:'#e9cfba',foot:'#a19385'
+};
 function photoFont(size,weight=400){return `${weight} ${size}px ${PHOTO_FONT}`;}
 function photoRounded(ctx,x,y,w,h,r,color){
  ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
 }
-function photoLine(ctx,x1,y1,x2,y2,color=PHOTO_COLOR.line,width=1){
- ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
+function photoRule(ctx,x,y,w,color=PHOTO_COLOR.line){
+ ctx.fillStyle=color;ctx.fillRect(x,y,w,1);
 }
 function photoWrap(ctx,value,maxWidth){
  const output=[];
- const string=String(value??'');
- for(const paragraph of string.replace(/\r/g,'').split('\n')){
+ for(const paragraph of String(value??'').replace(/\r/g,'').split('\n')){
   if(!paragraph.trim()){output.push('');continue;}
-  let line='';
-  const words=paragraph.trim().split(/\s+/);
+  const words=paragraph.trim().split(/\s+/);let line='';
   for(const word of words){
-   const candidate=line?line+' '+word:word;
-   if(ctx.measureText(candidate).width<=maxWidth){line=candidate;continue;}
+   const test=line?line+' '+word:word;
+   if(ctx.measureText(test).width<=maxWidth){line=test;continue;}
    if(line){output.push(line);line='';}
    if(ctx.measureText(word).width<=maxWidth){line=word;continue;}
-   // Extremely long individual words: break at Gujarati grapheme boundaries.
-   const parts=(typeof Intl.Segmenter==='function')
-    ?Array.from(new Intl.Segmenter('gu',{granularity:'grapheme'}).segment(word),p=>p.segment)
+   const graphemes=typeof Intl.Segmenter==='function'
+    ?Array.from(new Intl.Segmenter('gu',{granularity:'grapheme'}).segment(word),x=>x.segment)
     :Array.from(word);
-   for(const part of parts){
-    if(line&&ctx.measureText(line+part).width>maxWidth){output.push(line);line='';}
-    line+=part;
+   for(const grapheme of graphemes){
+    if(line&&ctx.measureText(line+grapheme).width>maxWidth){output.push(line);line='';}
+    line+=grapheme;
    }
   }
   if(line)output.push(line);
  }
  return output.length?output:[''];
 }
-function photoItems(ctx,names,width){
- ctx.font=photoFont(27);
- const entries=names.map((name,i)=>({serial:gu(i+1)+'.',lines:photoWrap(ctx,name,width-45)}));
- const heights=entries.map(item=>Math.max(40,item.lines.length*37+5));
- return {entries,heights,height:heights.reduce((sum,n)=>sum+n,0)};
+// Villages flow into short chips; no empty fixed-size column beside them.
+function photoVillageLayout(ctx,names,width){
+ ctx.font=photoFont(30,500);
+ const result=[];let x=0,y=0,rowH=0;
+ for(const name of names){
+  const measured=ctx.measureText(name).width;
+  const tagW=Math.min(width,Math.ceil(measured+32));
+  if(x&&x+tagW>width){y+=rowH+8;x=0;rowH=0;}
+  const lines=photoWrap(ctx,name,tagW-28);
+  const tagH=Math.max(45,lines.length*38+10);
+  result.push({name,x,y,w:tagW,h:tagH,lines});
+  x+=tagW+8;rowH=Math.max(rowH,tagH);
+ }
+ return {items:result,height:y+rowH};
+}
+// Saint names use reading-order pairs. An odd last name takes the full row,
+// eliminating the large unused half-column seen in fixed two-column lists.
+function photoSaintLayout(ctx,names,width){
+ ctx.font=photoFont(32,500);
+ const gap=20,colW=(width-gap)/2;
+ const rows=[];let height=0;
+ for(let i=0;i<names.length;i+=2){
+  const paired=i+1<names.length;
+  const lineWidth=(paired?colW:width)-43;
+  const entries=[i,...(paired?[i+1]:[])].map(index=>{
+   const lines=photoWrap(ctx,names[index],lineWidth);
+   return {index,lines,h:Math.max(46,lines.length*42+4)};
+  });
+  const h=Math.max(...entries.map(e=>e.h));
+  rows.push({entries,h,paired,colW,gap});height+=h;
+ }
+ return {rows,height};
 }
 function photoBuildLayout(ctx){
- const cardX=PHOTO_PAD,cardW=PHOTO_W-PHOTO_PAD*2;
- const rows=state.sections.map((section,index)=>({section,index,v:selectedFor('villages',section.id),s:selectedFor('saints',section.id)}))
-  .filter(row=>row.v.length||row.s.length);
- let y=232;
+ const rows=state.sections.map((section,index)=>({section,index,
+  villages:selectedFor('villages',section.id),saints:selectedFor('saints',section.id)}))
+  .filter(row=>row.villages.length||row.saints.length);
+ const innerW=PHOTO_W-PHOTO_PAD*2;
+ const labelWidth=120;
+ const contentW=innerW-54-labelWidth;
+ let y=171;
  const cards=[];
  for(const row of rows){
-  const twoColumns=row.v.length>0&&row.s.length>0;
-  const innerX=cardX+26,innerW=cardW-52;
-  const villageWidth=twoColumns?Math.floor(innerW*.415):innerW;
-  const saintWidth=twoColumns?innerW-villageWidth-24:innerW;
-  const villageX=innerX;
-  const saintX=twoColumns?innerX+villageWidth+24:innerX;
-  ctx.font=photoFont(31,700);
-  const heading=photoWrap(ctx,row.section.name,cardW-91-245);
-  const headH=Math.max(81,26+heading.length*39+20);
-  const left=photoItems(ctx,row.v,villageWidth);
-  const right=photoItems(ctx,row.s,saintWidth);
-  const listHeight=Math.max(row.v.length?left.height:0,row.s.length?right.height:0);
-  const bodyH=20+34+10+listHeight+23;
+  ctx.font=photoFont(37,700);
+  const titleLines=photoWrap(ctx,row.section.name,innerW-370);
+  const headerH=Math.max(65,18+titleLines.length*44+12);
+  const villages=row.villages.length?photoVillageLayout(ctx,row.villages,contentW):null;
+  const villageH=villages?Math.max(62,villages.height+28):0;
+  const saints=row.saints.length?photoSaintLayout(ctx,row.saints,contentW):null;
+  const saintH=saints?Math.max(65,saints.height+20):0;
+  let notes=null,notesH=0;
   const noteText=(row.section.notes||'').trim();
-  let noteLines=[];let noteH=0;
-  if(noteText){ctx.font=photoFont(21);noteLines=photoWrap(ctx,'નોંધ : '+noteText,innerW-34);noteH=18+noteLines.length*31+22;}
-  const h=headH+bodyH+noteH;
-  cards.push({...row,x:cardX,y,w:cardW,h,innerX,innerW,headH,villageX,villageWidth,saintX,saintWidth,twoColumns,left,right,noteLines,noteH,heading});
-  y+=h+17;
+  if(noteText){
+   ctx.font=photoFont(23);
+   notes=photoWrap(ctx,'નોંધ : '+noteText,innerW-66);
+   notesH=notes.length*34+23;
+  }
+  const cardH=headerH+villageH+saintH+notesH;
+  cards.push({...row,x:PHOTO_PAD,y,w:innerW,h:cardH,titleLines,headerH,
+   villageH,saintH,notesH,notes,villagesLayout:villages,saintsLayout:saints,
+   labelWidth,contentW});
+  y+=cardH+10;
  }
- return {rows,cards,height:Math.ceil(y+40),totalV:rows.reduce((s,r)=>s+r.v.length,0),totalS:rows.reduce((s,r)=>s+r.s.length,0)};
+ return {rows,cards,height:Math.ceil(y+23),
+  totalVillages:rows.reduce((n,r)=>n+r.villages.length,0),
+  totalSaints:rows.reduce((n,r)=>n+r.saints.length,0)};
 }
-function drawPhotoList(ctx,items,x,y){
- let yy=y;
- for(let i=0;i<items.entries.length;i++){
-  const item=items.entries[i];
-  ctx.font=photoFont(20,700);ctx.fillStyle=PHOTO_COLOR.number;ctx.fillText(item.serial,x,yy+5);
-  ctx.font=photoFont(27);ctx.fillStyle=PHOTO_COLOR.ink;
-  item.lines.forEach((line,j)=>ctx.fillText(line,x+43,yy+j*37));
-  yy+=items.heights[i];
- }
+function photoDrawLabels(ctx,card,y,h,text){
+ photoRounded(ctx,card.x+1,y,card.labelWidth+25,h,0,PHOTO_COLOR.label);
+ ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(25,700);
+ ctx.fillText(text,card.x+22,y+15);
+ photoRule(ctx,card.x+1,y,card.w-2);
 }
 function drawPhoto(ctx,layout){
- const {cards,rows,totalV,totalS}=layout;
  ctx.fillStyle=PHOTO_COLOR.page;ctx.fillRect(0,0,PHOTO_W,layout.height);
- const w=PHOTO_W-PHOTO_PAD*2;
- // Restrained title panel; a report-style image rather than a tiny screenshot.
- photoRounded(ctx,PHOTO_PAD,40,w,164,20,PHOTO_COLOR.card);
- photoRounded(ctx,PHOTO_PAD,40,7,164,[20,0,0,20],PHOTO_COLOR.accent);
- ctx.fillStyle=PHOTO_COLOR.accent;ctx.font=photoFont(19,700);
- ctx.fillText('વિચરણ આયોજન',PHOTO_PAD+31,60);
- ctx.fillStyle=PHOTO_COLOR.ink;ctx.font=photoFont(39,700);
- ctx.fillText('સંત વિચરણ વિભાગો',PHOTO_PAD+31,88);
- ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(21);
- ctx.fillText('ગામડાં અને સંતોની વિભાગવાર ફાળવણી',PHOTO_PAD+31,150);
- // Compact facts, aligned to the upper-right of the heading.
- const badgeX=PHOTO_W-PHOTO_PAD-286;
- photoRounded(ctx,badgeX,82,262,76,12,'#fbf0e7');
- ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(22,700);
- ctx.fillText(gu(rows.length)+' વિભાગ',badgeX+18,90);
+ // A compact saffron heading, keeping most of the image available for the allocation.
+ photoRounded(ctx,PHOTO_PAD,24,PHOTO_W-PHOTO_PAD*2,128,16,PHOTO_COLOR.white);
+ photoRounded(ctx,PHOTO_PAD,24,8,128,[16,0,0,16],PHOTO_COLOR.accent);
+ ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(20,700);
+ ctx.fillText('વિચરણ આયોજન',PHOTO_PAD+26,37);
+ ctx.fillStyle=PHOTO_COLOR.ink;ctx.font=photoFont(44,700);
+ ctx.fillText('સંત વિચરણ વિભાગો',PHOTO_PAD+26,66);
+ ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(22);
+ ctx.fillText('ગામડાં અને સંતોની વિભાગવાર ફાળવણી',PHOTO_PAD+28,115);
+ const x=PHOTO_W-PHOTO_PAD-273;
+ photoRounded(ctx,x,49,251,77,12,PHOTO_COLOR.accentPale);
+ ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(25,700);
+ ctx.fillText(gu(layout.rows.length)+' વિભાગ',x+17,58);
  ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(18);
- ctx.fillText(gu(totalV)+' ગામડાં  ·  '+gu(totalS)+' સંતો',badgeX+18,128);
- for(const c of cards){
-  photoRounded(ctx,c.x,c.y,c.w,c.h,17,PHOTO_COLOR.card);
-  // Thin perimeter for a print-like visual hierarchy.
+ ctx.fillText(gu(layout.totalVillages)+' ગામડાં  ·  '+gu(layout.totalSaints)+' સંતો',x+17,95);
+ for(const card of layout.cards){
+  photoRounded(ctx,card.x,card.y,card.w,card.h,14,PHOTO_COLOR.white);
   ctx.strokeStyle=PHOTO_COLOR.line;ctx.lineWidth=1;
-  ctx.beginPath();ctx.roundRect(c.x+.5,c.y+.5,c.w-1,c.h-1,17);ctx.stroke();
-  photoRounded(ctx,c.x+20,c.y+19,54,48,11,PHOTO_COLOR.soft);
+  ctx.beginPath();ctx.roundRect(card.x+.5,card.y+.5,card.w-1,card.h-1,14);ctx.stroke();
+  photoRounded(ctx,card.x+17,card.y+13,47,41,10,PHOTO_COLOR.accentSoft);
   ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(23,700);
-  ctx.fillText(gu(String(c.index+1).padStart(2,'0')),c.x+31,c.y+29);
-  ctx.fillStyle=PHOTO_COLOR.ink;ctx.font=photoFont(31,700);
-  c.heading.forEach((line,j)=>ctx.fillText(line,c.x+91,c.y+25+j*39));
-  // Group stats on right of header.
-  ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(18);
-  const counts=gu(c.v.length)+' ગામડાં · '+gu(c.s.length)+' સંતો';
-  ctx.fillText(counts,c.x+c.w-ctx.measureText(counts).width-25,c.y+36);
-  const dividerY=c.y+c.headH;
-  photoLine(ctx,c.x+26,dividerY,c.x+c.w-26,dividerY);
-  const headingY=dividerY+19;
-  const listY=headingY+44;
-  if(c.v.length){
-   ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(23,700);
-   ctx.fillText('ગામડાં',c.villageX,headingY);
-   drawPhotoList(ctx,c.left,c.villageX,listY);
+  ctx.fillText(gu(String(card.index+1).padStart(2,'0')),card.x+25,card.y+20);
+  ctx.fillStyle=PHOTO_COLOR.ink;ctx.font=photoFont(37,700);
+  card.titleLines.forEach((text,j)=>ctx.fillText(text,card.x+78,card.y+14+j*44));
+  const stats=gu(card.villages.length)+' ગામડાં  ·  '+gu(card.saints.length)+' સંતો';
+  ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(20);
+  ctx.fillText(stats,card.x+card.w-ctx.measureText(stats).width-23,card.y+25);
+  let y=card.y+card.headerH;
+  const contentX=card.x+card.labelWidth+25;
+  if(card.villagesLayout){
+   photoDrawLabels(ctx,card,y,card.villageH,'ગામડાં');
+   for(const tag of card.villagesLayout.items){
+    const tx=contentX+tag.x,ty=y+14+tag.y;
+    photoRounded(ctx,tx,ty,tag.w,tag.h,9,PHOTO_COLOR.tag);
+    ctx.strokeStyle=PHOTO_COLOR.tagLine;ctx.lineWidth=.7;
+    ctx.beginPath();ctx.roundRect(tx+.5,ty+.5,tag.w-1,tag.h-1,9);ctx.stroke();
+    ctx.fillStyle=PHOTO_COLOR.ink;ctx.font=photoFont(30,500);
+    tag.lines.forEach((t,i)=>ctx.fillText(t,tx+14,ty+6+i*38));
+   }
+   y+=card.villageH;
   }
-  if(c.s.length){
-   ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(23,700);
-   ctx.fillText('સંતો',c.saintX,headingY);
-   drawPhotoList(ctx,c.right,c.saintX,listY);
+  if(card.saintsLayout){
+   photoDrawLabels(ctx,card,y,card.saintH,'સંતો');
+   const saintLayout=card.saintsLayout;let yy=y+12;
+   for(const row of saintLayout.rows){
+    for(let c=0;c<row.entries.length;c++){
+     const entry=row.entries[c];
+     const xx=contentX+c*(row.colW+row.gap);
+     ctx.fillStyle=PHOTO_COLOR.accent;ctx.font=photoFont(21,700);
+     ctx.fillText(gu(entry.index+1)+'.',xx,yy+6);
+     ctx.fillStyle=PHOTO_COLOR.ink;ctx.font=photoFont(32,500);
+     entry.lines.forEach((line,j)=>ctx.fillText(line,xx+41,yy+j*42));
+    }
+    yy+=row.h;
+   }
+   y+=card.saintH;
   }
-  if(c.twoColumns){
-   const x=c.villageX+c.villageWidth+11;
-   photoLine(ctx,x,headingY,x,c.y+c.headH+20+34+10+Math.max(c.left.height,c.right.height), '#ecdfd4');
-  }
-  if(c.noteLines.length){
-   const nY=c.y+c.h-c.noteH+5;
-   photoLine(ctx,c.innerX,nY,c.innerX+c.innerW,nY);
-   ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(21);
-   c.noteLines.forEach((line,j)=>ctx.fillText(line,c.innerX+10,nY+13+j*31));
+  if(card.notes){
+   photoRule(ctx,card.x+1,y,card.w-2);
+   ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(23);
+   card.notes.forEach((line,j)=>ctx.fillText(line,card.x+22,y+10+j*34));
   }
  }
+ // No footer, date or additional decorations: the image ends immediately after the last card.
 }
 async function exportPhoto(){
  const button=document.getElementById('imageBtn');
@@ -597,20 +633,24 @@ async function exportPhoto(){
  if(!hasAny){alert('ફોટો બનાવવા પહેલાં કોઈ વિભાગમાં ગામડાં અથવા સંતો પસંદ કરો.');return;}
  const label=button.innerHTML;button.disabled=true;button.textContent='ફોટો તૈયાર થાય છે…';
  try{
-  // Wait for Bhujmandir Gujarati typefaces; system Gujarati font is the fallback.
-  await Promise.allSettled([document.fonts.load(photoFont(27)),document.fonts.load(photoFont(31,700))]);
-  const work=document.createElement('canvas');const measure=work.getContext('2d');
+  await Promise.allSettled([
+   document.fonts.load(photoFont(30,500)),document.fonts.load(photoFont(32,500)),
+   document.fonts.load(photoFont(37,700)),document.fonts.load(photoFont(44,700))
+  ]);
+  const measure=document.createElement('canvas').getContext('2d');
   if(!measure)throw Error('Canvas unavailable');
   const layout=photoBuildLayout(measure);
-  // Target a crisp PNG while controlling memory on older mobile phones.
-  const scale=Math.min(1.6,Math.sqrt(24000000/(PHOTO_W*layout.height)),14000/layout.height);
-  if(scale<0.75)throw Error('Too many divisions for one image');
-  work.width=Math.round(PHOTO_W*scale);work.height=Math.round(layout.height*scale);
-  const ctx=work.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
+  // High-resolution single image; adapt only the pixel density, never shrink type in the layout.
+  const scale=Math.min(2,Math.sqrt(32000000/(PHOTO_W*layout.height)),16000/layout.height);
+  if(scale<.7)throw Error('Too much content for a single canvas');
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.round(PHOTO_W*scale);
+  canvas.height=Math.round(layout.height*scale);
+  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
   ctx.scale(scale,scale);ctx.textBaseline='top';
   drawPhoto(ctx,layout);
-  const blob=await new Promise(resolve=>work.toBlob(resolve,'image/png'));
-  if(!blob)throw Error('Could not create PNG');
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!blob)throw Error('PNG creation failed');
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=url;a.download='Sant-Vicharan-Vibhag.png';
   document.body.appendChild(a);a.click();a.remove();
