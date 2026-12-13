@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fbf8f3">
+<meta name="theme-color" content="#fdf8f2">
 <title>સંત વિચરણ આયોજન</title>
 <style>
 @font-face {
@@ -20,289 +20,192 @@
 }
 :root {
   color-scheme: light;
-  --page: #fbf8f3;
+  --page: #f8f4ee;
   --surface: #ffffff;
-  --soft: #fff7ed;
-  --soft-hover: #fdf0df;
-  --line: #eadfd2;
-  --ink: #332c27;
-  --muted: #82756b;
-  --accent: #a95c3b;
-  --accent-hover: #8d472e;
-  --accent-light: #faeae0;
-  --shadow: 0 5px 22px rgba(74, 45, 25, .035);
+  --soft: #fff6eb;
+  --line: #e4d5c3;
+  --ink: #291d16;
+  --muted: #6e5d52;
+  --accent: #9a3e1b;
+  --accent-hover: #7c2f12;
+  --accent-light: #fde8d7;
+  
+  --village-ink: #166534;
+  --village-surface: #f0fdf4;
+  --village-edge: #bbf7d0;
+  --village-chip-border: #86efac;
+
+  --saint-ink: #1e3a8a;
+  --saint-surface: #eff6ff;
+  --saint-edge: #bfdbfe;
+  --saint-chip-border: #93c5fd;
+
+  --shadow: 0 8px 24px rgba(68, 38, 18, 0.05);
   --font: "Bhujmandir Hari", "Noto Sans Gujarati", "Nirmala UI", "Shruti", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body { 
+  margin: 0; 
+  background: linear-gradient(180deg, #fdf8f2 0%, #f6efe6 100%); 
+  color: var(--ink); 
+  font-family: var(--font); 
+  line-height: 1.55; 
+  -webkit-font-smoothing: antialiased; 
+  min-height: 100vh;
+}
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
-button:focus-visible, input:focus-visible, textarea:focus-visible, .option:focus-within { outline: 3px solid #deab87; outline-offset: 3px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, .option:focus-within { outline: 3px solid #d97706; outline-offset: 2px; }
 svg { width: 19px; height: 19px; flex: 0 0 auto; }
-.container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
-.topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
-.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 108px; padding-block: 22px; }
+.container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+/* Topbar */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 2px 14px rgba(68, 38, 18, 0.04); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 94px; padding-block: 18px; }
 .brand { display: flex; gap: 14px; align-items: center; min-width: 0; }
-.brand-mark { width: 49px; height: 49px; flex: 0 0 auto; display: grid; place-items: center; background: var(--accent-light); color: var(--accent); border-radius: 15px; }
+.brand-mark { width: 48px; height: 48px; flex: 0 0 auto; display: grid; place-items: center; background: linear-gradient(135deg, #fde8d7, #fbd5b5); color: var(--accent); border: 1px solid #f5c29b; border-radius: 14px; }
 .brand-mark svg { width: 25px; height: 25px; }
-.brand h1 { margin: 0; font-size: clamp(20px, 2.5vw, 26px); font-weight: 800; line-height: 1.38; letter-spacing: -.015em; }
-.brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-.top-actions { display: flex; gap: 9px; align-items: center; flex: 0 0 auto; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 43px; padding: 10px 16px; border-radius: 11px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; font-size: 14px; white-space: nowrap; transition: background .15s ease, transform .15s ease, border-color .15s ease; }
-.btn:hover { background: var(--soft); border-color: #d9c6b4; }
+.brand h1 { margin: 0; font-size: clamp(21px, 2.5vw, 27px); font-weight: 800; line-height: 1.35; color: #3b180b; }
+.brand p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); font-weight: 500; }
+.top-actions { display: flex; gap: 10px; align-items: center; flex: 0 0 auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 11px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; font-size: 14px; white-space: nowrap; transition: all .15s ease; }
+.btn:hover { background: var(--soft); border-color: #cfa98a; }
 .btn:active { transform: translateY(1px); }
-.btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+.btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(154, 62, 27, 0.22); }
 .btn.primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
-.btn svg { width: 17px; height: 17px; }
-main.container { padding-block: 32px 55px; }
-.section-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 19px; }
-.section-intro h2 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 20px; line-height: 1.35; font-weight: 800; }
-.section-count { color: var(--accent); background: var(--accent-light); border-radius: 9px; padding: 3px 9px; font-size: 14px; font-weight: 800; }
-.section-intro p { color: var(--muted); margin: 6px 0 0; font-size: 13px; }
-.overview { display: flex; flex-wrap: wrap; gap: 7px 16px; align-items: center; font-size: 13px; color: #65574c; }
-.overview strong { color: var(--accent); font-weight: 800; }
-.overview .dot { width: 4px; height: 4px; background: #ccbaa9; border-radius: 50%; }
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; align-items: start; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 19px; padding: 20px; min-width: 0; box-shadow: var(--shadow); }
-.card-header { display: flex; align-items: center; gap: 11px; padding-bottom: 18px; }
-.card-index { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px; padding-inline: 8px; border-radius: 10px; background: #f7eee6; color: var(--accent); font-weight: 800; font-size: 13px; }
-.card-name { flex: 1; min-width: 0; height: 39px; border: 1px solid transparent; border-radius: 8px; padding-inline: 4px; background: transparent; color: var(--ink); font-size: 18px; font-weight: 800; }
-.card-name:hover { background: #faf6f0; }
-.card-name:focus { border-color: #d4b19c; background: #fffcf8; outline: none; }
-.icon-btn { border: 0; background: transparent; display: grid; place-items: center; color: #9c8c7e; border-radius: 9px; width: 38px; height: 38px; padding: 0; }
-.icon-btn:hover { color: #ac433b; background: #fff1eb; }
-.icon-btn svg { width: 18px; height: 18px; }
-.tile-list { display: grid; gap: 10px; }
-.assignment-tile { display: block; width: 100%; background: #fff; border: 1px solid #e8dfd6; border-radius: 12px; text-align: left; color: var(--ink); padding: 15px 15px 14px; transition: background .16s ease, border-color .16s ease, box-shadow .16s ease; }
-.assignment-tile:hover { background: #fffcf8; border-color: #c9a88f; box-shadow: 0 4px 14px rgba(120, 70, 45, .045); }
-.assignment-tile:active { background: var(--soft); }
-.assignment-tile.has-selection { background: #fffbf7; }
+#imageBtn { border-color: #e6b89c; background: #fff7f0; color: #8c3818; }
+#imageBtn:hover { background: #fde8d7; border-color: #c98a63; }
+
+/* Main Content */
+main.container { padding-block: 28px 55px; }
+.section-intro { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; }
+.section-intro h2 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 20px; line-height: 1.35; font-weight: 800; color: #3b180b; }
+.section-count { color: var(--accent); background: var(--accent-light); border: 1px solid #f5c29b; border-radius: 9px; padding: 2px 10px; font-size: 14px; font-weight: 800; }
+.section-intro p { color: var(--muted); margin: 4px 0 0; font-size: 13px; }
+.overview { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13.5px; }
+.overview > span { border-radius: 10px; padding: 6px 12px; font-weight: 700; border: 1px solid; }
+.overview .status-villages { color: var(--village-ink); border-color: var(--village-edge); background: var(--village-surface); }
+.overview .status-saints { color: var(--saint-ink); border-color: var(--saint-edge); background: var(--saint-surface); }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.card { background: var(--surface); border: 1px solid #e2d1be; border-radius: 18px; padding: 18px; min-width: 0; box-shadow: var(--shadow); overflow: hidden; }
+.card-header { display: flex; align-items: center; gap: 11px; margin: -18px -18px 16px; padding: 15px 18px; background: linear-gradient(105deg, #fde8d7 0%, #fff8f2 95%); border-bottom: 1px solid #ebd5c1; }
+.card-index { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding-inline: 8px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 2px 6px rgba(154, 62, 27, 0.25); }
+.card-name { flex: 1; min-width: 0; height: 38px; border: 1px solid transparent; border-radius: 8px; padding-inline: 6px; background: transparent; color: #3b180b; font-size: 19px; font-weight: 800; }
+.card-name:hover { background: rgba(255, 255, 255, 0.6); }
+.card-name:focus { border-color: #c98a63; background: #ffffff; outline: none; }
+.icon-btn { border: 0; background: transparent; display: grid; place-items: center; color: #8c7365; border-radius: 9px; width: 38px; height: 38px; padding: 0; transition: all .15s ease; }
+.icon-btn:hover { color: #b91c1c; background: #fee2e2; }
+
+/* Assignment Tiles */
+.tile-list { display: grid; gap: 12px; }
+.assignment-tile { display: block; width: 100%; border: 1.5px solid transparent; border-radius: 14px; text-align: left; padding: 14px 15px; transition: all .16s ease; }
+.assignment-tile.type-villages { background: var(--village-surface); border-color: var(--village-edge); }
+.assignment-tile.type-saints { background: var(--saint-surface); border-color: var(--saint-edge); }
+.assignment-tile.type-villages:hover { background: #e3f9eb; border-color: #4ade80; box-shadow: 0 4px 14px rgba(22, 101, 52, 0.08); }
+.assignment-tile.type-saints:hover { background: #e0edff; border-color: #60a5fa; box-shadow: 0 4px 14px rgba(30, 58, 138, 0.08); }
 .tile-line { display: flex; align-items: center; gap: 10px; }
-.tile-icon { display: grid; place-items: center; width: 33px; height: 33px; flex: 0 0 auto; border-radius: 10px; background: #f6eee5; color: #a46142; }
-.tile-icon svg { width: 18px; height: 18px; }
-.tile-title { font-size: 15px; font-weight: 800; flex: 1; }
-.tile-count { font-size: 12px; font-weight: 700; color: var(--accent); background: #f8ecdf; border-radius: 999px; padding: 4px 8px; white-space: nowrap; }
-.tile-chevron { color: #9f8879; width: 17px; height: 17px; }
-.tile-preview { display: block; padding: 9px 0 0 43px; font-size: 13px; line-height: 1.65; color: #7f7064; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.assignment-tile.has-selection .tile-preview { color: #56483d; }
-.card-notes { display: flex; gap: 9px; align-items: flex-start; margin-top: 15px; padding: 1px 2px 0; }
-.card-notes svg { margin-top: 12px; width: 15px; height: 15px; color: #b29f8e; }
-.card-notes textarea { width: 100%; min-width: 0; min-height: 39px; max-height: 160px; resize: vertical; border: 1px solid transparent; border-bottom: 1px solid #eee5da; border-radius: 3px; background: transparent; padding: 8px 6px; color: #69584c; font-size: 13px; }
-.card-notes textarea::placeholder { color: #a39284; }
-.card-notes textarea:focus { outline: none; border-color: #d4ae93; background: #fffbf6; }
-.empty-state { grid-column: 1/-1; padding: 56px 20px; background: #fff; border: 1px dashed #d9c5b0; border-radius: 16px; text-align: center; color: var(--muted); }
-.autosave { margin: 21px 2px 0; font-size: 12px; color: #948678; }
+.tile-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 10px; }
+.type-villages .tile-icon { background: #dcfce7; color: var(--village-ink); }
+.type-saints .tile-icon { background: #dbeafe; color: var(--saint-ink); }
+.tile-title { font-size: 16px; font-weight: 800; flex: 1; }
+.type-villages .tile-title { color: var(--village-ink); }
+.type-saints .tile-title { color: var(--saint-ink); }
+.tile-count { font-size: 13px; font-weight: 800; border-radius: 8px; padding: 4px 10px; white-space: nowrap; }
+.type-villages .tile-count { background: #dcfce7; color: var(--village-ink); }
+.type-saints .tile-count { background: #dbeafe; color: var(--saint-ink); }
+.type-villages .tile-chevron { color: #16a34a; }
+.type-saints .tile-chevron { color: #2563eb; }
+
+.tile-preview { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 7px; margin-top: 12px; }
+.preview-chip { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-size: 14px; line-height: 1.45; font-weight: 700; background: #ffffff; border: 1px solid; border-radius: 8px; padding: 5px 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+.type-villages .preview-chip { color: #14532d; border-color: var(--village-chip-border); }
+.type-saints .preview-chip { color: #1e3a8a; border-color: var(--saint-chip-border); }
+.preview-empty { display: block; color: #6e5d52; font-size: 13.5px; padding: 2px 0; }
+
+/* Notes */
+.card-notes { display: flex; gap: 9px; align-items: flex-start; margin-top: 14px; padding-top: 4px; }
+.card-notes svg { margin-top: 10px; width: 16px; height: 16px; color: #9c8676; }
+.card-notes textarea { width: 100%; min-width: 0; min-height: 38px; max-height: 160px; resize: vertical; border: 1px solid transparent; border-bottom: 1px solid #e2d1be; border-radius: 6px; background: #fdfbf8; padding: 8px 10px; color: #4a3b32; font-size: 13.5px; }
+.card-notes textarea::placeholder { color: #9c8676; }
+.card-notes textarea:focus { outline: none; border-color: #c98a63; background: #ffffff; }
+
+.empty-state { grid-column: 1/-1; padding: 56px 20px; background: #fff; border: 2px dashed #d6bfa9; border-radius: 16px; text-align: center; color: var(--muted); font-weight: 600; }
+.autosave { margin: 22px 2px 0; font-size: 12.5px; color: #7c6b5e; text-align: center; }
+
+/* Modal Picker */
 .modal-open { overflow: hidden; }
 .modal-backdrop[hidden] { display: none; }
-.modal-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: center; align-items: center; padding: 20px; background: rgba(31, 25, 21, .52); backdrop-filter: blur(3px); }
-.picker { display: flex; flex-direction: column; width: min(580px, 100%); max-height: min(740px, calc(100dvh - 40px)); min-height: 330px; background: #fffdfa; border: 1px solid #f5e8d9; border-radius: 20px; box-shadow: 0 26px 70px rgba(34, 24, 15, .24); overflow: hidden; }
-.picker-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 25px 25px 13px; }
-.picker-kicker { color: var(--accent); font-weight: 800; font-size: 12px; margin: 0 0 3px; }
-.picker-header h2 { font-size: 23px; margin: 0; line-height: 1.4; font-weight: 800; }
-.picker-header .icon-btn { background: #f7eee6; color: #836c5b; }
-.picker-header .icon-btn:hover { background: #f0dfd0; }
-.picker-tools { padding: 7px 25px 14px; }
-.search-wrap { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 11px; height: 46px; padding: 0 13px; background: #fff; }
-.search-wrap:focus-within { border-color: #c18f6d; box-shadow: 0 0 0 3px #f6e7d9; }
-.search-wrap svg { color: #a08c7c; width: 18px; }
-.search-wrap input { flex: 1; min-width: 0; border: 0; outline: none; height: 100%; background: transparent; font-size: 14px; color: var(--ink); }
-.search-wrap input:focus { outline: none; }
-.search-wrap input::placeholder { color: #a08f80; }
-.picker-subline { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 11px; font-size: 12px; color: var(--muted); }
+.modal-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: center; align-items: center; padding: 20px; background: rgba(28, 19, 13, 0.58); backdrop-filter: blur(4px); }
+.picker { display: flex; flex-direction: column; width: min(580px, 100%); max-height: min(740px, calc(100dvh - 40px)); min-height: 330px; background: #fffdfa; border: 1px solid #ead8c5; border-radius: 20px; box-shadow: 0 26px 70px rgba(28, 19, 13, 0.3); overflow: hidden; }
+.picker-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 22px 24px 12px; background: #fdf8f2; border-bottom: 1px solid #f0e2d3; }
+.picker-kicker { color: var(--accent); font-weight: 800; font-size: 13px; margin: 0 0 2px; }
+.picker-header h2 { font-size: 22px; margin: 0; line-height: 1.35; font-weight: 800; color: #291d16; }
+.picker-header .icon-btn { background: #f3e6d8; color: #6e5d52; }
+.picker-header .icon-btn:hover { background: #e6d2be; color: #291d16; }
+.picker-tools { padding: 12px 24px; }
+.search-wrap { display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--line); border-radius: 11px; height: 46px; padding: 0 13px; background: #fff; }
+.search-wrap:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px #fde8d7; }
+.search-wrap svg { color: #8c7365; width: 18px; }
+.search-wrap input { flex: 1; min-width: 0; border: 0; outline: none; height: 100%; background: transparent; font-size: 14.5px; color: var(--ink); }
+.picker-subline { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 10px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
 .picker-selection { color: var(--accent); font-weight: 800; }
-/* A single compact row of optional geographic suggestions in the village picker. */
-.nearby-panel { padding: 10px 25px 12px; border-top: 1px solid #f0e6da; background: #fffaf5; }
+
+/* Nearby Chips */
+.nearby-panel { padding: 10px 24px 12px; border-top: 1px solid #f0e2d3; background: #faf5ee; }
 .nearby-panel[hidden] { display: none; }
 .nearby-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 9px; margin-bottom: 8px; }
-.nearby-heading strong { font-size: 13px; color: #674c3d; }
-.nearby-heading span { font-size: 11px; color: #948273; }
-.nearby-scroll { display: flex; gap: 7px; overflow-x: auto; overscroll-behavior-x: contain; padding: 2px 0 5px; scrollbar-width: thin; scrollbar-color: #e3d2bf transparent; }
-.nearby-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 11px; border: 1px solid #e8d6c4; border-radius: 9px; color: #714b35; background: #fff; font-family: var(--font); font-size: 12px; font-weight: 700; white-space: nowrap; }
-.nearby-chip:hover { background: #fdf1e5; border-color: #cda58b; }
-.nearby-chip.is-selected { color: #fff; background: #a95c3b; border-color: #a95c3b; }
-.nearby-chip .chip-count { font-size: 11px; opacity: .8; }
-.nearby-caption { min-height: 16px; margin: 4px 0 0; font-size: 11px; color: #8b796c; }
-.picker-list { overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 170px; padding: 0 17px 10px 25px; scrollbar-color: #d9c6b4 transparent; scrollbar-width: thin; }
-.option { display: flex; gap: 13px; align-items: center; width: calc(100% - 8px); padding: 12px 11px; border-bottom: 1px solid #f2ebe3; border-radius: 8px; cursor: pointer; transition: background .13s ease; }
-.option:hover { background: #fbf6ef; }
-.option.selected { background: #fff5eb; }
+.nearby-heading strong { font-size: 13px; color: #5c3a24; }
+.nearby-heading span { font-size: 11.5px; color: #8c7365; }
+.nearby-scroll { display: flex; gap: 7px; overflow-x: auto; overscroll-behavior-x: contain; padding: 2px 0 5px; scrollbar-width: thin; }
+.nearby-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 12px; border: 1px solid #dfc8b2; border-radius: 9px; color: #5c3a24; background: #fff; font-size: 12.5px; font-weight: 700; white-space: nowrap; transition: all .14s ease; }
+.nearby-chip:hover { background: #fde8d7; border-color: #c98a63; }
+.nearby-chip.is-selected { color: #fff; background: var(--village-ink); border-color: var(--village-ink); }
+.nearby-chip .chip-count { font-size: 11.5px; opacity: .85; }
+.nearby-caption { min-height: 16px; margin: 4px 0 0; font-size: 11.5px; color: #7c6b5e; }
+
+/* Option List */
+.picker-list { overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 170px; padding: 4px 16px 12px 24px; }
+.option { display: flex; gap: 13px; align-items: center; width: calc(100% - 8px); padding: 12px; border-bottom: 1px solid #f2e8dc; border-radius: 10px; cursor: pointer; transition: background .13s ease; }
+.option:hover { background: #faf4ec; }
+.option.selected { background: #fff4e6; }
 .option input { flex: 0 0 auto; width: 19px; height: 19px; margin: 0; cursor: pointer; accent-color: var(--accent); }
-.option-label { flex: 1; min-width: 0; font-size: 14px; line-height: 1.6; font-weight: 600; }
-.option-sub { display: block; font-size: 11px; font-weight: 400; color: #a06c4f; margin-top: 1px; }
-.no-results { text-align: center; color: var(--muted); padding: 36px 10px; font-size: 13px; }
-.picker-footer { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 25px 20px; border-top: 1px solid var(--line); background: #fffdfa; }
-.picker-hint { font-size: 11px; color: var(--muted); max-width: 205px; line-height: 1.6; }
-.picker-footer-actions { display: flex; gap: 9px; }
+.option-label { flex: 1; min-width: 0; font-size: 15px; line-height: 1.5; font-weight: 700; }
+.option-sub { display: block; font-size: 12px; font-weight: 500; color: #9a3e1b; margin-top: 2px; }
+.no-results { text-align: center; color: var(--muted); padding: 36px 10px; font-size: 14px; }
+
+.picker.is-villages .picker-kicker, .picker.is-villages .picker-selection { color: var(--village-ink); }
+.picker.is-saints .picker-kicker, .picker.is-saints .picker-selection { color: var(--saint-ink); }
+.picker.is-villages .option.selected { background: #f0fdf4; }
+.picker.is-saints .option.selected { background: #eff6ff; }
+.picker.is-villages .option input { accent-color: var(--village-ink); }
+.picker.is-saints .option input { accent-color: var(--saint-ink); }
+.picker.is-villages .option.selected .option-label { color: #14532d; }
+.picker.is-saints .option.selected .option-label { color: #1e3a8a; }
+
+.picker-footer { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 24px 18px; border-top: 1px solid var(--line); background: #fdf8f2; }
+.picker-hint { font-size: 12px; color: var(--muted); max-width: 210px; line-height: 1.5; }
+.picker-footer-actions { display: flex; gap: 10px; }
+
 @media(max-width: 880px) {
   .cards { grid-template-columns: 1fr; }
-  .card { max-width: none; }
-  .section-intro { align-items: center; }
+  .section-intro { flex-direction: column; align-items: flex-start; }
 }
 @media(max-width: 600px) {
-  .container { width: min(100% - 30px, 1120px); }
-  .topbar-inner { flex-direction: column; align-items: stretch; gap: 17px; padding-block: 21px 19px; }
-  .brand { gap: 11px; }
-  .brand-mark { width: 43px; height: 43px; border-radius: 12px; }
-  .brand h1 { font-size: 22px; }
-  .brand p { font-size: 12px; }
+  .container { width: min(100% - 28px, 1120px); }
+  .topbar-inner { flex-direction: column; align-items: stretch; gap: 15px; padding-block: 16px; }
   .top-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 9px; }
-  .top-actions .btn { padding: 10px 8px; min-width: 0; font-size: 13px; }
-  main.container { padding-block: 25px 44px; }
-  .section-intro { display: block; margin-bottom: 16px; }
-  .section-intro h2 { font-size: 18px; }
-  .section-intro p { font-size: 12px; margin: 3px 0 0; }
-  .overview { margin-top: 10px; font-size: 12px; }
-  .cards { gap: 12px; }
-  .card { padding: 15px; border-radius: 15px; }
-  .card-header { gap: 9px; padding-bottom: 12px; }
-  .card-name { font-size: 17px; }
-  .tile-list { gap: 8px; }
-  .assignment-tile { padding: 12px; }
-  .tile-preview { padding-left: 42px; font-size: 12px; }
+  .card { padding: 14px; border-radius: 15px; }
+  .card-header { margin: -14px -14px 14px; padding: 13px 14px; }
   .modal-backdrop { align-items: flex-end; padding: 0; }
-  .picker { width: 100%; max-height: 93dvh; max-height: 93svh; min-height: min(520px, 85svh); border-radius: 20px 20px 0 0; border-bottom: 0; }
-  .picker-header { padding: 21px 19px 10px; }
-  .picker-header h2 { font-size: 21px; }
-  .picker-tools { padding: 8px 19px 11px; }
-  .nearby-panel { padding: 10px 19px 8px; }
-  .nearby-chip { min-height: 38px; font-size: 12px; }
-  .picker-list { min-height: 130px; padding: 0 11px 15px 19px; }
-  .option { padding: 12px 8px; }
-  .option-label { font-size: 14px; }
-  .picker-footer { align-items: stretch; padding: 12px 19px calc(14px + env(safe-area-inset-bottom)); }
+  .picker { width: 100%; max-height: 92dvh; border-radius: 20px 20px 0 0; border-bottom: 0; }
+  .picker-footer { padding: 12px 18px calc(14px + env(safe-area-inset-bottom)); }
   .picker-hint { display: none; }
   .picker-footer-actions { width: 100%; }
   .picker-footer .btn { flex: 1; }
 }
-@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .assignment-tile, .option { transition: none; } }
-
-
-/* Refined, restrained kesariya theme. Make every selected name easier to scan. */
-body{background:linear-gradient(180deg,#fbf8f3 0,#f7f4ef 420px,#faf8f4 100%)}
-.topbar{box-shadow:0 2px 12px rgba(80,55,38,.025)}
-.topbar-inner{min-height:92px;padding-block:18px}
-.brand-mark{background:#f9ebe0;color:#a65838;border:1px solid #f0ddcc;border-radius:14px}
-.brand h1{letter-spacing:0;font-size:clamp(21px,2.4vw,27px)}
-.btn{border-radius:10px;min-height:44px}
-.top-actions #imageBtn{border-color:#e7c7b5;background:#fff7f0;color:#8b432c}
-.top-actions #imageBtn:hover{background:#fbe9dc;border-color:#c99b80}
-main.container{padding-top:28px}
-.section-intro{margin-bottom:18px}
-.section-intro p{font-size:13px}
-.overview{gap:10px;font-size:13px}
-.overview>span:not(.dot){background:#fff;border:1px solid #eddfd3;border-radius:9px;padding:6px 11px}
-.overview .dot{display:none}
-.cards{gap:15px}
-.card{border-radius:17px;padding:18px;box-shadow:0 6px 20px rgba(73,46,29,.026)}
-.card-header{border-bottom:1px solid #f1e7de;padding-bottom:12px;margin-bottom:12px}
-.card-index{background:#fbede3;border:1px solid #f1dfd1}
-.card-name{font-size:19px}
-.assignment-tile{border-color:#e9ded4;border-radius:11px;padding:12px 14px;background:#fffefd}
-.assignment-tile.has-selection{background:#fffcf8;border-color:#dfc5b0}
-.assignment-tile:hover{border-color:#c69a80;background:#fff9f3;box-shadow:0 4px 14px rgba(125,64,39,.035)}
-.tile-icon{width:32px;height:32px;background:#f8ede4;color:#a65838}
-.tile-title{font-size:15px}
-.tile-count{background:#f8ebdf;color:#9d5336;padding:4px 9px}
-.tile-preview{padding:7px 0 0 42px;white-space:normal;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;font-size:13px;line-height:1.58;min-height:26px}
-.assignment-tile.has-selection .tile-preview{color:#57483e}
-.card-notes{margin-top:11px}
-.card-notes textarea{min-height:34px}
-@media(max-width:600px){
- .topbar-inner{padding-block:16px}
- .overview{margin-top:12px}
- .overview>span:not(.dot){padding:5px 8px}
- .card{padding:14px}
- .card-header{margin-bottom:10px}
- .assignment-tile{padding:12px}
- .tile-preview{padding-left:42px;font-size:12px}
- .top-actions .btn{font-size:13px;min-height:46px}
-}
-
-
-/* Village and saint sections: deliberate colour coding, legible on mobile. */
-:root{
- --village-ink:#285a43;--village-surface:#f3faf5;--village-edge:#cde2d2;
- --saint-ink:#2c527d;--saint-surface:#f3f7fd;--saint-edge:#d3e0f1;
-}
-body{background:linear-gradient(180deg,#fbf7f1 0,#f8f5f0 410px,#fbfaf7 100%)}
-.card{
- border:1px solid #e6d8c8;border-radius:17px; padding:18px;
- box-shadow:0 8px 28px rgba(76,49,28,.06),0 1px 2px rgba(76,49,28,.025);
- overflow:hidden;
-}
-.card-header{
- margin:-18px -18px 15px;padding:16px 18px 14px;
- background:linear-gradient(105deg,#fff2e6 0%,#fffaf6 89%);
- border-bottom:1px solid #eddbca;
-}
-.card-index{background:#f7e2d1;border:1px solid #efcfb8;color:#915239;font-size:14px}
-.card-name{color:#342d29;font-size:19px}
-.tile-list{gap:11px}
-.assignment-tile{
- position:relative;overflow:hidden;
- background:#fff;border:1.4px solid transparent;
- border-radius:13px;text-align:left;padding:13px 14px 15px;
- transition:background .16s ease,border-color .16s ease,box-shadow .16s ease;
-}
-.assignment-tile.type-villages{background:var(--village-surface);border-color:var(--village-edge)}
-.assignment-tile.type-saints{background:var(--saint-surface);border-color:var(--saint-edge)}
-.assignment-tile.type-villages:hover{background:#ebf6ee;border-color:#8fbea0;box-shadow:0 3px 12px rgba(34,93,64,.07)}
-.assignment-tile.type-saints:hover{background:#ebf2fb;border-color:#9eb8db;box-shadow:0 3px 12px rgba(34,69,119,.07)}
-.assignment-tile:focus-visible{outline-offset:3px}
-.tile-line{gap:10px}
-.tile-icon{width:36px;height:36px;border-radius:10px}
-.type-villages .tile-icon{background:#dceee1;color:#2a6649}
-.type-saints .tile-icon{background:#e0eafa;color:#315d8c}
-.type-villages .tile-title{color:var(--village-ink)}
-.type-saints .tile-title{color:var(--saint-ink)}
-.tile-title{font-size:16px;font-weight:800}
-.tile-count{border-radius:8px;font-size:13px;font-weight:800}
-.type-villages .tile-count{background:#e0efe5;color:#2b684b}
-.type-saints .tile-count{background:#e3ebf9;color:#315b8a}
-.type-villages .tile-chevron{color:#4d8e68}
-.type-saints .tile-chevron{color:#5579a2}
-.tile-preview{
- display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;
- padding:0;margin-top:12px;min-height:0;
- white-space:normal;overflow:visible;text-overflow:initial;
- -webkit-line-clamp:unset;line-clamp:unset;
-}
-.preview-chip{
- display:inline-block;max-width:100%;overflow-wrap:anywhere;
- font-size:14px;line-height:1.5;font-weight:650;
- background:#ffffff;border:1px solid;border-radius:7px;padding:4px 9px;
-}
-.type-villages .preview-chip{color:#254c38;border-color:#cde1d2}
-.type-saints .preview-chip{color:#294b75;border-color:#d0dff0;padding:5px 9px}
-.preview-empty{display:block;color:#776e66;font-size:13px;padding:2px 0 2px 1px}
-.card-notes{margin-top:12px}
-.card-notes textarea{border-bottom:1px solid #e4d9ce;font-size:14px;color:#5d5048}
-.overview .status-villages,.overview .status-saints{font-weight:650}
-.overview .status-villages{color:#285a43;border-color:#d3e4d6;background:#f2f9f3}
-.overview .status-saints{color:#305a86;border-color:#d7e3f2;background:#f2f6fc}
-.overview .status-villages strong{color:#285a43}
-.overview .status-saints strong{color:#305a86}
-.picker.is-villages .picker-kicker,.picker.is-villages .picker-selection{color:var(--village-ink)}
-.picker.is-saints .picker-kicker,.picker.is-saints .picker-selection{color:var(--saint-ink)}
-.picker.is-villages .option.selected{background:#edf7ef}
-.picker.is-saints .option.selected{background:#f0f5fd}
-.picker.is-villages .option input{accent-color:#367b56}
-.picker.is-saints .option input{accent-color:#416e9e}
-.picker.is-villages .option.selected .option-label{color:#25563d}
-.picker.is-saints .option.selected .option-label{color:#305684}
-@media(max-width:600px){
- .card{padding:13px;border-radius:14px}
- .card-header{margin:-13px -13px 13px;padding:13px 13px 11px}
- .tile-list{gap:9px}
- .assignment-tile{padding:12px}
- .tile-title{font-size:15px}
- .tile-preview{margin-top:10px;padding:0;gap:6px;font-size:14px}
- .preview-chip{font-size:13.5px;line-height:1.5;padding:5px 8px}
- .type-saints .preview-chip{padding:6px 9px}
- .card-name{font-size:17px}
-}
-
 </style>
 </head>
 <body>
@@ -310,20 +213,20 @@ body{background:linear-gradient(180deg,#fbf7f1 0,#f8f5f0 410px,#fbfaf7 100%)}
   <div class="container topbar-inner">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17M5.5 19.5V10.8L12 5l6.5 5.8v8.7M9 19.5v-5h6v5M7.8 8.8h8.4M12 5V2.5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17M5.5 19.5V10.8L12 5l6.5 5.8v8.7M9 19.5v-5h6v5M7.8 8.8h8.4M12 5V2.5"/></svg>
       </span>
       <div><h1>સંત વિચરણ આયોજન</h1><p>ગામડાં અને સંતોની વિભાગવાર ફાળવણી</p></div>
     </div>
     <div class="top-actions">
-      <button class="btn" id="imageBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4.5 17.5v3h15v-3"/></svg>ફોટો ડાઉનલોડ</button>
-      <button class="btn primary" id="addBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>નવો વિભાગ</button>
+      <button class="btn" id="imageBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4.5 17.5v3h15v-3"/></svg>ફોટો ડાઉનલોડ</button>
+      <button class="btn primary" id="addBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>નવો વિભાગ</button>
     </div>
   </div>
 </header>
 <main class="container">
   <div class="section-intro">
     <div><h2>વિભાગો <span class="section-count" id="sectionCount">૫</span></h2><p>ગામડાં અથવા સંતોના બોક્સ પર ક્લિક કરીને નામ પસંદ કરો.</p></div>
-    <div class="overview"><span class="status-villages"><strong id="villageStatus">૦/૨૫</strong> ગામડાં</span><span class="dot" aria-hidden="true"></span><span class="status-saints"><strong id="saintStatus">૦/૨૩</strong> સંતો</span></div>
+    <div class="overview"><span class="status-villages"><strong id="villageStatus">૦/૨૫</strong> ગામડાં</span><span class="status-saints"><strong id="saintStatus">૦/૨૩</strong> સંતો</span></div>
   </div>
   <div class="cards" id="cards"></div>
   <p class="autosave">ફાળવણી આ બ્રાઉઝરમાં આપમેળે સાચવાય છે.</p>
@@ -332,10 +235,10 @@ body{background:linear-gradient(180deg,#fbf7f1 0,#f8f5f0 410px,#fbfaf7 100%)}
   <section class="picker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" aria-describedby="pickerHint">
     <header class="picker-header">
       <div><p class="picker-kicker" id="pickerSection"></p><h2 id="pickerTitle">ગામડાં પસંદ કરો</h2></div>
-      <button class="icon-btn" id="closePicker" type="button" aria-label="બંધ કરો" title="બંધ કરો"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <button class="icon-btn" id="closePicker" type="button" aria-label="બંધ કરો" title="બંધ કરો"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
     </header>
     <div class="picker-tools">
-      <label class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="pickerSearch" placeholder="નામ શોધો…" autocomplete="off" aria-label="નામ શોધો"></label>
+      <label class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="pickerSearch" placeholder="નામ શોધો…" autocomplete="off" aria-label="નામ શોધો"></label>
       <div class="picker-subline"><span id="pickerTotal"></span><span class="picker-selection" id="pickerSelectionCount"></span></div>
     </div>
     <div class="nearby-panel" id="nearbyPanel" hidden>
@@ -351,15 +254,7 @@ body{background:linear-gradient(180deg,#fbf7f1 0,#f8f5f0 410px,#fbfaf7 100%)}
 'use strict';
 const villages=['માધાપર જુનાવાસ','માધાપર નવાવાસ','હરિપર','ભચાઉ','નવાગામ','ખોખરા','ચીરઈ','ખારોઈ','ચોબારી','આધોઈ','કંથકોટ','સરદાર નગર','ધાણેટી','દુધઈ','ઈન્દ્રપ્રસ્થ','ધમડકા','ભીમાસર','હિરાપર','મોડસર','નિંગાળ','મનફરા','સિનોગ્રા','દેવડિયા','કુંભારીયા','ગોલ્ડન સિટી'];
 const saints=['સ.ગુ. સ્વામી સનાતનદાસજી','સ.ગુ. પુરાણી સ્વામી કેશવજીવનદાસજી','સ.ગુ. પુરાણી સ્વામી માધવપ્રસાદદાસજી','સ.ગુ. શાસ્ત્રી સ્વામી સૂર્યપ્રકાશદાસજી','સ્વામી કૃષ્ણચરણદાસજી','પુરાણી સ્વામી પરમેશ્વરસ્વરૂપદાસજી','પુરાણી સ્વામી સત્યપ્રકાશદાસજી','સ્વામી રઘુવીરચરણદાસજી','પુરાણી સ્વામી પરબ્રહ્મજીવનદાસજી','શાસ્ત્રી સ્વામી શુકદેવસ્વરૂપદાસજી','સ્વામી ઘનશ્યામજીવનદાસજી','સ્વામી બ્રહ્મમુનીદાસજી','શાસ્ત્રી સ્વામી શોનકમુનીદાસજી','સ્વામી વ્યાસસ્વરૂપદાસજી','સ્વામી સત્યસ્વરૂપદાસજી','સ્વામી સદ્ગુણસ્વરૂપદાસજી','સ્વામી બ્રહ્મવિહારીદાસજી','સ્વામી નીલકંઠજીવનદાસજી','સ્વામી શ્રીવેદસ્વરૂપદાસજી','સ્વામી હરિવદનદાસજી','સ્વામી વિષ્ણુસેવકદાસજી','સ્વામી નિર્દોષમુનીદાસજી','સ્વામી પ્રિયવદનદાસજી'];
-// Area suggestions are curated from Kachchh government village/taluka directories and
-// nearby-village mapping. They are NOT road-distance or optimized route calculations.
-// References: https://kachchh.nic.in/village-panchayats/
-// https://www.onefivenine.com/india/villages/Kachchh/Anjar/Navagam
-// https://www.onefivenine.com/india/villages/Kachchh/Bhachau/Chobari
-// https://www.onefivenine.com/india/villages/Kachchh/Bhachau/Chirai-Nani
-// https://www.voiceofvillage.com/india/gujarat/kachchh/bhuj/dhaneti
-// https://www.onefivenine.com/india/villages/Kachchh/Anjar/Sinugra
-// https://mapstreetdata.com/india/villages/Kachchh/Gandhidham/Golden-City
+
 const nearbyAreas = [
  {id:'bhuj',label:'માધાપર–ભુજ',villages:['માધાપર જુનાવાસ','માધાપર નવાવાસ','હરિપર','સરદાર નગર']},
  {id:'modsar',label:'ધાણેટી–મોડસર',villages:['ધાણેટી','મોડસર','ખોખરા']},
@@ -370,18 +265,22 @@ const nearbyAreas = [
  {id:'chobari',label:'ચોબારી–ખારોઈ',villages:['ચોબારી','મનફરા','ખારોઈ']},
  {id:'adhoi',label:'આધોઈ–કંથકોટ',villages:['આધોઈ','કંથકોટ']}
 ];
-const STORE='sant-vicharan-planner-v1'; // Preserve the earlier site's saved divisions and assignments.
+
+const STORE='sant-vicharan-planner-v1';
 const digits='૦૧૨૩૪૫૬૭૮૯';
 const gu=n=>String(n).replace(/\d/g,d=>digits[Number(d)]);
+
 const icons={
- village:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m3 11 9-7 9 7v9H3v-9Z"/><path d="M9 20v-7h6v7"/></svg>',
- saint:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7" r="3.3"/><path d="M4.5 20v-2.3a7.5 7.5 0 0 1 15 0V20H4.5Z"/></svg>',
- chevron:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>',
- delete:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7m-8.5 0 .8 12.5h10.4L18 7M10 10.5v5.5m4-5.5v5.5"/></svg>',
- note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v12l-4 4H4V4.5Z"/><path d="M7.5 9h9M7.5 13h7"/></svg>'
+ village:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m3 11 9-7 9 7v9H3v-9Z"/><path d="M9 20v-7h6v7"/></svg>',
+ saint:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7" r="3.3"/><path d="M4.5 20v-2.3a7.5 7.5 0 0 1 15 0V20H4.5Z"/></svg>',
+ chevron:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>',
+ delete:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7m-8.5 0 .8 12.5h10.4L18 7M10 10.5v5.5m4-5.5v5.5"/></svg>',
+ note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v12l-4 4H4V4.5Z"/><path d="M7.5 9h9M7.5 13h7"/></svg>'
 };
+
 function element(tag,cls,text) {const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
 function initial(){return {sections:Array.from({length:5},(_,i)=>({id:'d'+(i+1),name:'વિભાગ '+gu(i+1),notes:''})),assignments:{villages:{},saints:{}}};}
+
 function validLoaded(s){
  if(!s||!Array.isArray(s.sections)||s.sections.length>100||!s.assignments||typeof s.assignments!=='object')return false;
  const ids=new Set();for(const section of s.sections){if(!section||typeof section.id!=='string'||typeof section.name!=='string'||ids.has(section.id))return false;ids.add(section.id);}
@@ -392,10 +291,12 @@ function validLoaded(s){
  }
  return true;
 }
+
 function load(){try{const data=JSON.parse(localStorage.getItem(STORE));if(validLoaded(data))return data;}catch(error){}return initial();}
 let state=load();
 function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(error){console.warn('બ્રાઉઝરમાં સાચવી શકાયું નથી.',error);}}
 function selectedFor(type,id){return (type==='villages'?villages:saints).filter(name=>state.assignments[type][name]===id);}
+
 function render(){
  document.getElementById('sectionCount').textContent=gu(state.sections.length);
  document.getElementById('villageStatus').textContent=gu(Object.keys(state.assignments.villages).length)+'/'+gu(villages.length);
@@ -404,8 +305,8 @@ function render(){
  state.sections.forEach((section,index)=>{
   const card=element('article','card');card.dataset.sectionId=section.id;
   const head=element('div','card-header');head.append(element('span','card-index',gu(String(index+1).padStart(2,'0'))));
-  const name=element('input','card-name');name.type='text';name.value=section.name;name.maxLength=100;name.setAttribute('aria-label','વિભાગનું નામ બદલો');
-  name.addEventListener('change',()=>{section.name=name.value.trim()||'વિભાગ '+gu(index+1);save();render();});
+  const name=element('input','card-name');name.type='text';name.value=gu(section.name);name.maxLength=100;name.setAttribute('aria-label','વિભાગનું નામ બદલો');
+  name.addEventListener('change',()=>{section.name=gu(name.value.trim())||'વિભાગ '+gu(index+1);save();render();});
   name.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();name.blur();}});
   head.append(name);
   const del=element('button','icon-btn');del.type='button';del.innerHTML=icons.delete;del.title='વિભાગ કાઢો';del.setAttribute('aria-label',section.name+' કાઢો');
@@ -435,6 +336,7 @@ function render(){
  });
  if(!state.sections.length)cards.append(element('div','empty-state','હજુ કોઈ વિભાગ નથી. “નવો વિભાગ” બટનથી શરૂઆત કરો.'));
 }
+
 function addSection(){
  const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  state.sections.push({id,name:'વિભાગ '+gu(state.sections.length+1),notes:''});save();render();
@@ -442,21 +344,24 @@ function addSection(){
  node?.scrollIntoView({behavior:'smooth',block:'nearest'});
  node?.querySelector('.card-name')?.focus({preventScroll:true});
 }
+
 function removeSection(section){
  const hasItems=selectedFor('villages',section.id).length+selectedFor('saints',section.id).length;
- const message='“'+section.name+'” વિભાગ કાઢવો છે?'+(hasItems?' તેમાંનાં ગામડાં અને સંતો ફરી ફાળવણી માટે ઉપલબ્ધ થશે.':'');
+ const message='“'+gu(section.name)+'” વિભાગ કાઢવો છે?'+(hasItems?' તેમાંનાં ગામડાં અને સંતો ફરી ફાળવણી માટે ઉપલબ્ધ થશે.':'');
  if(!window.confirm(message))return;
  state.sections=state.sections.filter(s=>s.id!==section.id);
  for(const type of ['villages','saints'])for(const [name,id] of Object.entries(state.assignments[type]))if(id===section.id)delete state.assignments[type][name];
  save();render();
 }
+
 const backdrop=document.getElementById('pickerBackdrop');
 let picker=null;
+
 function openPicker(sectionId,type){
  const section=state.sections.find(s=>s.id===sectionId);if(!section)return;
  const arr=type==='villages'?villages:saints;
  picker={sectionId,type,selected:new Set(arr.filter(name=>state.assignments[type][name]===sectionId)),opener:document.activeElement};
- document.getElementById('pickerSection').textContent=section.name;
+ document.getElementById('pickerSection').textContent=gu(section.name);
  document.getElementById('pickerTitle').textContent=type==='villages'?'ગામડાં પસંદ કરો':'સંતો પસંદ કરો';
  document.getElementById('pickerTotal').textContent='કુલ '+gu(arr.length)+' નામ';
  const search=document.getElementById('pickerSearch');search.value='';search.placeholder=type==='villages'?'ગામનું નામ શોધો…':'સંતનું નામ શોધો…';
@@ -473,6 +378,7 @@ function openPicker(sectionId,type){
   (mobile?document.getElementById('closePicker'):search).focus({preventScroll:true});
  });
 }
+
 function renderNearbyGroups(){
  if(!picker || picker.type!=='villages')return;
  const host=document.getElementById('nearbyGroups');host.replaceChildren();
@@ -484,6 +390,7 @@ function renderNearbyGroups(){
   btn.addEventListener('click',()=>selectNearbyArea(area.id));host.append(btn);
  }
 }
+
 function refreshNearbyGroups(){
  if(!picker || picker.type!=='villages')return;
  for(const btn of document.querySelectorAll('.nearby-chip')){
@@ -492,6 +399,7 @@ function refreshNearbyGroups(){
   btn.classList.toggle('is-selected',isAll);btn.setAttribute('aria-pressed',String(isAll));
  }
 }
+
 function selectNearbyArea(id){
  if(!picker || picker.type!=='villages')return;
  const area=nearbyAreas.find(group=>group.id===id);if(!area)return;
@@ -502,6 +410,7 @@ function selectNearbyArea(id){
  document.getElementById('pickerSearch').value='';
  renderPickerList();
 }
+
 function renderPickerList(){
  if(!picker)return;
  const list=document.getElementById('pickerList');list.replaceChildren();
@@ -515,12 +424,12 @@ function renderPickerList(){
   const option=element('label','option'+(picker.selected.has(name)?' selected':''));
   const checkbox=element('input');checkbox.type='checkbox';checkbox.checked=picker.selected.has(name);checkbox.setAttribute('aria-label',name);option.append(checkbox);
   const label=element('span','option-label',name);
-  const subtitle=owner?element('span','option-sub','હાલમાં: '+owner.name):null;
+  const subtitle=owner?element('span','option-sub','હાલમાં: '+gu(owner.name)):null;
   if(subtitle)label.append(subtitle);option.append(label);
   checkbox.addEventListener('change',()=>{
    if(checkbox.checked)picker.selected.add(name);else picker.selected.delete(name);
    option.classList.toggle('selected',checkbox.checked);
-   if(subtitle)subtitle.textContent=checkbox.checked?'આ વિભાગમાં ખસેડાશે':'હાલમાં: '+owner.name;
+   if(subtitle)subtitle.textContent=checkbox.checked?'આ વિભાગમાં ખસેડાશે':'હાલમાં: '+gu(owner.name);
    updatePickerCount();refreshNearbyGroups();
   });
   list.append(option);
@@ -528,8 +437,10 @@ function renderPickerList(){
  if(!count)list.append(element('div','no-results','આ નામથી કોઈ પરિણામ મળ્યું નથી.'));
  updatePickerCount();refreshNearbyGroups();
 }
+
 function updatePickerCount(){if(picker)document.getElementById('pickerSelectionCount').textContent=gu(picker.selected.size)+' પસંદ';}
 function closePicker(){if(!picker)return;const opener=picker.opener;picker=null;backdrop.hidden=true;document.body.classList.remove('modal-open');opener?.focus?.({preventScroll:true});}
+
 function savePicker(){
  if(!picker)return;
  const {type,sectionId,selected}=picker;
@@ -538,204 +449,378 @@ function savePicker(){
  for(const name of selected)map[name]=sectionId;
  save();closePicker();render();
 }
-/* Single high-resolution PNG. Colour-coded two-row table within each division. */
-const PHOTO_W=1080;
-const PHOTO_PAD=28;
-const PHOTO_FONT='"Bhujmandir Hari","Noto Sans Gujarati","Nirmala UI","Shruti",sans-serif';
-const PHOTO_COLOR={
- page:'#f4f1ea',white:'#ffffff',ink:'#302c29',muted:'#81736a',
- accent:'#a86141',accentDark:'#89492f',accentSoft:'#f8e7d8',accentPale:'#fff6ed',line:'#e5d8c9',
- villageBg:'#f4faf6',villageRail:'#dfefe4',villageInk:'#285c43',villageLine:'#cce1d1',
- villageChip:'#ffffff',
- saintBg:'#f5f8fd',saintRail:'#e5edfa',saintInk:'#305881',saintLine:'#d3e1f1',saintChip:'#ffffff',
- notes:'#fff9ef'
+
+/* =========================================================================
+   UPGRADED HIGH-CONTRAST EXPORT PHOTO GENERATOR
+   ========================================================================= */
+const PHOTO_W = 1080;
+const PHOTO_PAD = 30;
+const PHOTO_FONT = '"Bhujmandir Hari","Noto Sans Gujarati","Nirmala UI","Shruti",sans-serif';
+
+const PHOTO_COLOR = {
+  page: '#f5efe6',
+  white: '#ffffff',
+  ink: '#241710',
+  muted: '#695649',
+  
+  // Header & Card Title (Royal Saffron / Maroon)
+  accent: '#9a3e1b',
+  accentDark: '#6e260c',
+  accentSoft: '#fbd5b5',
+  accentPale: '#fff3e6',
+  accentBorder: '#e8c4a6',
+  line: '#decbb6',
+
+  // Villages (Rich Emerald Green)
+  villageBg: '#f0fdf4',
+  villageRail: '#dcfce7',
+  villageInk: '#14532d',
+  villageLine: '#bbf7d0',
+  villageChip: '#ffffff',
+  villageChipBorder: '#86efac',
+
+  // Saints (Deep Royal Navy Blue)
+  saintBg: '#eff6ff',
+  saintRail: '#dbeafe',
+  saintInk: '#1e3a8a',
+  saintLine: '#bfdbfe',
+  saintChip: '#ffffff',
+  saintChipBorder: '#93c5fd',
+  saintText: '#172554',
+
+  notesBg: '#fffbeb',
+  notesText: '#78350f'
 };
-function photoFont(size,weight=400){return `${weight} ${size}px ${PHOTO_FONT}`;}
-function photoRounded(ctx,x,y,w,h,r,color){
- ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+
+function photoFont(size, weight = 400) {
+  return `${weight} ${size}px ${PHOTO_FONT}`;
 }
-function photoRule(ctx,x,y,w,color=PHOTO_COLOR.line){
- ctx.fillStyle=color;ctx.fillRect(x,y,w,1);
+
+function photoRounded(ctx, x, y, w, h, r, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fill();
 }
-function photoWrap(ctx,value,maxWidth){
- const output=[];
- for(const paragraph of String(value??'').replace(/\r/g,'').split('\n')){
-  if(!paragraph.trim()){output.push('');continue;}
-  const words=paragraph.trim().split(/\s+/);let line='';
-  for(const word of words){
-   const test=line?line+' '+word:word;
-   if(ctx.measureText(test).width<=maxWidth){line=test;continue;}
-   if(line){output.push(line);line='';}
-   if(ctx.measureText(word).width<=maxWidth){line=word;continue;}
-   const graphemes=typeof Intl.Segmenter==='function'
-    ?Array.from(new Intl.Segmenter('gu',{granularity:'grapheme'}).segment(word),x=>x.segment)
-    :Array.from(word);
-   for(const grapheme of graphemes){
-    if(line&&ctx.measureText(line+grapheme).width>maxWidth){output.push(line);line='';}
-    line+=grapheme;
-   }
-  }
-  if(line)output.push(line);
- }
- return output.length?output:[''];
+
+function photoRule(ctx, x, y, w, color = PHOTO_COLOR.line) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, 1.5);
 }
-// Village names wrap into short cells, not empty fixed-width columns.
-function photoVillageLayout(ctx,names,width){
- ctx.font=photoFont(29,500);
- const result=[];let x=0,y=0,rowH=0;
- for(const name of names){
-  const measured=ctx.measureText(name).width;
-  const tagW=Math.min(width,Math.ceil(measured+34));
-  if(x&&x+tagW>width){y+=rowH+8;x=0;rowH=0;}
-  const lines=photoWrap(ctx,name,tagW-28);
-  const tagH=Math.max(46,lines.length*38+10);
-  result.push({name,x,y,w:tagW,h:tagH,lines});
-  x+=tagW+8;rowH=Math.max(rowH,tagH);
- }
- return {items:result,height:y+rowH};
-}
-// Saints form a compact, row-wise table: an odd last saint spans both columns.
-function photoSaintLayout(ctx,names,width){
- ctx.font=photoFont(30,500);
- const gap=12,colW=(width-gap)/2;
- const rows=[];let height=0;
- for(let i=0;i<names.length;i+=2){
-  const paired=i+1<names.length;
-  const entries=[i,...(paired?[i+1]:[])].map(index=>{
-   const boxW=paired?colW:width;
-   const lines=photoWrap(ctx,names[index],boxW-55);
-   return {index,lines};
-  });
-  const h=Math.max(57,...entries.map(e=>e.lines.length*40+17));
-  rows.push({entries,h,paired});height+=h+6;
- }
- // For a single very long name there is no second empty column.
- return {rows,colW,gap,width,height};
-}
-function photoBuildLayout(ctx){
- const rows=state.sections.map((section,index)=>({section,index,
-  villages:selectedFor('villages',section.id),saints:selectedFor('saints',section.id)}))
-  .filter(row=>row.villages.length||row.saints.length);
- const innerW=PHOTO_W-PHOTO_PAD*2;
- const labelWidth=126;
- const contentW=innerW-labelWidth-36;
- let y=162;
- const cards=[];
- for(const row of rows){
-  ctx.font=photoFont(36,700);
-  const titleLines=photoWrap(ctx,row.section.name,innerW-340);
-  const headerH=Math.max(69,16+titleLines.length*43+10);
-  const villageLayout=row.villages.length?photoVillageLayout(ctx,row.villages,contentW):null;
-  const villageH=villageLayout?Math.max(68,villageLayout.height+27):0;
-  const saintLayout=row.saints.length?photoSaintLayout(ctx,row.saints,contentW):null;
-  const saintH=saintLayout?Math.max(67,saintLayout.height+16):0;
-  let notes=null,notesH=0;
-  const noteText=(row.section.notes||'').trim();
-  if(noteText){
-   ctx.font=photoFont(22);
-   notes=photoWrap(ctx,'નોંધ : '+noteText,innerW-47);
-   notesH=notes.length*33+20;
-  }
-  const cardH=headerH+villageH+saintH+notesH;
-  cards.push({...row,x:PHOTO_PAD,y,w:innerW,h:cardH,titleLines,headerH,
-   villageH,saintH,notesH,notes,villageLayout,saintLayout,labelWidth,contentW});
-  y+=cardH+12;
- }
- return {rows,cards,height:Math.ceil(y+16),
-  totalVillages:rows.reduce((n,r)=>n+r.villages.length,0),
-  totalSaints:rows.reduce((n,r)=>n+r.saints.length,0)};
-}
-function photoDrawTableRow(ctx,card,y,h,kind){
- const isVillage=kind==='villages';
- const bg=isVillage?PHOTO_COLOR.villageBg:PHOTO_COLOR.saintBg;
- const rail=isVillage?PHOTO_COLOR.villageRail:PHOTO_COLOR.saintRail;
- const ink=isVillage?PHOTO_COLOR.villageInk:PHOTO_COLOR.saintInk;
- const edge=isVillage?PHOTO_COLOR.villageLine:PHOTO_COLOR.saintLine;
- ctx.fillStyle=bg;ctx.fillRect(card.x+1,y,card.w-2,h);
- ctx.fillStyle=rail;ctx.fillRect(card.x+1,y,card.labelWidth,h);
- ctx.fillStyle=edge;ctx.fillRect(card.x+card.labelWidth+1,y,1,h);
- ctx.fillStyle=ink;ctx.font=photoFont(25,700);
- ctx.fillText(isVillage?'ગામડાં':'સંતો',card.x+17,y+14);
- photoRule(ctx,card.x+1,y,card.w-2,PHOTO_COLOR.line);
-}
-function drawPhoto(ctx,layout){
- ctx.fillStyle=PHOTO_COLOR.page;ctx.fillRect(0,0,PHOTO_W,layout.height);
- // One restrained title band, with enough space left for readable names.
- photoRounded(ctx,PHOTO_PAD,21,PHOTO_W-PHOTO_PAD*2,124,15,PHOTO_COLOR.white);
- photoRounded(ctx,PHOTO_PAD,21,7,124,[15,0,0,15],PHOTO_COLOR.accent);
- ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(19,700);
- ctx.fillText('વિચરણ આયોજન',PHOTO_PAD+22,32);
- ctx.fillStyle=PHOTO_COLOR.ink;ctx.font=photoFont(43,700);
- ctx.fillText('સંત વિચરણ વિભાગો',PHOTO_PAD+22,59);
- ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(21);
- ctx.fillText('ગામડાં અને સંતોની વિભાગવાર ફાળવણી',PHOTO_PAD+23,109);
- const badgeX=PHOTO_W-PHOTO_PAD-259;
- photoRounded(ctx,badgeX,43,239,77,11,PHOTO_COLOR.accentPale);
- ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(24,700);
- ctx.fillText(gu(layout.rows.length)+' વિભાગ',badgeX+16,52);
- ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(17);
- ctx.fillText(gu(layout.totalVillages)+' ગામડાં  ·  '+gu(layout.totalSaints)+' સંતો',badgeX+16,91);
- for(const card of layout.cards){
-  // Clip the coloured header/rows into a single rounded table box.
-  ctx.save();ctx.beginPath();ctx.roundRect(card.x,card.y,card.w,card.h,14);ctx.clip();
-  ctx.fillStyle=PHOTO_COLOR.white;ctx.fillRect(card.x,card.y,card.w,card.h);
-  ctx.fillStyle=PHOTO_COLOR.accentPale;ctx.fillRect(card.x,card.y,card.w,card.headerH);
-  ctx.fillStyle=PHOTO_COLOR.accent;ctx.fillRect(card.x,card.y,5,card.headerH);
-  photoRounded(ctx,card.x+15,card.y+13,47,42,10,PHOTO_COLOR.accentSoft);
-  ctx.fillStyle=PHOTO_COLOR.accentDark;ctx.font=photoFont(23,700);
-  ctx.fillText(gu(String(card.index+1).padStart(2,'0')),card.x+22,card.y+19);
-  ctx.fillStyle=PHOTO_COLOR.ink;ctx.font=photoFont(36,700);
-  card.titleLines.forEach((title,j)=>ctx.fillText(title,card.x+76,card.y+14+j*43));
-  const stats=gu(card.villages.length)+' ગામડાં  ·  '+gu(card.saints.length)+' સંતો';
-  ctx.fillStyle=PHOTO_COLOR.muted;ctx.font=photoFont(19);
-  ctx.fillText(stats,card.x+card.w-ctx.measureText(stats).width-18,card.y+23);
-  let y=card.y+card.headerH;
-  const contentX=card.x+card.labelWidth+20;
-  if(card.villageLayout){
-   photoDrawTableRow(ctx,card,y,card.villageH,'villages');
-   for(const tag of card.villageLayout.items){
-    const tx=contentX+tag.x,ty=y+13+tag.y;
-    photoRounded(ctx,tx,ty,tag.w,tag.h,8,PHOTO_COLOR.villageChip);
-    ctx.strokeStyle=PHOTO_COLOR.villageLine;ctx.lineWidth=1.2;
-    ctx.beginPath();ctx.roundRect(tx+.5,ty+.5,tag.w-1,tag.h-1,8);ctx.stroke();
-    ctx.fillStyle=PHOTO_COLOR.villageInk;ctx.font=photoFont(29,500);
-    tag.lines.forEach((text,j)=>ctx.fillText(text,tx+14,ty+6+j*38));
-   }
-   y+=card.villageH;
-  }
-  if(card.saintLayout){
-   photoDrawTableRow(ctx,card,y,card.saintH,'saints');
-   const grid=card.saintLayout;
-   let yy=y+8;
-   for(const row of grid.rows){
-    for(let c=0;c<row.entries.length;c++){
-     const entry=row.entries[c];
-     const x=contentX+c*(grid.colW+grid.gap);
-     const w=row.paired?grid.colW:grid.width;
-     photoRounded(ctx,x,yy,w-2,row.h,7,PHOTO_COLOR.saintChip);
-     ctx.strokeStyle=PHOTO_COLOR.saintLine;ctx.lineWidth=1;
-     ctx.beginPath();ctx.roundRect(x+.5,yy+.5,w-3,row.h-1,7);ctx.stroke();
-     const textY=yy+Math.max(8,(row.h-entry.lines.length*40)/2);
-     ctx.fillStyle=PHOTO_COLOR.saintInk;ctx.font=photoFont(20,700);
-     ctx.fillText(gu(entry.index+1)+'.',x+11,textY);
-     ctx.fillStyle='#26394d';ctx.font=photoFont(30,500);
-     entry.lines.forEach((line,j)=>ctx.fillText(line,x+39,textY+j*40));
+
+function photoWrap(ctx, value, maxWidth) {
+  const output = [];
+  for (const paragraph of String(value ?? '').replace(/\r/g, '').split('\n')) {
+    if (!paragraph.trim()) { output.push(''); continue; }
+    const words = paragraph.trim().split(/\s+/);
+    let line = '';
+    for (const word of words) {
+      const test = line ? line + ' ' + word : word;
+      if (ctx.measureText(test).width <= maxWidth) { line = test; continue; }
+      if (line) { output.push(line); line = ''; }
+      if (ctx.measureText(word).width <= maxWidth) { line = word; continue; }
+      const graphemes = typeof Intl.Segmenter === 'function'
+        ? Array.from(new Intl.Segmenter('gu', { granularity: 'grapheme' }).segment(word), x => x.segment)
+        : Array.from(word);
+      for (const grapheme of graphemes) {
+        if (line && ctx.measureText(line + grapheme).width > maxWidth) { output.push(line); line = ''; }
+        line += grapheme;
+      }
     }
-    yy+=row.h+6;
-   }
-   y+=card.saintH;
+    if (line) output.push(line);
   }
-  if(card.notes){
-   ctx.fillStyle=PHOTO_COLOR.notes;ctx.fillRect(card.x+1,y,card.w-2,card.notesH);
-   photoRule(ctx,card.x+1,y,card.w-2);
-   ctx.fillStyle='#715e4c';ctx.font=photoFont(22);
-   card.notes.forEach((line,j)=>ctx.fillText(line,card.x+18,y+8+j*33));
-  }
-  ctx.restore();
-  ctx.strokeStyle=PHOTO_COLOR.line;ctx.lineWidth=1.2;
-  ctx.beginPath();ctx.roundRect(card.x+.6,card.y+.6,card.w-1.2,card.h-1.2,14);ctx.stroke();
- }
+  return output.length ? output : [''];
 }
+
+function photoVillageLayout(ctx, names, width) {
+  ctx.font = photoFont(28, 700);
+  const result = [];
+  let x = 0, y = 0, rowH = 0;
+  for (const name of names) {
+    const measured = ctx.measureText(name).width;
+    const tagW = Math.min(width, Math.ceil(measured + 36));
+    if (x && x + tagW > width) { y += rowH + 10; x = 0; rowH = 0; }
+    const lines = photoWrap(ctx, name, tagW - 28);
+    const tagH = Math.max(48, lines.length * 38 + 12);
+    result.push({ name, x, y, w: tagW, h: tagH, lines });
+    x += tagW + 10;
+    rowH = Math.max(rowH, tagH);
+  }
+  return { items: result, height: y + rowH };
+}
+
+function photoSaintLayout(ctx, names, width) {
+  ctx.font = photoFont(29, 700);
+  const gap = 12, colW = (width - gap) / 2;
+  const rows = [];
+  let height = 0;
+  for (let i = 0; i < names.length; i += 2) {
+    const paired = i + 1 < names.length;
+    const entries = [i, ...(paired ? [i + 1] : [])].map(index => {
+      const boxW = paired ? colW : width;
+      const lines = photoWrap(ctx, names[index], boxW - 58);
+      return { index, lines };
+    });
+    const h = Math.max(58, ...entries.map(e => e.lines.length * 39 + 18));
+    rows.push({ entries, h, paired });
+    height += h + 8;
+  }
+  return { rows, colW, gap, width, height: Math.max(0, height - 2) };
+}
+
+function photoBuildLayout(ctx) {
+  const rows = state.sections.map((section, index) => ({
+    section,
+    index,
+    villages: selectedFor('villages', section.id),
+    saints: selectedFor('saints', section.id)
+  })).filter(row => row.villages.length || row.saints.length);
+
+  const innerW = PHOTO_W - PHOTO_PAD * 2;
+  const labelWidth = 132;
+  const contentW = innerW - labelWidth - 36;
+  let y = 172;
+  const cards = [];
+
+  for (const row of rows) {
+    ctx.font = photoFont(35, 800);
+    const sectionTitle = gu(row.section.name);
+    const titleLines = photoWrap(ctx, sectionTitle, innerW - 330);
+    const headerH = Math.max(72, 16 + titleLines.length * 42 + 12);
+    
+    const villageLayout = row.villages.length ? photoVillageLayout(ctx, row.villages, contentW) : null;
+    const villageH = villageLayout ? Math.max(72, villageLayout.height + 28) : 0;
+    
+    const saintLayout = row.saints.length ? photoSaintLayout(ctx, row.saints, contentW) : null;
+    const saintH = saintLayout ? Math.max(72, saintLayout.height + 24) : 0;
+    
+    let notes = null, notesH = 0;
+    const noteText = (row.section.notes || '').trim();
+    if (noteText) {
+      ctx.font = photoFont(23, 600);
+      notes = photoWrap(ctx, 'નોંધ : ' + gu(noteText), innerW - 44);
+      notesH = notes.length * 33 + 22;
+    }
+
+    const cardH = headerH + villageH + saintH + notesH;
+    cards.push({
+      ...row,
+      sectionTitle,
+      x: PHOTO_PAD,
+      y,
+      w: innerW,
+      h: cardH,
+      titleLines,
+      headerH,
+      villageH,
+      saintH,
+      notesH,
+      notes,
+      villageLayout,
+      saintLayout,
+      labelWidth,
+      contentW
+    });
+    y += cardH + 16;
+  }
+
+  return {
+    rows,
+    cards,
+    height: Math.ceil(y + 44), // Extra space for clean footer
+    totalVillages: rows.reduce((n, r) => n + r.villages.length, 0),
+    totalSaints: rows.reduce((n, r) => n + r.saints.length, 0)
+  };
+}
+
+function photoDrawTableRow(ctx, card, y, h, kind) {
+  const isVillage = kind === 'villages';
+  const bg = isVillage ? PHOTO_COLOR.villageBg : PHOTO_COLOR.saintBg;
+  const rail = isVillage ? PHOTO_COLOR.villageRail : PHOTO_COLOR.saintRail;
+  const ink = isVillage ? PHOTO_COLOR.villageInk : PHOTO_COLOR.saintInk;
+  const edge = isVillage ? PHOTO_COLOR.villageLine : PHOTO_COLOR.saintLine;
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(card.x + 1, y, card.w - 2, h);
+  
+  ctx.fillStyle = rail;
+  ctx.fillRect(card.x + 1, y, card.labelWidth, h);
+  
+  ctx.fillStyle = edge;
+  ctx.fillRect(card.x + card.labelWidth + 1, y, 2, h);
+
+  ctx.fillStyle = ink;
+  ctx.font = photoFont(26, 800);
+  ctx.fillText(isVillage ? 'ગામડાં' : 'સંતો', card.x + 20, y + 18);
+  photoRule(ctx, card.x + 1, y, card.w - 2, edge);
+}
+
+function drawPhoto(ctx, layout) {
+  // Background
+  ctx.fillStyle = PHOTO_COLOR.page;
+  ctx.fillRect(0, 0, PHOTO_W, layout.height);
+
+  // Top Header Banner
+  const headerW = PHOTO_W - PHOTO_PAD * 2;
+  photoRounded(ctx, PHOTO_PAD, 24, headerW, 128, 16, PHOTO_COLOR.white);
+  ctx.strokeStyle = PHOTO_COLOR.accentBorder;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(PHOTO_PAD + 0.5, 24.5, headerW - 1, 127, 16);
+  ctx.stroke();
+
+  // Left Accent Strip on Header
+  photoRounded(ctx, PHOTO_PAD, 24, 9, 128, [16, 0, 0, 16], PHOTO_COLOR.accent);
+
+  ctx.fillStyle = PHOTO_COLOR.accent;
+  ctx.font = photoFont(20, 800);
+  ctx.fillText('॥ શ્રી સ્વામિનારાયણો વિજયતે ॥', PHOTO_PAD + 26, 35);
+
+  ctx.fillStyle = PHOTO_COLOR.ink;
+  ctx.font = photoFont(42, 800);
+  ctx.fillText('સંત વિચરણ વિભાગો', PHOTO_PAD + 26, 62);
+
+  ctx.fillStyle = PHOTO_COLOR.muted;
+  ctx.font = photoFont(21, 600);
+  ctx.fillText('ગામડાં અને સંતોની વિભાગવાર ફાળવણી યાદી', PHOTO_PAD + 27, 113);
+
+  // Summary Pill on Right of Header
+  const badgeW = 250;
+  const badgeX = PHOTO_W - PHOTO_PAD - badgeW - 18;
+  photoRounded(ctx, badgeX, 44, badgeW, 86, 12, PHOTO_COLOR.accentPale);
+  ctx.strokeStyle = PHOTO_COLOR.accentBorder;
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.roundRect(badgeX + 0.5, 44.5, badgeW - 1, 85, 12);
+  ctx.stroke();
+
+  ctx.fillStyle = PHOTO_COLOR.accentDark;
+  ctx.font = photoFont(26, 800);
+  ctx.fillText('કુલ ' + gu(layout.rows.length) + ' વિભાગ', badgeX + 18, 54);
+
+  ctx.fillStyle = PHOTO_COLOR.ink;
+  ctx.font = photoFont(19, 700);
+  ctx.fillText(gu(layout.totalVillages) + ' ગામડાં  •  ' + gu(layout.totalSaints) + ' સંતો', badgeX + 18, 94);
+
+  // Division Cards
+  for (const card of layout.cards) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(card.x, card.y, card.w, card.h, 15);
+    ctx.clip();
+
+    ctx.fillStyle = PHOTO_COLOR.white;
+    ctx.fillRect(card.x, card.y, card.w, card.h);
+
+    // Card Header
+    ctx.fillStyle = PHOTO_COLOR.accentPale;
+    ctx.fillRect(card.x, card.y, card.w, card.headerH);
+    ctx.fillStyle = PHOTO_COLOR.accent;
+    ctx.fillRect(card.x, card.y, 6, card.headerH);
+
+    // Number Badge
+    photoRounded(ctx, card.x + 18, card.y + 14, 48, 44, 10, PHOTO_COLOR.accent);
+    ctx.fillStyle = PHOTO_COLOR.white;
+    ctx.font = photoFont(24, 800);
+    ctx.fillText(gu(String(card.index + 1).padStart(2, '0')), card.x + 26, card.y + 21);
+
+    // Section Title
+    ctx.fillStyle = PHOTO_COLOR.accentDark;
+    ctx.font = photoFont(35, 800);
+    card.titleLines.forEach((title, j) => ctx.fillText(title, card.x + 80, card.y + 16 + j * 42));
+
+    // Card Right Stats Pill
+    const stats = gu(card.villages.length) + ' ગામડાં  •  ' + gu(card.saints.length) + ' સંતો';
+    ctx.font = photoFont(20, 700);
+    const statsW = ctx.measureText(stats).width + 24;
+    const statsX = card.x + card.w - statsW - 18;
+    photoRounded(ctx, statsX, card.y + 18, statsW, 36, 8, PHOTO_COLOR.white);
+    ctx.fillStyle = PHOTO_COLOR.accentDark;
+    ctx.fillText(stats, statsX + 12, card.y + 24);
+
+    let y = card.y + card.headerH;
+    const contentX = card.x + card.labelWidth + 18;
+
+    // Villages Row
+    if (card.villageLayout) {
+      photoDrawTableRow(ctx, card, y, card.villageH, 'villages');
+      for (const tag of card.villageLayout.items) {
+        const tx = contentX + tag.x, ty = y + 14 + tag.y;
+        photoRounded(ctx, tx, ty, tag.w, tag.h, 9, PHOTO_COLOR.villageChip);
+        ctx.strokeStyle = PHOTO_COLOR.villageChipBorder;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(tx + 0.5, ty + 0.5, tag.w - 1, tag.h - 1, 9);
+        ctx.stroke();
+
+        ctx.fillStyle = PHOTO_COLOR.villageInk;
+        ctx.font = photoFont(28, 700);
+        tag.lines.forEach((text, j) => ctx.fillText(text, tx + 16, ty + 8 + j * 38));
+      }
+      y += card.villageH;
+    }
+
+    // Saints Row
+    if (card.saintLayout) {
+      photoDrawTableRow(ctx, card, y, card.saintH, 'saints');
+      const grid = card.saintLayout;
+      let yy = y + 12;
+      for (const row of grid.rows) {
+        for (let c = 0; c < row.entries.length; c++) {
+          const entry = row.entries[c];
+          const x = contentX + c * (grid.colW + grid.gap);
+          const w = row.paired ? grid.colW : grid.width;
+
+          photoRounded(ctx, x, yy, w - 2, row.h, 9, PHOTO_COLOR.saintChip);
+          ctx.strokeStyle = PHOTO_COLOR.saintChipBorder;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(x + 0.5, yy + 0.5, w - 3, row.h - 1, 9);
+          ctx.stroke();
+
+          const textY = yy + Math.max(9, (row.h - entry.lines.length * 39) / 2);
+          ctx.fillStyle = PHOTO_COLOR.saintInk;
+          ctx.font = photoFont(22, 800);
+          ctx.fillText(gu(entry.index + 1) + '.', x + 13, textY + 3);
+
+          ctx.fillStyle = PHOTO_COLOR.saintText;
+          ctx.font = photoFont(29, 700);
+          entry.lines.forEach((line, j) => ctx.fillText(line, x + 44, textY + j * 39));
+        }
+        yy += row.h + 8;
+      }
+      y += card.saintH;
+    }
+
+    // Notes Row
+    if (card.notes) {
+      ctx.fillStyle = PHOTO_COLOR.notesBg;
+      ctx.fillRect(card.x + 1, y, card.w - 2, card.notesH);
+      photoRule(ctx, card.x + 1, y, card.w - 2, '#fde68a');
+      ctx.fillStyle = PHOTO_COLOR.notesText;
+      ctx.font = photoFont(23, 600);
+      card.notes.forEach((line, j) => ctx.fillText(line, card.x + 20, y + 10 + j * 33));
+    }
+
+    ctx.restore();
+    ctx.strokeStyle = PHOTO_COLOR.line;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.roundRect(card.x + 0.8, card.y + 0.8, card.w - 1.6, card.h - 1.6, 15);
+    ctx.stroke();
+  }
+
+  // Bottom Footer Date Stamp
+  const today = new Date();
+  const dateStr = gu(`${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`);
+  ctx.fillStyle = PHOTO_COLOR.muted;
+  ctx.font = photoFont(18, 600);
+  const footerLeft = 'સંત વિચરણ આયોજન';
+  const footerRight = 'તારીખ : ' + dateStr;
+  ctx.fillText(footerLeft, PHOTO_PAD + 6, layout.height - 32);
+  ctx.fillText(footerRight, PHOTO_W - PHOTO_PAD - ctx.measureText(footerRight).width - 6, layout.height - 32);
+}
+
 async function exportPhoto(){
  const button=document.getElementById('imageBtn');
  if(button.disabled)return;
@@ -744,13 +829,12 @@ async function exportPhoto(){
  const label=button.innerHTML;button.disabled=true;button.textContent='ફોટો તૈયાર થાય છે…';
  try{
   await Promise.allSettled([
-   document.fonts.load(photoFont(30,500)),document.fonts.load(photoFont(32,500)),
-   document.fonts.load(photoFont(37,700)),document.fonts.load(photoFont(44,700))
+   document.fonts.load(photoFont(28,700)),document.fonts.load(photoFont(29,700)),
+   document.fonts.load(photoFont(35,800)),document.fonts.load(photoFont(42,800))
   ]);
   const measure=document.createElement('canvas').getContext('2d');
   if(!measure)throw Error('Canvas unavailable');
   const layout=photoBuildLayout(measure);
-  // High-resolution single image; adapt only the pixel density, never shrink type in the layout.
   const scale=Math.min(2,Math.sqrt(32000000/(PHOTO_W*layout.height)),16000/layout.height);
   if(scale<.7)throw Error('Too much content for a single canvas');
   const canvas=document.createElement('canvas');
@@ -768,6 +852,7 @@ async function exportPhoto(){
  }catch(error){console.error(error);alert('ફોટો ડાઉનલોડ થઈ શક્યો નથી. બ્રાઉઝર અપડેટ કરીને ફરી પ્રયાસ કરો.');}
  finally{button.disabled=false;button.innerHTML=label;}
 }
+
 document.getElementById('addBtn').addEventListener('click',addSection);
 document.getElementById('imageBtn').addEventListener('click',exportPhoto);
 document.getElementById('pickerSearch').addEventListener('input',()=>{document.getElementById('pickerList').scrollTop=0;renderPickerList();});
