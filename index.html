@@ -1,97 +1,371 @@
 <!doctype html>
 <html lang="gu">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>સંત વિચરણ વિભાગ આયોજન</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf8f3">
+<title>સંત વિચરણ આયોજન</title>
 <style>
-:root{--bg:#f5f7fb;--ink:#17263f;--muted:#687792;--line:#e0e7f1;--brand:#3859d8;--brand2:#253d9d;--soft:#edf1ff;--gold:#d58f2f;--white:#fff;--shadow:0 12px 35px rgba(25,44,85,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:"Noto Sans Gujarati","Shruti","Nirmala UI",system-ui,sans-serif;color:var(--ink);line-height:1.5}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #abc0ff;outline-offset:2px}
-header{background:linear-gradient(115deg,#182a68,#3558bc 75%,#5272d0);padding:31px max(20px,calc((100vw - 1420px)/2));color:white}header .eyebrow{letter-spacing:.12em;font:700 12px system-ui,sans-serif;opacity:.8}h1{margin:8px 0 8px;font-size:clamp(23px,3vw,35px);line-height:1.3}header p{margin:0;color:#e6edff;font-size:14px}.wrap{max-width:1440px;margin:auto;padding:24px 20px 55px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:20px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 13px;border-radius:10px;font-weight:700;font-size:13px}.btn:hover{background:#f3f6ff;border-color:#b6c5fa}.btn.primary{background:var(--brand);border-color:var(--brand);color:white}.btn.primary:hover{background:var(--brand2)}.btn.danger{color:#a83943}.hint{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px 18px;box-shadow:var(--shadow)}.stat .k{color:var(--muted);font-size:12px;font-weight:600}.stat .v{font:800 28px system-ui,sans-serif;margin-top:5px;color:var(--brand2)}.stat .sub{font-size:11px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(300px,355px) minmax(0,1fr);gap:18px;align-items:start}.panel,.division{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.panel{padding:17px;position:sticky;top:12px}.panel h2,.section-head h2{font-size:18px;margin:0 0 5px}.panel .desc{font-size:12px;color:var(--muted);margin:0 0 16px}.pool-head{display:flex;justify-content:space-between;align-items:center;margin:19px 0 9px;font-weight:800;font-size:14px}.badge{background:#eef2fa;border-radius:100px;padding:2px 9px;font:700 12px system-ui,sans-serif;color:#4b6185}.search{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fbfcff;margin-bottom:8px}.pool{max-height:275px;overflow:auto;border:1px dashed #d4dded;padding:7px;border-radius:12px;background:#fafbff}.item{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 9px;background:white;border:1px solid #e5eaf4;border-radius:9px;margin-bottom:6px;min-height:43px;transition:.15s}.item:last-child{margin-bottom:0}.item[draggable="true"]{cursor:grab}.item.dragging{opacity:.4}.name{font-size:13px;font-weight:650;overflow-wrap:anywhere;flex:1}.move{font-size:12px;max-width:110px;min-width:85px;padding:6px 5px;border:1px solid #d6deee;border-radius:8px;color:#39517e;background:#f8faff}.empty{color:#8995a9;font-size:13px;text-align:center;padding:18px 9px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section-head p{font-size:12px;color:var(--muted);margin:2px 0 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.division{padding:15px;min-width:0;border-top:4px solid var(--accent,#4c63d8)}.division.dropover,.pool.dropover{outline:3px dashed #6b8cff;background:#f1f5ff}.division-top{display:flex;gap:8px;align-items:center;margin-bottom:9px}.no{font:800 12px system-ui,sans-serif;background:var(--accent,#4c63d8);color:#fff;border-radius:9px;padding:9px;white-space:nowrap}.division-title{border:1px solid transparent;border-bottom:1px dashed #b9c6db;padding:5px;background:transparent;min-width:0;flex:1;font-weight:800;font-size:16px;color:var(--ink)}.division-title:hover,.division-title:focus{border:1px solid #a9bae6;border-radius:7px}.iconbtn{border:0;background:#f6f7fb;border-radius:8px;color:#7d8799;padding:7px;font-size:15px}.iconbtn:hover{background:#ffeef0;color:#b33241}.section-label{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;color:#5b6b85;margin:13px 0 8px}.section-label span{font:700 11px system-ui,sans-serif;color:#607390}.slot{min-height:59px;background:#f8faff;border:1px dashed #d9e3f4;border-radius:10px;padding:7px}.slot .item{min-height:38px}.notes{width:100%;resize:vertical;min-height:52px;border:1px solid var(--line);border-radius:9px;padding:8px 9px;font-size:12px;margin-top:8px;background:#fcfdff}.footer-note{font-size:12px;color:var(--muted);margin:16px 2px}.file-input{display:none}.progress{height:6px;background:#e8edfa;border-radius:10px;overflow:hidden;margin-top:10px}.progress>div{height:100%;background:linear-gradient(90deg,#4966de,#56aaad);transition:width .2s}.print-only{display:none}
-@media(max-width:1050px){.cards{grid-template-columns:1fr}}@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{position:static}.stats{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}header{padding:25px 20px}.toolbar{align-items:stretch}.actions{width:100%}.actions .btn{flex:1}.pool{max-height:205px}}@media print{body{background:#fff;font-size:11px}header{background:#fff;color:#111;padding:0 0 14px;border-bottom:2px solid #222}header p{color:#444}.wrap{padding:14px 0}.toolbar,.panel,.section-head .btn,.iconbtn,.move,.notes::placeholder,.footer-note,.hint{display:none!important}.layout{display:block}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.division{break-inside:avoid;box-shadow:none;padding:10px;border-color:#ccc}.division-title{border:0}.stat{box-shadow:none}.notes{border:0;padding:4px;min-height:0}.stats{margin-bottom:10px}.print-only{display:block;font-size:11px;color:#444;margin-top:8px}.slot{min-height:20px}.item{padding:4px;border:0;min-height:0;margin:0}.section-label{margin:8px 0 2px}}
-
-/* Gentle kesariya: warm ivory with restrained saffron and terracotta accents */
-:root{
-  --bg:#fff8f0;
-  --ink:#44362d;
-  --muted:#866b5c;
-  --line:#ecd7c4;
-  --brand:#b55d37;
-  --brand2:#964628;
-  --soft:#fff0de;
-  --gold:#ca8e51;
-  --white:#fffdfa;
-  --shadow:0 10px 28px rgba(117,64,36,.075)
+@font-face {
+  font-family: "Bhujmandir Hari";
+  src: url("./fonts/Bhujmandir-Hari.ttf") format("truetype"),
+       url("https://raw.githubusercontent.com/SwamiNilkanthjivandasji/gaam-vicharan-vibhag/main/fonts/Bhujmandir-Hari.ttf") format("truetype");
+  font-style: normal; font-weight: 400 600; font-display: swap;
 }
-body{background:radial-gradient(ellipse at 3% 0%,#fff0df 0%,#fff9f3 45%,#fff6ed 100%)}
-header{background:linear-gradient(112deg,#97442f 0%,#bb6841 50%,#d39362 100%);border-bottom:3px solid #edc299}
-header .eyebrow{color:#fff1df}
-header p{color:#fff4e8}
-.stat,.panel,.division{background:#fffdfa;border-color:#efdac8}
-.stat .v{color:#a55431}
-.btn{background:#fffaf4;border-color:#e9d2bd;color:#614638}
-.btn:hover{background:#ffeddb;border-color:#d69d76}
-.btn.primary{background:#b55d37;border-color:#b55d37;color:#fff}
-.btn.primary:hover{background:#964628;border-color:#964628}
-.btn.danger{color:#a34d40}
-.badge{background:#ffebd6;color:#955c38}
-.search,.pool,.slot,.notes{background:#fff8f0;border-color:#ecd5bf}
-.item{background:#fffefa;border-color:#efdfce}
-.move{background:#fff5e8;border-color:#e3c5a9;color:#6e4831}
-.division-title{border-bottom-color:#e3b994}
-.section-label,.section-label span{color:#8c6246}
-.iconbtn{background:#fff0e3;color:#9d6c51}
-.iconbtn:hover{background:#f9e0d8;color:#a63e38}
-.progress{background:#f5e1cc}
-.progress>div{background:linear-gradient(90deg,#bd7041,#e2aa62)}
-.division.dropover,.pool.dropover{outline-color:#d98d5b;background:#fff0de}
-button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#e1a36b}
-@media print{body{background:#fff}header{border-bottom-color:#bf8159}}
+@font-face {
+  font-family: "Bhujmandir Hari";
+  src: url("./fonts/Bhujmandir-Hari-B.ttf") format("truetype"),
+       url("https://raw.githubusercontent.com/SwamiNilkanthjivandasji/gaam-vicharan-vibhag/main/fonts/Bhujmandir-Hari-B.ttf") format("truetype");
+  font-style: normal; font-weight: 700 900; font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --page: #fbf8f3;
+  --surface: #ffffff;
+  --soft: #fff7ed;
+  --soft-hover: #fdf0df;
+  --line: #eadfd2;
+  --ink: #332c27;
+  --muted: #82756b;
+  --accent: #a95c3b;
+  --accent-hover: #8d472e;
+  --accent-light: #faeae0;
+  --shadow: 0 5px 22px rgba(74, 45, 25, .035);
+  --font: "Bhujmandir Hari", "Noto Sans Gujarati", "Nirmala UI", "Shruti", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, .option:focus-within { outline: 3px solid #deab87; outline-offset: 3px; }
+svg { width: 19px; height: 19px; flex: 0 0 auto; }
+.container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 108px; padding-block: 22px; }
+.brand { display: flex; gap: 14px; align-items: center; min-width: 0; }
+.brand-mark { width: 49px; height: 49px; flex: 0 0 auto; display: grid; place-items: center; background: var(--accent-light); color: var(--accent); border-radius: 15px; }
+.brand-mark svg { width: 25px; height: 25px; }
+.brand h1 { margin: 0; font-size: clamp(20px, 2.5vw, 26px); font-weight: 800; line-height: 1.38; letter-spacing: -.015em; }
+.brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.top-actions { display: flex; gap: 9px; align-items: center; flex: 0 0 auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 43px; padding: 10px 16px; border-radius: 11px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; font-size: 14px; white-space: nowrap; transition: background .15s ease, transform .15s ease, border-color .15s ease; }
+.btn:hover { background: var(--soft); border-color: #d9c6b4; }
+.btn:active { transform: translateY(1px); }
+.btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+.btn.primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
+.btn svg { width: 17px; height: 17px; }
+main.container { padding-block: 32px 55px; }
+.section-intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 19px; }
+.section-intro h2 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 20px; line-height: 1.35; font-weight: 800; }
+.section-count { color: var(--accent); background: var(--accent-light); border-radius: 9px; padding: 3px 9px; font-size: 14px; font-weight: 800; }
+.section-intro p { color: var(--muted); margin: 6px 0 0; font-size: 13px; }
+.overview { display: flex; flex-wrap: wrap; gap: 7px 16px; align-items: center; font-size: 13px; color: #65574c; }
+.overview strong { color: var(--accent); font-weight: 800; }
+.overview .dot { width: 4px; height: 4px; background: #ccbaa9; border-radius: 50%; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 19px; padding: 20px; min-width: 0; box-shadow: var(--shadow); }
+.card-header { display: flex; align-items: center; gap: 11px; padding-bottom: 18px; }
+.card-index { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 35px; height: 35px; padding-inline: 8px; border-radius: 10px; background: #f7eee6; color: var(--accent); font-weight: 800; font-size: 13px; }
+.card-name { flex: 1; min-width: 0; height: 39px; border: 1px solid transparent; border-radius: 8px; padding-inline: 4px; background: transparent; color: var(--ink); font-size: 18px; font-weight: 800; }
+.card-name:hover { background: #faf6f0; }
+.card-name:focus { border-color: #d4b19c; background: #fffcf8; outline: none; }
+.icon-btn { border: 0; background: transparent; display: grid; place-items: center; color: #9c8c7e; border-radius: 9px; width: 38px; height: 38px; padding: 0; }
+.icon-btn:hover { color: #ac433b; background: #fff1eb; }
+.icon-btn svg { width: 18px; height: 18px; }
+.tile-list { display: grid; gap: 10px; }
+.assignment-tile { display: block; width: 100%; background: #fff; border: 1px solid #e8dfd6; border-radius: 12px; text-align: left; color: var(--ink); padding: 15px 15px 14px; transition: background .16s ease, border-color .16s ease, box-shadow .16s ease; }
+.assignment-tile:hover { background: #fffcf8; border-color: #c9a88f; box-shadow: 0 4px 14px rgba(120, 70, 45, .045); }
+.assignment-tile:active { background: var(--soft); }
+.assignment-tile.has-selection { background: #fffbf7; }
+.tile-line { display: flex; align-items: center; gap: 10px; }
+.tile-icon { display: grid; place-items: center; width: 33px; height: 33px; flex: 0 0 auto; border-radius: 10px; background: #f6eee5; color: #a46142; }
+.tile-icon svg { width: 18px; height: 18px; }
+.tile-title { font-size: 15px; font-weight: 800; flex: 1; }
+.tile-count { font-size: 12px; font-weight: 700; color: var(--accent); background: #f8ecdf; border-radius: 999px; padding: 4px 8px; white-space: nowrap; }
+.tile-chevron { color: #9f8879; width: 17px; height: 17px; }
+.tile-preview { display: block; padding: 9px 0 0 43px; font-size: 13px; line-height: 1.65; color: #7f7064; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.assignment-tile.has-selection .tile-preview { color: #56483d; }
+.card-notes { display: flex; gap: 9px; align-items: flex-start; margin-top: 15px; padding: 1px 2px 0; }
+.card-notes svg { margin-top: 12px; width: 15px; height: 15px; color: #b29f8e; }
+.card-notes textarea { width: 100%; min-width: 0; min-height: 39px; max-height: 160px; resize: vertical; border: 1px solid transparent; border-bottom: 1px solid #eee5da; border-radius: 3px; background: transparent; padding: 8px 6px; color: #69584c; font-size: 13px; }
+.card-notes textarea::placeholder { color: #a39284; }
+.card-notes textarea:focus { outline: none; border-color: #d4ae93; background: #fffbf6; }
+.empty-state { grid-column: 1/-1; padding: 56px 20px; background: #fff; border: 1px dashed #d9c5b0; border-radius: 16px; text-align: center; color: var(--muted); }
+.autosave { margin: 21px 2px 0; font-size: 12px; color: #948678; }
+.modal-open { overflow: hidden; }
+.modal-backdrop[hidden] { display: none; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: center; align-items: center; padding: 20px; background: rgba(31, 25, 21, .52); backdrop-filter: blur(3px); }
+.picker { display: flex; flex-direction: column; width: min(580px, 100%); max-height: min(740px, calc(100dvh - 40px)); min-height: 330px; background: #fffdfa; border: 1px solid #f5e8d9; border-radius: 20px; box-shadow: 0 26px 70px rgba(34, 24, 15, .24); overflow: hidden; }
+.picker-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 25px 25px 13px; }
+.picker-kicker { color: var(--accent); font-weight: 800; font-size: 12px; margin: 0 0 3px; }
+.picker-header h2 { font-size: 23px; margin: 0; line-height: 1.4; font-weight: 800; }
+.picker-header .icon-btn { background: #f7eee6; color: #836c5b; }
+.picker-header .icon-btn:hover { background: #f0dfd0; }
+.picker-tools { padding: 7px 25px 14px; }
+.search-wrap { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 11px; height: 46px; padding: 0 13px; background: #fff; }
+.search-wrap:focus-within { border-color: #c18f6d; box-shadow: 0 0 0 3px #f6e7d9; }
+.search-wrap svg { color: #a08c7c; width: 18px; }
+.search-wrap input { flex: 1; min-width: 0; border: 0; outline: none; height: 100%; background: transparent; font-size: 14px; color: var(--ink); }
+.search-wrap input:focus { outline: none; }
+.search-wrap input::placeholder { color: #a08f80; }
+.picker-subline { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 11px; font-size: 12px; color: var(--muted); }
+.picker-selection { color: var(--accent); font-weight: 800; }
+.picker-list { overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 170px; padding: 0 17px 10px 25px; scrollbar-color: #d9c6b4 transparent; scrollbar-width: thin; }
+.option { display: flex; gap: 13px; align-items: center; width: calc(100% - 8px); padding: 12px 11px; border-bottom: 1px solid #f2ebe3; border-radius: 8px; cursor: pointer; transition: background .13s ease; }
+.option:hover { background: #fbf6ef; }
+.option.selected { background: #fff5eb; }
+.option input { flex: 0 0 auto; width: 19px; height: 19px; margin: 0; cursor: pointer; accent-color: var(--accent); }
+.option-label { flex: 1; min-width: 0; font-size: 14px; line-height: 1.6; font-weight: 600; }
+.option-sub { display: block; font-size: 11px; font-weight: 400; color: #a06c4f; margin-top: 1px; }
+.no-results { text-align: center; color: var(--muted); padding: 36px 10px; font-size: 13px; }
+.picker-footer { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 25px 20px; border-top: 1px solid var(--line); background: #fffdfa; }
+.picker-hint { font-size: 11px; color: var(--muted); max-width: 205px; line-height: 1.6; }
+.picker-footer-actions { display: flex; gap: 9px; }
+@media(max-width: 880px) {
+  .cards { grid-template-columns: 1fr; }
+  .card { max-width: none; }
+  .section-intro { align-items: center; }
+}
+@media(max-width: 600px) {
+  .container { width: min(100% - 30px, 1120px); }
+  .topbar-inner { flex-direction: column; align-items: stretch; gap: 17px; padding-block: 21px 19px; }
+  .brand { gap: 11px; }
+  .brand-mark { width: 43px; height: 43px; border-radius: 12px; }
+  .brand h1 { font-size: 22px; }
+  .brand p { font-size: 12px; }
+  .top-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 9px; }
+  .top-actions .btn { padding: 10px 8px; min-width: 0; font-size: 13px; }
+  main.container { padding-block: 25px 44px; }
+  .section-intro { display: block; margin-bottom: 16px; }
+  .section-intro h2 { font-size: 18px; }
+  .section-intro p { font-size: 12px; margin: 3px 0 0; }
+  .overview { margin-top: 10px; font-size: 12px; }
+  .cards { gap: 12px; }
+  .card { padding: 15px; border-radius: 15px; }
+  .card-header { gap: 9px; padding-bottom: 12px; }
+  .card-name { font-size: 17px; }
+  .tile-list { gap: 8px; }
+  .assignment-tile { padding: 12px; }
+  .tile-preview { padding-left: 42px; font-size: 12px; }
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .picker { width: 100%; max-height: 93dvh; max-height: 93svh; min-height: min(520px, 85svh); border-radius: 20px 20px 0 0; border-bottom: 0; }
+  .picker-header { padding: 21px 19px 10px; }
+  .picker-header h2 { font-size: 21px; }
+  .picker-tools { padding: 8px 19px 11px; }
+  .picker-list { padding: 0 11px 15px 19px; }
+  .option { padding: 12px 8px; }
+  .option-label { font-size: 14px; }
+  .picker-footer { align-items: stretch; padding: 12px 19px calc(14px + env(safe-area-inset-bottom)); }
+  .picker-hint { display: none; }
+  .picker-footer-actions { width: 100%; }
+  .picker-footer .btn { flex: 1; }
+}
+@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .assignment-tile, .option { transition: none; } }
 </style>
 </head>
 <body>
-<header><div class="eyebrow">VICHARAN • PLANNING</div><h1>સંત વિચરણ — ગામવાર વિભાગ આયોજન</h1><p>ગામડાં અને સંતોને વિભાગ પ્રમાણે ફાળવો, આયોજન સાચવો અને વિભાગવાર PDF તૈયાર કરો.</p></header>
-<main class="wrap">
-<div class="toolbar"><div class="hint">💡 ગામ અથવા સંતની બાજુના વિકલ્પથી વિભાગ પસંદ કરો. કમ્પ્યુટરમાં ખેંચીને પણ ફાળવી શકાય છે.</div><div class="actions"><button class="btn primary" id="addBtn">＋ નવો વિભાગ</button><button class="btn" id="jsonBtn">↓ બેકઅપ (JSON)</button><button class="btn" id="csvBtn">↓ Excel માટે CSV</button><button class="btn" id="importBtn">↑ બેકઅપ લાવો</button><input class="file-input" type="file" accept=".json,application/json" id="importFile"><button class="btn" id="printBtn">↓ વિભાગવાર PDF</button><button class="btn danger" id="resetBtn">↻ ફરી શરૂ</button></div></div>
-<div class="stats"><div class="stat"><div class="k">કુલ ગામડાં</div><div class="v" id="totalVillages">25</div><div class="sub" id="villageProgressText"></div><div class="progress"><div id="villageBar"></div></div></div><div class="stat"><div class="k">ફાળવેલાં ગામડાં</div><div class="v" id="assignedVillages">0</div><div class="sub">વિભાગોમાં ગોઠવેલાં</div></div><div class="stat"><div class="k">કુલ સંતો</div><div class="v" id="totalSaints">23</div><div class="sub" id="saintProgressText"></div><div class="progress"><div id="saintBar"></div></div></div><div class="stat"><div class="k">ફાળવેલા સંતો</div><div class="v" id="assignedSaints">0</div><div class="sub">વિભાગોમાં ગોઠવેલા</div></div></div>
-<div class="layout"><aside class="panel" id="unassignedZone"><h2>ફાળવણી બાકી</h2><p class="desc">અહીંથી ગામડાં અને સંતો પસંદ કરીને જમણી બાજુના વિભાગમાં ઉમેરો. દરેક નામ એક વિભાગમાં જ રહેશે.</p><input class="search" id="search" placeholder="ગામ કે સંતનું નામ શોધો…" aria-label="નામ શોધો"><div class="pool-head">🏘️ બાકી ગામડાં <span class="badge" id="pendingVillages">0</span></div><div class="pool" id="villagePool" data-pool="villages"></div><div class="pool-head">🙏 બાકી સંતો <span class="badge" id="pendingSaints">0</span></div><div class="pool" id="saintPool" data-pool="saints"></div></aside><section><div class="section-head"><div><h2>વિભાગવાર આયોજન <span class="badge" id="divisionCount">5</span></h2><p>વિભાગનું નામ બદલી શકો છો; દરેક વિભાગમાં ગામડાં અને સંતો ગોઠવી શકો છો.</p></div><button class="btn primary" id="addBtn2">＋ વિભાગ ઉમેરો</button></div><div class="cards" id="cards"></div><div class="footer-note">માહિતી આ જ બ્રાઉઝરમાં આપમેળે સાચવાય છે. અન્ય ઉપકરણમાં લઈ જવા માટે JSON બેકઅપ ડાઉનલોડ કરો. CSV ફાઇલ Excelમાં ખોલી શકાય છે.</div></section></div>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 19.5h17M5.5 19.5V10.8L12 5l6.5 5.8v8.7M9 19.5v-5h6v5M7.8 8.8h8.4M12 5V2.5"/></svg>
+      </span>
+      <div><h1>સંત વિચરણ આયોજન</h1><p>ગામડાં અને સંતોની વિભાગવાર ફાળવણી</p></div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="pdfBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4.5 17.5v3h15v-3"/></svg>PDF બનાવો</button>
+      <button class="btn primary" id="addBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>નવો વિભાગ</button>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <div class="section-intro">
+    <div><h2>વિભાગો <span class="section-count" id="sectionCount">૫</span></h2><p>ગામડાં અથવા સંતોના બોક્સ પર ક્લિક કરીને નામ પસંદ કરો.</p></div>
+    <div class="overview"><span><strong id="villageStatus">૦/૨૫</strong> ગામડાં</span><span class="dot" aria-hidden="true"></span><span><strong id="saintStatus">૦/૨૩</strong> સંતો</span></div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p class="autosave">ફાળવણી આ બ્રાઉઝરમાં આપમેળે સાચવાય છે.</p>
 </main>
+<div class="modal-backdrop" id="pickerBackdrop" hidden>
+  <section class="picker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" aria-describedby="pickerHint">
+    <header class="picker-header">
+      <div><p class="picker-kicker" id="pickerSection"></p><h2 id="pickerTitle">ગામડાં પસંદ કરો</h2></div>
+      <button class="icon-btn" id="closePicker" type="button" aria-label="બંધ કરો" title="બંધ કરો"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </header>
+    <div class="picker-tools">
+      <label class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="pickerSearch" placeholder="નામ શોધો…" autocomplete="off" aria-label="નામ શોધો"></label>
+      <div class="picker-subline"><span id="pickerTotal"></span><span class="picker-selection" id="pickerSelectionCount"></span></div>
+    </div>
+    <div class="picker-list" id="pickerList" role="group" aria-label="પસંદગીની યાદી"></div>
+    <footer class="picker-footer"><span class="picker-hint" id="pickerHint">એક નામ માત્ર એક જ વિભાગમાં રહેશે.</span><div class="picker-footer-actions"><button class="btn" id="cancelPicker" type="button">રદ કરો</button><button class="btn primary" id="savePicker" type="button">પસંદગી સાચવો</button></div></footer>
+  </section>
+</div>
 <script>
 'use strict';
 const villages=['માધાપર જુનાવાસ','માધાપર નવાવાસ','હરિપર','ભચાઉ','નવાગામ','ખોખરા','ચીરઈ','ખારોઈ','ચોબારી','આધોઈ','કંથકોટ','સરદાર નગર','ધાણેટી','દુધઈ','ઈન્દ્રપ્રસ્થ','ધમડકા','ભીમાસર','હિરાપર','મોડસર','નિંગાળ','મનફરા','સિનોગ્રા','દેવડિયા','કુંભારીયા','ગોલ્ડન સિટી'];
 const saints=['સ.ગુ. સ્વામી સનાતનદાસજી','સ.ગુ. પુરાણી સ્વામી કેશવજીવનદાસજી','સ.ગુ. પુરાણી સ્વામી માધવપ્રસાદદાસજી','સ.ગુ. શાસ્ત્રી સ્વામી સૂર્યપ્રકાશદાસજી','સ્વામી કૃષ્ણચરણદાસજી','પુરાણી સ્વામી પરમેશ્વરસ્વરૂપદાસજી','પુરાણી સ્વામી સત્યપ્રકાશદાસજી','સ્વામી રઘુવીરચરણદાસજી','પુરાણી સ્વામી પરબ્રહ્મજીવનદાસજી','શાસ્ત્રી સ્વામી શુકદેવસ્વરૂપદાસજી','સ્વામી ઘનશ્યામજીવનદાસજી','સ્વામી બ્રહ્મમુનીદાસજી','શાસ્ત્રી સ્વામી શોનકમુનીદાસજી','સ્વામી વ્યાસસ્વરૂપદાસજી','સ્વામી સત્યસ્વરૂપદાસજી','સ્વામી સદ્ગુણસ્વરૂપદાસજી','સ્વામી બ્રહ્મવિહારીદાસજી','સ્વામી નીલકંઠજીવનદાસજી','સ્વામી શ્રીવેદસ્વરૂપદાસજી','સ્વામી હરિવદનદાસજી','સ્વામી વિષ્ણુસેવકદાસજી','સ્વામી નિર્દોષમુનીદાસજી','સ્વામી પ્રિયવદનદાસજી'];
-const STORE='sant-vicharan-planner-v1';
-const palette=['#b35c37','#aa7046','#9e583f','#bc824c','#986a4f','#ac6248','#a77338','#916047'];
-const initial=()=>({sections:Array.from({length:5},(_,i)=>({id:'d'+(i+1),name:'વિભાગ '+(i+1),notes:''})),assignments:{villages:{},saints:{}}});
-let state=load();let query='';
-function validLoaded(s){if(!s||!Array.isArray(s.sections)||!s.assignments||typeof s.assignments!=='object')return false;if(s.sections.length>100)return false;const ids=new Set();for(const v of s.sections){if(!v||typeof v.id!=='string'||typeof v.name!=='string'||ids.has(v.id))return false;ids.add(v.id)}for(const type of ['villages','saints']){if(!s.assignments[type]||typeof s.assignments[type]!=='object'||Array.isArray(s.assignments[type]))return false;const allowed=new Set(type==='villages'?villages:saints);for(const [name,id] of Object.entries(s.assignments[type]))if(!allowed.has(name)||!ids.has(id))return false}return true}
-function load(){try{const a=JSON.parse(localStorage.getItem(STORE));if(validLoaded(a))return a}catch(e){}return initial()}
-function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){console.warn('Local save unavailable',e)}}
-function make(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
-function sectionOptions(current){const sel=make('select','move');sel.setAttribute('aria-label','વિભાગ પસંદ કરો');const none=make('option','', 'બાકી રાખો');none.value='';sel.append(none);state.sections.forEach(s=>{const op=make('option','',s.name);op.value=s.id;sel.append(op)});sel.value=current||'';return sel}
-function makeItem(type,name){const node=make('div','item');node.draggable=true;const label=make('span','name',name);node.append(label);const select=sectionOptions(state.assignments[type][name]);select.addEventListener('change',()=>{if(select.value)state.assignments[type][name]=select.value;else delete state.assignments[type][name];save();render()});node.append(select);node.addEventListener('dragstart',e=>{node.classList.add('dragging');e.dataTransfer.setData('text/plain',JSON.stringify({type,name}));e.dataTransfer.effectAllowed='move'});node.addEventListener('dragend',()=>node.classList.remove('dragging'));return node}
-function acceptsDrop(zone,target){zone.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';zone.classList.add('dropover')});zone.addEventListener('dragleave',e=>{if(!zone.contains(e.relatedTarget))zone.classList.remove('dropover')});zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('dropover');let v;try{v=JSON.parse(e.dataTransfer.getData('text/plain'))}catch{return}if(!['villages','saints'].includes(v.type)||!(v.type==='villages'?villages:saints).includes(v.name))return;if(target)state.assignments[v.type][v.name]=target;else delete state.assignments[v.type][v.name];save();render()})}
-function render(){const vAssigned=Object.keys(state.assignments.villages).length,sAssigned=Object.keys(state.assignments.saints).length;document.getElementById('totalVillages').textContent=villages.length;document.getElementById('assignedVillages').textContent=vAssigned;document.getElementById('totalSaints').textContent=saints.length;document.getElementById('assignedSaints').textContent=sAssigned;document.getElementById('pendingVillages').textContent=villages.length-vAssigned;document.getElementById('pendingSaints').textContent=saints.length-sAssigned;document.getElementById('villageProgressText').textContent=Math.round(vAssigned/villages.length*100)+'% ફાળવણી પૂર્ણ';document.getElementById('saintProgressText').textContent=Math.round(sAssigned/saints.length*100)+'% ફાળવણી પૂર્ણ';document.getElementById('villageBar').style.width=vAssigned/villages.length*100+'%';document.getElementById('saintBar').style.width=sAssigned/saints.length*100+'%';document.getElementById('divisionCount').textContent=state.sections.length;
-for(const [type,poolId,arr] of [['villages','villagePool',villages],['saints','saintPool',saints]]){const pool=document.getElementById(poolId);pool.replaceChildren();const filtered=arr.filter(n=>!state.assignments[type][n]&&n.toLowerCase().includes(query));for(const n of filtered)pool.append(makeItem(type,n));if(!filtered.length)pool.append(make('div','empty',query?'કોઈ નામ મળ્યું નથી.':'બધાં નામ ફાળવી દીધાં છે.'))}
-const cards=document.getElementById('cards');cards.replaceChildren();state.sections.forEach((s,index)=>{const card=make('article','division');card.style.setProperty('--accent',palette[index%palette.length]);const top=make('div','division-top');top.append(make('span','no',String(index+1).padStart(2,'0')));const title=make('input','division-title');title.type='text';title.value=s.name;title.maxLength=100;title.setAttribute('aria-label','વિભાગનું નામ');title.addEventListener('change',()=>{s.name=title.value.trim()||'વિભાગ '+(index+1);save();render()});top.append(title);const del=make('button','iconbtn','✕');del.title='આ વિભાગ કાઢો';del.setAttribute('aria-label','વિભાગ કાઢો');del.addEventListener('click',()=>{if(!confirm('"'+s.name+'" વિભાગ કાઢવો છે? તેનાં ગામડાં અને સંતો ફરી બાકી યાદીમાં જશે.'))return;state.sections=state.sections.filter(x=>x.id!==s.id);for(const type of ['villages','saints'])for(const [name,id] of Object.entries(state.assignments[type]))if(id===s.id)delete state.assignments[type][name];save();render()});top.append(del);card.append(top);
-for(const [type,arr,label] of [['villages',villages,'🏘️ ગામડાં'],['saints',saints,'🙏 સંતો']]){const list=arr.filter(n=>state.assignments[type][n]===s.id&&n.toLowerCase().includes(query));const all=arr.filter(n=>state.assignments[type][n]===s.id);const heading=make('div','section-label');heading.append(make('strong','',label),make('span','',all.length+' નામ'));card.append(heading);const slot=make('div','slot');for(const n of list)slot.append(makeItem(type,n));if(!list.length)slot.append(make('div','empty',all.length&&query?'શોધ મુજબ નામ નથી.':'અહીં નામ ફાળવો'));card.append(slot)}
-const note=make('textarea','notes');note.placeholder='નોંધ: તારીખ, વિસ્તાર, વાહન, સંપર્ક વગેરે…';note.value=s.notes||'';note.setAttribute('aria-label',s.name+' માટે નોંધ');note.addEventListener('input',()=>{s.notes=note.value;save()});card.append(note);acceptsDrop(card,s.id);cards.append(card)});if(!state.sections.length)cards.append(make('div','empty','કોઈ વિભાગ નથી. “નવો વિભાગ” બટનથી શરૂઆત કરો.'))}
-function addSection(){const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);state.sections.push({id,name:'વિભાગ '+(state.sections.length+1),notes:''});save();render();document.getElementById('cards').lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'})}
-function download(text,name,mime){const blob=new Blob([text],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
-function csvCell(v){return '"'+String(v??'').replaceAll('"','""')+'"'}
-function downloadCsv(){const rows=[['વિભાગ','ક્રમ','પ્રકાર','નામ','નોંધ']];state.sections.forEach((s,i)=>{for(const [type,items,label] of [['villages',villages,'ગામ'],['saints',saints,'સંત']])for(const n of items)if(state.assignments[type][n]===s.id)rows.push([s.name,i+1,label,n,s.notes||'']);if(!villages.some(n=>state.assignments.villages[n]===s.id)&&!saints.some(n=>state.assignments.saints[n]===s.id))rows.push([s.name,i+1,'','',s.notes||''])});for(const [type,arr,label] of [['villages',villages,'ગામ'],['saints',saints,'સંત']])for(const n of arr)if(!state.assignments[type][n])rows.push(['ફાળવણી બાકી','',label,n,'']);download('\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'vicharan-vibhag.csv','text/csv;charset=utf-8')}
-function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function printAssignedPdf(){
- const sections=state.sections.map((s,i)=>({s,i,v:villages.filter(n=>state.assignments.villages[n]===s.id),p:saints.filter(n=>state.assignments.saints[n]===s.id)})).filter(x=>x.v.length||x.p.length);
- if(!sections.length){alert('પહેલાં ઓછામાં ઓછું એક ગામ અથવા સંત કોઈ વિભાગમાં ફાળવો.');return}
- const countV=sections.reduce((a,x)=>a+x.v.length,0),countP=sections.reduce((a,x)=>a+x.p.length,0);
- const cards=sections.map(({s,i,v,p})=>`<article class="sheet"><div class="sheet-title"><span class="number">${i+1}</span><h2>${escapeHtml(s.name)}</h2><span class="counts">${v.length} ગામ · ${p.length} સંત</span></div><div class="cols"><div><h3>ગામડાં (${v.length})</h3>${v.length?`<ol>${v.map(n=>`<li>${escapeHtml(n)}</li>`).join('')}</ol>`:'<p class="blank">—</p>'}</div><div><h3>સંતો (${p.length})</h3>${p.length?`<ol>${p.map(n=>`<li>${escapeHtml(n)}</li>`).join('')}</ol>`:'<p class="blank">—</p>'}</div></div>${s.notes?.trim()?`<p class="remark"><strong>નોંધ:</strong> ${escapeHtml(s.notes)}</p>`:''}</article>`).join('');
- const html=`<!doctype html><html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>સંત વિચરણ — વિભાગવાર આયોજન</title><style>
- @page{size:A4;margin:13mm}*{box-sizing:border-box}body{margin:0;background:#fff8f0;color:#44362d;font:14px/1.65 "Noto Sans Gujarati","Nirmala UI","Shruti",sans-serif}.container{max-width:950px;margin:auto;padding:24px}.head{text-align:center;border-bottom:3px double #d79b70;padding-bottom:13px;margin-bottom:17px}.head h1{font-size:25px;margin:0;color:#965134}.head p{margin:5px 0 0;color:#926b54}.summary{display:flex;gap:13px;justify-content:center;margin:0 0 20px;flex-wrap:wrap}.summary span{border:1px solid #edcfb6;background:#fffaf4;border-radius:22px;padding:5px 15px}.sheet{background:#fffdfa;border:1px solid #ebcdb4;border-left:5px solid #bc7047;border-radius:10px;padding:14px 17px;margin-bottom:15px;break-inside:avoid;page-break-inside:avoid}.sheet-title{display:flex;align-items:center;gap:10px;border-bottom:1px solid #ecd4be;padding-bottom:9px;margin-bottom:9px}.sheet-title h2{font-size:19px;margin:0;flex:1}.number{background:#ad5933;color:#fff;padding:4px 11px;border-radius:9px;font-weight:700}.counts{font-size:12px;color:#93684e}.cols{display:grid;grid-template-columns:1fr 1fr;gap:21px}.cols>div+div{border-left:1px dashed #e5c8aa;padding-left:18px}h3{font-size:14px;color:#ad5933;margin:0 0 6px}ol{padding-left:0;padding-right:23px;margin:0;list-style:gujarati}li{margin:3px 0;overflow-wrap:anywhere}.remark{background:#fff0df;border-radius:7px;padding:8px 10px;margin:12px 0 0;white-space:pre-wrap}.blank{color:#977d6b}.printbtn{display:block;margin:0 auto 18px;background:#ad5933;color:#fff;border:0;border-radius:9px;padding:11px 20px;font:700 14px inherit;cursor:pointer}.instructions{text-align:center;color:#926b54;font-size:12px}@media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}.container{padding:0}.printbtn,.instructions{display:none}.sheet{border-radius:0;box-shadow:none}}@media(max-width:520px){.cols{grid-template-columns:1fr}.cols>div+div{border-left:0;border-top:1px dashed #e5c8aa;padding:10px 0 0}.sheet-title{flex-wrap:wrap}}
- </style></head><body><div class="container"><button class="printbtn" onclick="window.print()">↓ PDF તરીકે સાચવો / Print</button><p class="instructions">પ્રિન્ટ વિન્ડોમાં Destination → Save as PDF પસંદ કરો.</p><header class="head"><h1>સંત વિચરણ — વિભાગવાર આયોજન</h1><p>ગામડાં અને સંતોની વિભાગ મુજબ ફાળવણી</p></header><div class="summary"><span>વિભાગો: ${sections.length}</span><span>ગામડાં: ${countV}</span><span>સંતો: ${countP}</span></div>${cards}</div></body></html>`;
- const win=window.open('','_blank');if(!win){alert('PDF પાનું ખોલવા માટે આ વેબસાઇટના pop-up ને મંજૂરી આપો.');return}win.document.open();win.document.write(html);win.document.close();win.focus();
+const STORE='sant-vicharan-planner-v1'; // Preserve the earlier site's saved divisions and assignments.
+const digits='૦૧૨૩૪૫૬૭૮૯';
+const gu=n=>String(n).replace(/\d/g,d=>digits[Number(d)]);
+const icons={
+ village:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m3 11 9-7 9 7v9H3v-9Z"/><path d="M9 20v-7h6v7"/></svg>',
+ saint:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7" r="3.3"/><path d="M4.5 20v-2.3a7.5 7.5 0 0 1 15 0V20H4.5Z"/></svg>',
+ chevron:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m9 5 7 7-7 7"/></svg>',
+ delete:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7m-8.5 0 .8 12.5h10.4L18 7M10 10.5v5.5m4-5.5v5.5"/></svg>',
+ note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v12l-4 4H4V4.5Z"/><path d="M7.5 9h9M7.5 13h7"/></svg>'
+};
+function element(tag,cls,text) {const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
+function initial(){return {sections:Array.from({length:5},(_,i)=>({id:'d'+(i+1),name:'વિભાગ '+(i+1),notes:''})),assignments:{villages:{},saints:{}}};}
+function validLoaded(s){
+ if(!s||!Array.isArray(s.sections)||s.sections.length>100||!s.assignments||typeof s.assignments!=='object')return false;
+ const ids=new Set();for(const section of s.sections){if(!section||typeof section.id!=='string'||typeof section.name!=='string'||ids.has(section.id))return false;ids.add(section.id);}
+ for(const [type,arr] of [['villages',villages],['saints',saints]]){
+  if(!s.assignments[type]||typeof s.assignments[type]!=='object'||Array.isArray(s.assignments[type]))return false;
+  const allowed=new Set(arr);
+  for(const [name,id] of Object.entries(s.assignments[type]))if(!allowed.has(name)||!ids.has(id))return false;
+ }
+ return true;
 }
-
-document.getElementById('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});document.getElementById('addBtn').addEventListener('click',addSection);document.getElementById('addBtn2').addEventListener('click',addSection);document.getElementById('jsonBtn').addEventListener('click',()=>download(JSON.stringify({version:1,...state},null,2),'vicharan-backup.json','application/json;charset=utf-8'));document.getElementById('csvBtn').addEventListener('click',downloadCsv);document.getElementById('printBtn').addEventListener('click',printAssignedPdf);document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm('બધી ફાળવણી અને નોંધો સાફ કરીને ફરી શરૂઆત કરવી છે?')){state=initial();query='';document.getElementById('search').value='';save();render()}});document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());document.getElementById('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!validLoaded(data))throw new Error('માન્ય બેકઅપ ફાઇલ નથી.');if(confirm('હાલનું આયોજન બદલીને આ બેકઅપ લાવવું છે?')){state={sections:data.sections,assignments:data.assignments};save();render();alert('બેકઅપ સફળતાપૂર્વક લાવવામાં આવ્યો.')}}catch(err){alert('બેકઅપ વાંચવામાં તકલીફ: '+err.message)}e.target.value=''});
-for(const id of ['villagePool','saintPool'])acceptsDrop(document.getElementById(id),null);render();
+function load(){try{const data=JSON.parse(localStorage.getItem(STORE));if(validLoaded(data))return data;}catch(error){}return initial();}
+let state=load();
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(error){console.warn('બ્રાઉઝરમાં સાચવી શકાયું નથી.',error);}}
+function selectedFor(type,id){return (type==='villages'?villages:saints).filter(name=>state.assignments[type][name]===id);}
+function render(){
+ document.getElementById('sectionCount').textContent=gu(state.sections.length);
+ document.getElementById('villageStatus').textContent=gu(Object.keys(state.assignments.villages).length)+'/'+gu(villages.length);
+ document.getElementById('saintStatus').textContent=gu(Object.keys(state.assignments.saints).length)+'/'+gu(saints.length);
+ const cards=document.getElementById('cards');cards.replaceChildren();
+ state.sections.forEach((section,index)=>{
+  const card=element('article','card');card.dataset.sectionId=section.id;
+  const head=element('div','card-header');head.append(element('span','card-index',gu(String(index+1).padStart(2,'0'))));
+  const name=element('input','card-name');name.type='text';name.value=section.name;name.maxLength=100;name.setAttribute('aria-label','વિભાગનું નામ બદલો');
+  name.addEventListener('change',()=>{section.name=name.value.trim()||'વિભાગ '+gu(index+1);save();render();});
+  name.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();name.blur();}});
+  head.append(name);
+  const del=element('button','icon-btn');del.type='button';del.innerHTML=icons.delete;del.title='વિભાગ કાઢો';del.setAttribute('aria-label',section.name+' કાઢો');
+  del.addEventListener('click',()=>removeSection(section));head.append(del);card.append(head);
+  const tiles=element('div','tile-list');
+  for(const [type,label,icon] of [['villages','ગામડાં',icons.village],['saints','સંતો',icons.saint]]){
+   const names=selectedFor(type,section.id);
+   const tile=element('button','assignment-tile'+(names.length?' has-selection':''));tile.type='button';
+   tile.setAttribute('aria-label',section.name+' માટે '+label+' પસંદ કરો; '+gu(names.length)+' પસંદ');
+   const line=element('span','tile-line');
+   const tileIcon=element('span','tile-icon');tileIcon.innerHTML=icon;tileIcon.setAttribute('aria-hidden','true');line.append(tileIcon);
+   line.append(element('span','tile-title',label));
+   line.append(element('span','tile-count',gu(names.length)+' પસંદ'));
+   const arrow=element('span','tile-chevron');arrow.innerHTML=icons.chevron;arrow.setAttribute('aria-hidden','true');line.append(arrow);
+   tile.append(line);
+   const preview=names.length?(names.slice(0,2).join(' · ')+(names.length>2?'  +'+gu(names.length-2):'')):'પસંદ કરવા ક્લિક કરો';
+   tile.append(element('span','tile-preview',preview));
+   tile.addEventListener('click',()=>openPicker(section.id,type));tiles.append(tile);
+  }
+  card.append(tiles);
+  const notes=element('div','card-notes');const noteIcon=element('span','');noteIcon.innerHTML=icons.note;noteIcon.setAttribute('aria-hidden','true');notes.append(noteIcon);
+  const input=element('textarea','');input.rows=1;input.placeholder='નોંધ (વૈકલ્પિક)';input.value=section.notes||'';input.setAttribute('aria-label',section.name+' માટે નોંધ');
+  input.addEventListener('input',()=>{section.notes=input.value;save();});notes.append(input);card.append(notes);cards.append(card);
+ });
+ if(!state.sections.length)cards.append(element('div','empty-state','હજુ કોઈ વિભાગ નથી. “નવો વિભાગ” બટનથી શરૂઆત કરો.'));
+}
+function addSection(){
+ const id='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ state.sections.push({id,name:'વિભાગ '+gu(state.sections.length+1),notes:''});save();render();
+ const node=Array.from(document.querySelectorAll('.card')).find(card=>card.dataset.sectionId===id);
+ node?.scrollIntoView({behavior:'smooth',block:'nearest'});
+ node?.querySelector('.card-name')?.focus({preventScroll:true});
+}
+function removeSection(section){
+ const hasItems=selectedFor('villages',section.id).length+selectedFor('saints',section.id).length;
+ const message='“'+section.name+'” વિભાગ કાઢવો છે?'+(hasItems?' તેમાંનાં ગામડાં અને સંતો ફરી ફાળવણી માટે ઉપલબ્ધ થશે.':'');
+ if(!window.confirm(message))return;
+ state.sections=state.sections.filter(s=>s.id!==section.id);
+ for(const type of ['villages','saints'])for(const [name,id] of Object.entries(state.assignments[type]))if(id===section.id)delete state.assignments[type][name];
+ save();render();
+}
+const backdrop=document.getElementById('pickerBackdrop');
+let picker=null;
+function openPicker(sectionId,type){
+ const section=state.sections.find(s=>s.id===sectionId);if(!section)return;
+ const arr=type==='villages'?villages:saints;
+ picker={sectionId,type,selected:new Set(arr.filter(name=>state.assignments[type][name]===sectionId)),opener:document.activeElement};
+ document.getElementById('pickerSection').textContent=section.name;
+ document.getElementById('pickerTitle').textContent=type==='villages'?'ગામડાં પસંદ કરો':'સંતો પસંદ કરો';
+ document.getElementById('pickerTotal').textContent='કુલ '+gu(arr.length)+' નામ';
+ const search=document.getElementById('pickerSearch');search.value='';search.placeholder=type==='villages'?'ગામનું નામ શોધો…':'સંતનું નામ શોધો…';
+ backdrop.hidden=false;document.body.classList.add('modal-open');document.getElementById('pickerList').scrollTop=0;renderPickerList();
+ requestAnimationFrame(()=>search.focus());
+}
+function renderPickerList(){
+ if(!picker)return;
+ const list=document.getElementById('pickerList');list.replaceChildren();
+ const arr=picker.type==='villages'?villages:saints;
+ const text=document.getElementById('pickerSearch').value.trim().toLowerCase();
+ let count=0;
+ for(const name of arr){
+  if(!name.toLowerCase().includes(text))continue;count++;
+  const ownerId=state.assignments[picker.type][name];
+  const owner=ownerId!==picker.sectionId?state.sections.find(s=>s.id===ownerId):null;
+  const option=element('label','option'+(picker.selected.has(name)?' selected':''));
+  const checkbox=element('input');checkbox.type='checkbox';checkbox.checked=picker.selected.has(name);checkbox.setAttribute('aria-label',name);option.append(checkbox);
+  const label=element('span','option-label',name);
+  const subtitle=owner?element('span','option-sub','હાલમાં: '+owner.name):null;
+  if(subtitle)label.append(subtitle);option.append(label);
+  checkbox.addEventListener('change',()=>{
+   if(checkbox.checked)picker.selected.add(name);else picker.selected.delete(name);
+   option.classList.toggle('selected',checkbox.checked);
+   if(subtitle)subtitle.textContent=checkbox.checked?'આ વિભાગમાં ખસેડાશે':'હાલમાં: '+owner.name;
+   updatePickerCount();
+  });
+  list.append(option);
+ }
+ if(!count)list.append(element('div','no-results','આ નામથી કોઈ પરિણામ મળ્યું નથી.'));
+ updatePickerCount();
+}
+function updatePickerCount(){if(picker)document.getElementById('pickerSelectionCount').textContent=gu(picker.selected.size)+' પસંદ';}
+function closePicker(){if(!picker)return;const opener=picker.opener;picker=null;backdrop.hidden=true;document.body.classList.remove('modal-open');opener?.focus?.({preventScroll:true});}
+function savePicker(){
+ if(!picker)return;
+ const {type,sectionId,selected}=picker;
+ const map=state.assignments[type];const arr=type==='villages'?villages:saints;
+ for(const name of arr)if(map[name]===sectionId&&!selected.has(name))delete map[name];
+ for(const name of selected)map[name]=sectionId;
+ save();closePicker();render();
+}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function printAssignedPdf(){
+ const rows=state.sections.map((section,index)=>({section,index,v: selectedFor('villages',section.id),s:selectedFor('saints',section.id)})).filter(row=>row.v.length||row.s.length);
+ if(!rows.length){alert('PDF બનાવવા પહેલાં કોઈ વિભાગમાં ગામડાં અથવા સંતો પસંદ કરો.');return;}
+ const totalV=rows.reduce((sum,row)=>sum+row.v.length,0),totalS=rows.reduce((sum,row)=>sum+row.s.length,0);
+ const cards=rows.map(({section,index,v,s})=>`<article class="sheet"><div class="sheet-top"><span class="sheet-number">${gu(index+1)}</span><h2>${escapeHtml(section.name)}</h2></div><div class="sheet-grid"><section><h3>ગામડાં · ${gu(v.length)}</h3>${v.length?`<ol>${v.map(n=>`<li>${escapeHtml(n)}</li>`).join('')}</ol>`:'<p class="dash">—</p>'}</section><section><h3>સંતો · ${gu(s.length)}</h3>${s.length?`<ol>${s.map(n=>`<li>${escapeHtml(n)}</li>`).join('')}</ol>`:'<p class="dash">—</p>'}</section></div>${section.notes?.trim()?`<p class="note"><b>નોંધ:</b> ${escapeHtml(section.notes)}</p>`:''}</article>`).join('');
+ const remoteFont='https://raw.githubusercontent.com/SwamiNilkanthjivandasji/gaam-vicharan-vibhag/main/fonts/';
+ const base=['file:','about:','data:'].includes(document.location.protocol)?remoteFont:new URL('fonts/',document.baseURI).href;
+ const html=`<!doctype html><html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>સંત વિચરણ - વિભાગવાર PDF</title><style>
+ @font-face{font-family:Bhujmandir;src:url('${base}Bhujmandir-Hari.ttf') format('truetype');font-style:normal;font-weight:400 600;font-display:swap}
+ @font-face{font-family:Bhujmandir;src:url('${base}Bhujmandir-Hari-B.ttf') format('truetype');font-style:normal;font-weight:700 900;font-display:swap}
+ @page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;color:#332c27;background:#fbf8f3;font:14px/1.7 Bhujmandir,'Nirmala UI','Noto Sans Gujarati',sans-serif}.wrap{max-width:850px;margin:auto;padding:22px}.head{text-align:center;padding-bottom:17px;margin-bottom:18px;border-bottom:2px solid #b57651}.head h1{font-size:24px;margin:0;font-weight:800}.head p{font-size:13px;color:#867366;margin:3px 0 0}.summary{text-align:center;margin-bottom:22px;font-size:13px;color:#735644}.sheet{background:white;border:1px solid #e5d6c4;border-left:4px solid #a95c3b;border-radius:9px;margin-bottom:14px;padding:13px 17px;break-inside:avoid;page-break-inside:avoid}.sheet-top{display:flex;align-items:center;gap:10px;padding-bottom:9px;border-bottom:1px solid #eee1d4}.sheet-number{display:grid;place-items:center;min-width:30px;height:30px;border-radius:7px;color:#a95c3b;background:#f9ece1;font-weight:800}.sheet h2{margin:0;font-size:19px}.sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:11px}.sheet-grid section+section{border-left:1px solid #ebded1;padding-left:18px}.sheet h3{font-size:14px;margin:0 0 5px;color:#9e5739}ol{list-style-type:decimal;margin:0;padding-left:0;padding-right:24px}li{margin:3px 0;overflow-wrap:anywhere}.dash{color:#ab9583}.note{font-size:12px;white-space:pre-wrap;margin:12px 0 0;border-top:1px solid #eee1d4;padding-top:7px}.print{display:block;margin:0 auto 17px;background:#a95c3b;color:#fff;border:0;border-radius:9px;padding:10px 20px;font:700 14px Bhujmandir,'Nirmala UI',sans-serif;cursor:pointer}.help{font-size:12px;text-align:center;color:#8c7363;margin:0 0 20px}@media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0}.print,.help{display:none}.sheet{border-radius:0}}@media(max-width:540px){.sheet-grid{grid-template-columns:1fr;gap:12px}.sheet-grid section+section{border-left:0;border-top:1px solid #ebded1;padding:10px 0 0}}
+ </style></head><body><div class="wrap"><button class="print" type="button" onclick="document.fonts.ready.then(()=>window.print())">PDF તરીકે સાચવો / Print</button><p class="help">પ્રિન્ટમાં Destination → Save as PDF પસંદ કરો.</p><header class="head"><h1>સંત વિચરણ — વિભાગવાર આયોજન</h1><p>ગામડાં અને સંતોની ફાળવણી</p></header><p class="summary">વિભાગો: ${gu(rows.length)} &nbsp; | &nbsp; ગામડાં: ${gu(totalV)} &nbsp; | &nbsp; સંતો: ${gu(totalS)}</p>${cards}</div></body></html>`;
+ const win=window.open('','_blank');if(!win){alert('PDF પાનું ખોલવા માટે pop-up મંજૂર કરો.');return;}
+ win.document.open();win.document.write(html);win.document.close();win.focus();
+}
+document.getElementById('addBtn').addEventListener('click',addSection);
+document.getElementById('pdfBtn').addEventListener('click',printAssignedPdf);
+document.getElementById('pickerSearch').addEventListener('input',()=>{document.getElementById('pickerList').scrollTop=0;renderPickerList();});
+document.getElementById('cancelPicker').addEventListener('click',closePicker);
+document.getElementById('closePicker').addEventListener('click',closePicker);
+document.getElementById('savePicker').addEventListener('click',savePicker);
+backdrop.addEventListener('mousedown',event=>{if(event.target===backdrop)closePicker();});
+document.addEventListener('keydown',event=>{
+ if(!picker)return;
+ if(event.key==='Escape'){event.preventDefault();closePicker();}
+ if(event.key==='Tab'){
+  const focusable=Array.from(backdrop.querySelectorAll('button:not([disabled]),input:not([disabled])')).filter(node=>node.getClientRects().length);
+  if(!focusable.length)return;
+  const first=focusable[0],last=focusable[focusable.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+ }
+});
+render();
 </script>
-</body></html>
+</body>
+</html>
