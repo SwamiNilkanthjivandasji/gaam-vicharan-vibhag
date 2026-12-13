@@ -111,6 +111,18 @@ main.container { padding-block: 32px 55px; }
 .search-wrap input::placeholder { color: #a08f80; }
 .picker-subline { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 11px; font-size: 12px; color: var(--muted); }
 .picker-selection { color: var(--accent); font-weight: 800; }
+/* A single compact row of optional geographic suggestions in the village picker. */
+.nearby-panel { padding: 10px 25px 12px; border-top: 1px solid #f0e6da; background: #fffaf5; }
+.nearby-panel[hidden] { display: none; }
+.nearby-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 9px; margin-bottom: 8px; }
+.nearby-heading strong { font-size: 13px; color: #674c3d; }
+.nearby-heading span { font-size: 11px; color: #948273; }
+.nearby-scroll { display: flex; gap: 7px; overflow-x: auto; overscroll-behavior-x: contain; padding: 2px 0 5px; scrollbar-width: thin; scrollbar-color: #e3d2bf transparent; }
+.nearby-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 11px; border: 1px solid #e8d6c4; border-radius: 9px; color: #714b35; background: #fff; font-family: var(--font); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.nearby-chip:hover { background: #fdf1e5; border-color: #cda58b; }
+.nearby-chip.is-selected { color: #fff; background: #a95c3b; border-color: #a95c3b; }
+.nearby-chip .chip-count { font-size: 11px; opacity: .8; }
+.nearby-caption { min-height: 16px; margin: 4px 0 0; font-size: 11px; color: #8b796c; }
 .picker-list { overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 170px; padding: 0 17px 10px 25px; scrollbar-color: #d9c6b4 transparent; scrollbar-width: thin; }
 .option { display: flex; gap: 13px; align-items: center; width: calc(100% - 8px); padding: 12px 11px; border-bottom: 1px solid #f2ebe3; border-radius: 8px; cursor: pointer; transition: background .13s ease; }
 .option:hover { background: #fbf6ef; }
@@ -153,7 +165,9 @@ main.container { padding-block: 32px 55px; }
   .picker-header { padding: 21px 19px 10px; }
   .picker-header h2 { font-size: 21px; }
   .picker-tools { padding: 8px 19px 11px; }
-  .picker-list { padding: 0 11px 15px 19px; }
+  .nearby-panel { padding: 10px 19px 8px; }
+  .nearby-chip { min-height: 38px; font-size: 12px; }
+  .picker-list { min-height: 130px; padding: 0 11px 15px 19px; }
   .option { padding: 12px 8px; }
   .option-label { font-size: 14px; }
   .picker-footer { align-items: stretch; padding: 12px 19px calc(14px + env(safe-area-inset-bottom)); }
@@ -197,6 +211,11 @@ main.container { padding-block: 32px 55px; }
       <label class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 5 5"/></svg><input type="search" id="pickerSearch" placeholder="નામ શોધો…" autocomplete="off" aria-label="નામ શોધો"></label>
       <div class="picker-subline"><span id="pickerTotal"></span><span class="picker-selection" id="pickerSelectionCount"></span></div>
     </div>
+    <div class="nearby-panel" id="nearbyPanel" hidden>
+      <div class="nearby-heading"><strong>નજીકનાં ગામડાં</strong><span>જૂથ પર ક્લિક કરો</span></div>
+      <div class="nearby-scroll" id="nearbyGroups" role="group" aria-label="આસપાસના ગામના જૂથ"></div>
+      <p class="nearby-caption" id="nearbyCaption">પ્રાથમિક ભૌગોલિક સૂચન · મુસાફરીનો માર્ગ તપાસવો.</p>
+    </div>
     <div class="picker-list" id="pickerList" role="group" aria-label="પસંદગીની યાદી"></div>
     <footer class="picker-footer"><span class="picker-hint" id="pickerHint">એક નામ માત્ર એક જ વિભાગમાં રહેશે.</span><div class="picker-footer-actions"><button class="btn" id="cancelPicker" type="button">રદ કરો</button><button class="btn primary" id="savePicker" type="button">પસંદગી સાચવો</button></div></footer>
   </section>
@@ -205,6 +224,25 @@ main.container { padding-block: 32px 55px; }
 'use strict';
 const villages=['માધાપર જુનાવાસ','માધાપર નવાવાસ','હરિપર','ભચાઉ','નવાગામ','ખોખરા','ચીરઈ','ખારોઈ','ચોબારી','આધોઈ','કંથકોટ','સરદાર નગર','ધાણેટી','દુધઈ','ઈન્દ્રપ્રસ્થ','ધમડકા','ભીમાસર','હિરાપર','મોડસર','નિંગાળ','મનફરા','સિનોગ્રા','દેવડિયા','કુંભારીયા','ગોલ્ડન સિટી'];
 const saints=['સ.ગુ. સ્વામી સનાતનદાસજી','સ.ગુ. પુરાણી સ્વામી કેશવજીવનદાસજી','સ.ગુ. પુરાણી સ્વામી માધવપ્રસાદદાસજી','સ.ગુ. શાસ્ત્રી સ્વામી સૂર્યપ્રકાશદાસજી','સ્વામી કૃષ્ણચરણદાસજી','પુરાણી સ્વામી પરમેશ્વરસ્વરૂપદાસજી','પુરાણી સ્વામી સત્યપ્રકાશદાસજી','સ્વામી રઘુવીરચરણદાસજી','પુરાણી સ્વામી પરબ્રહ્મજીવનદાસજી','શાસ્ત્રી સ્વામી શુકદેવસ્વરૂપદાસજી','સ્વામી ઘનશ્યામજીવનદાસજી','સ્વામી બ્રહ્મમુનીદાસજી','શાસ્ત્રી સ્વામી શોનકમુનીદાસજી','સ્વામી વ્યાસસ્વરૂપદાસજી','સ્વામી સત્યસ્વરૂપદાસજી','સ્વામી સદ્ગુણસ્વરૂપદાસજી','સ્વામી બ્રહ્મવિહારીદાસજી','સ્વામી નીલકંઠજીવનદાસજી','સ્વામી શ્રીવેદસ્વરૂપદાસજી','સ્વામી હરિવદનદાસજી','સ્વામી વિષ્ણુસેવકદાસજી','સ્વામી નિર્દોષમુનીદાસજી','સ્વામી પ્રિયવદનદાસજી'];
+// Area suggestions are curated from Kachchh government village/taluka directories and
+// nearby-village mapping. They are NOT road-distance or optimized route calculations.
+// References: https://kachchh.nic.in/village-panchayats/
+// https://www.onefivenine.com/india/villages/Kachchh/Anjar/Navagam
+// https://www.onefivenine.com/india/villages/Kachchh/Bhachau/Chobari
+// https://www.onefivenine.com/india/villages/Kachchh/Bhachau/Chirai-Nani
+// https://www.voiceofvillage.com/india/gujarat/kachchh/bhuj/dhaneti
+// https://www.onefivenine.com/india/villages/Kachchh/Anjar/Sinugra
+// https://mapstreetdata.com/india/villages/Kachchh/Gandhidham/Golden-City
+const nearbyAreas = [
+ {id:'bhuj',label:'માધાપર–ભુજ',villages:['માધાપર જુનાવાસ','માધાપર નવાવાસ','હરિપર','સરદાર નગર']},
+ {id:'modsar',label:'ધાણેટી–મોડસર',villages:['ધાણેટી','મોડસર','ખોખરા']},
+ {id:'dudhai',label:'નવાગામ–દુધઈ',villages:['નવાગામ','હિરાપર','દુધઈ','ધમડકા','ઈન્દ્રપ્રસ્થ']},
+ {id:'anjar',label:'અંજાર આસપાસ',villages:['નિંગાળ','સિનોગ્રા','કુંભારીયા']},
+ {id:'adipur',label:'આદિપુર તરફ',villages:['દેવડિયા','ગોલ્ડન સિટી']},
+ {id:'chirai',label:'ચીરઈ–ભીમાસર',villages:['ભચાઉ','ચીરઈ','ભીમાસર']},
+ {id:'chobari',label:'ચોબારી–ખારોઈ',villages:['ચોબારી','મનફરા','ખારોઈ']},
+ {id:'adhoi',label:'આધોઈ–કંથકોટ',villages:['આધોઈ','કંથકોટ']}
+];
 const STORE='sant-vicharan-planner-v1'; // Preserve the earlier site's saved divisions and assignments.
 const digits='૦૧૨૩૪૫૬૭૮૯';
 const gu=n=>String(n).replace(/\d/g,d=>digits[Number(d)]);
@@ -292,8 +330,44 @@ function openPicker(sectionId,type){
  document.getElementById('pickerTitle').textContent=type==='villages'?'ગામડાં પસંદ કરો':'સંતો પસંદ કરો';
  document.getElementById('pickerTotal').textContent='કુલ '+gu(arr.length)+' નામ';
  const search=document.getElementById('pickerSearch');search.value='';search.placeholder=type==='villages'?'ગામનું નામ શોધો…':'સંતનું નામ શોધો…';
+ document.getElementById('nearbyCaption').textContent='પ્રાથમિક ભૌગોલિક સૂચન · મુસાફરીનો માર્ગ તપાસવો.';
+ const areaPanel=document.getElementById('nearbyPanel');
+ areaPanel.hidden=type!=='villages';
+ if(type==='villages')renderNearbyGroups();
  backdrop.hidden=false;document.body.classList.add('modal-open');document.getElementById('pickerList').scrollTop=0;renderPickerList();
- requestAnimationFrame(()=>search.focus());
+ requestAnimationFrame(()=>{
+  const mobile=window.matchMedia('(max-width:600px), (pointer:coarse)').matches;
+  (mobile?document.getElementById('closePicker'):search).focus({preventScroll:true});
+ });
+}
+function renderNearbyGroups(){
+ if(!picker || picker.type!=='villages')return;
+ const host=document.getElementById('nearbyGroups');host.replaceChildren();
+ for(const area of nearbyAreas){
+  const isAll=area.villages.every(name=>picker.selected.has(name));
+  const btn=element('button','nearby-chip'+(isAll?' is-selected':''));btn.type='button';btn.dataset.area=area.id;
+  btn.setAttribute('aria-pressed',String(isAll));btn.title=area.villages.join(' · ');
+  btn.append(document.createTextNode(area.label+'  '),element('span','chip-count',gu(area.villages.length)));
+  btn.addEventListener('click',()=>selectNearbyArea(area.id));host.append(btn);
+ }
+}
+function refreshNearbyGroups(){
+ if(!picker || picker.type!=='villages')return;
+ for(const btn of document.querySelectorAll('.nearby-chip')){
+  const area=nearbyAreas.find(group=>group.id===btn.dataset.area);
+  const isAll=area.villages.every(name=>picker.selected.has(name));
+  btn.classList.toggle('is-selected',isAll);btn.setAttribute('aria-pressed',String(isAll));
+ }
+}
+function selectNearbyArea(id){
+ if(!picker || picker.type!=='villages')return;
+ const area=nearbyAreas.find(group=>group.id===id);if(!area)return;
+ const all=area.villages.every(name=>picker.selected.has(name));
+ for(const name of area.villages){if(all)picker.selected.delete(name);else picker.selected.add(name);}
+ document.getElementById('nearbyCaption').textContent=all?
+  'જૂથની પસંદગી દૂર કરી.':'“'+area.label+'” વિસ્તારનાં '+gu(area.villages.length)+' ગામ પસંદ થયાં. સાચવતાં ફાળવણી બદલાશે.';
+ document.getElementById('pickerSearch').value='';
+ renderPickerList();
 }
 function renderPickerList(){
  if(!picker)return;
@@ -314,12 +388,12 @@ function renderPickerList(){
    if(checkbox.checked)picker.selected.add(name);else picker.selected.delete(name);
    option.classList.toggle('selected',checkbox.checked);
    if(subtitle)subtitle.textContent=checkbox.checked?'આ વિભાગમાં ખસેડાશે':'હાલમાં: '+owner.name;
-   updatePickerCount();
+   updatePickerCount();refreshNearbyGroups();
   });
   list.append(option);
  }
  if(!count)list.append(element('div','no-results','આ નામથી કોઈ પરિણામ મળ્યું નથી.'));
- updatePickerCount();
+ updatePickerCount();refreshNearbyGroups();
 }
 function updatePickerCount(){if(picker)document.getElementById('pickerSelectionCount').textContent=gu(picker.selected.size)+' પસંદ';}
 function closePicker(){if(!picker)return;const opener=picker.opener;picker=null;backdrop.hidden=true;document.body.classList.remove('modal-open');opener?.focus?.({preventScroll:true});}
@@ -333,19 +407,78 @@ function savePicker(){
 }
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function printAssignedPdf(){
- const rows=state.sections.map((section,index)=>({section,index,v: selectedFor('villages',section.id),s:selectedFor('saints',section.id)})).filter(row=>row.v.length||row.s.length);
+ const rows=state.sections.map((section,index)=>({section,index,v:selectedFor('villages',section.id),s:selectedFor('saints',section.id)}))
+  .filter(row=>row.v.length||row.s.length);
  if(!rows.length){alert('PDF બનાવવા પહેલાં કોઈ વિભાગમાં ગામડાં અથવા સંતો પસંદ કરો.');return;}
  const totalV=rows.reduce((sum,row)=>sum+row.v.length,0),totalS=rows.reduce((sum,row)=>sum+row.s.length,0);
- const cards=rows.map(({section,index,v,s})=>`<article class="sheet"><div class="sheet-top"><span class="sheet-number">${gu(index+1)}</span><h2>${escapeHtml(section.name)}</h2></div><div class="sheet-grid"><section><h3>ગામડાં · ${gu(v.length)}</h3>${v.length?`<ol>${v.map(n=>`<li>${escapeHtml(n)}</li>`).join('')}</ol>`:'<p class="dash">—</p>'}</section><section><h3>સંતો · ${gu(s.length)}</h3>${s.length?`<ol>${s.map(n=>`<li>${escapeHtml(n)}</li>`).join('')}</ol>`:'<p class="dash">—</p>'}</section></div>${section.notes?.trim()?`<p class="note"><b>નોંધ:</b> ${escapeHtml(section.notes)}</p>`:''}</article>`).join('');
- const remoteFont='https://raw.githubusercontent.com/SwamiNilkanthjivandasji/gaam-vicharan-vibhag/main/fonts/';
- const base=['file:','about:','data:'].includes(document.location.protocol)?remoteFont:new URL('fonts/',document.baseURI).href;
- const html=`<!doctype html><html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>સંત વિચરણ - વિભાગવાર PDF</title><style>
- @font-face{font-family:Bhujmandir;src:url('${base}Bhujmandir-Hari.ttf') format('truetype');font-style:normal;font-weight:400 600;font-display:swap}
- @font-face{font-family:Bhujmandir;src:url('${base}Bhujmandir-Hari-B.ttf') format('truetype');font-style:normal;font-weight:700 900;font-display:swap}
- @page{size:A4;margin:14mm}*{box-sizing:border-box}body{margin:0;color:#332c27;background:#fbf8f3;font:14px/1.7 Bhujmandir,'Nirmala UI','Noto Sans Gujarati',sans-serif}.wrap{max-width:850px;margin:auto;padding:22px}.head{text-align:center;padding-bottom:17px;margin-bottom:18px;border-bottom:2px solid #b57651}.head h1{font-size:24px;margin:0;font-weight:800}.head p{font-size:13px;color:#867366;margin:3px 0 0}.summary{text-align:center;margin-bottom:22px;font-size:13px;color:#735644}.sheet{background:white;border:1px solid #e5d6c4;border-left:4px solid #a95c3b;border-radius:9px;margin-bottom:14px;padding:13px 17px;break-inside:avoid;page-break-inside:avoid}.sheet-top{display:flex;align-items:center;gap:10px;padding-bottom:9px;border-bottom:1px solid #eee1d4}.sheet-number{display:grid;place-items:center;min-width:30px;height:30px;border-radius:7px;color:#a95c3b;background:#f9ece1;font-weight:800}.sheet h2{margin:0;font-size:19px}.sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:11px}.sheet-grid section+section{border-left:1px solid #ebded1;padding-left:18px}.sheet h3{font-size:14px;margin:0 0 5px;color:#9e5739}ol{list-style-type:decimal;margin:0;padding-left:0;padding-right:24px}li{margin:3px 0;overflow-wrap:anywhere}.dash{color:#ab9583}.note{font-size:12px;white-space:pre-wrap;margin:12px 0 0;border-top:1px solid #eee1d4;padding-top:7px}.print{display:block;margin:0 auto 17px;background:#a95c3b;color:#fff;border:0;border-radius:9px;padding:10px 20px;font:700 14px Bhujmandir,'Nirmala UI',sans-serif;cursor:pointer}.help{font-size:12px;text-align:center;color:#8c7363;margin:0 0 20px}@media print{body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0}.print,.help{display:none}.sheet{border-radius:0}}@media(max-width:540px){.sheet-grid{grid-template-columns:1fr;gap:12px}.sheet-grid section+section{border-left:0;border-top:1px solid #ebded1;padding:10px 0 0}}
- </style></head><body><div class="wrap"><button class="print" type="button" onclick="document.fonts.ready.then(()=>window.print())">PDF તરીકે સાચવો / Print</button><p class="help">પ્રિન્ટમાં Destination → Save as PDF પસંદ કરો.</p><header class="head"><h1>સંત વિચરણ — વિભાગવાર આયોજન</h1><p>ગામડાં અને સંતોની ફાળવણી</p></header><p class="summary">વિભાગો: ${gu(rows.length)} &nbsp; | &nbsp; ગામડાં: ${gu(totalV)} &nbsp; | &nbsp; સંતો: ${gu(totalS)}</p>${cards}</div></body></html>`;
- const win=window.open('','_blank');if(!win){alert('PDF પાનું ખોલવા માટે pop-up મંજૂર કરો.');return;}
- win.document.open();win.document.write(html);win.document.close();win.focus();
+ const numList=items=>items.length?`<ol>${items.map((name,i)=>`<li><span class="serial">${gu(i+1)}.</span><span class="entry">${escapeHtml(name)}</span></li>`).join('')}</ol>`:'<p class="no-entry">—</p>';
+ const report=rows.map(({section,index,v,s})=>`<section class="division">
+  <header class="division-head"><span class="division-index">${gu(index+1)}</span><h2>${escapeHtml(section.name)}</h2><span class="division-total">${gu(v.length)} ગામડાં · ${gu(s.length)} સંતો</span></header>
+  <div class="division-columns${!v.length||!s.length?' one-side':''}">
+   ${v.length?`<div class="division-part"><h3>ગામડાં</h3>${numList(v)}</div>`:''}
+   ${s.length?`<div class="division-part"><h3>સંતો</h3>${numList(s)}</div>`:''}
+  </div>
+  ${section.notes?.trim()?`<p class="division-note"><strong>નોંધ :</strong> ${escapeHtml(section.notes)}</p>`:''}
+ </section>`).join('');
+ const repoFont='https://raw.githubusercontent.com/SwamiNilkanthjivandasji/gaam-vicharan-vibhag/main/fonts/';
+ let localFont=repoFont;try{localFont=new URL('fonts/',document.baseURI).href;}catch(error){}
+ // Browser printing uses the same Gujarati typefaces as the app, not tiny raster text.
+ const html=`<!doctype html><html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>સંત વિચરણ — વિભાગવાર આયોજન</title>
+ <style>
+ @font-face{font-family:Bhujmandir;src:url('${localFont}Bhujmandir-Hari.ttf') format('truetype'),url('${repoFont}Bhujmandir-Hari.ttf') format('truetype');font-style:normal;font-weight:400 600;font-display:swap}
+ @font-face{font-family:Bhujmandir;src:url('${localFont}Bhujmandir-Hari-B.ttf') format('truetype'),url('${repoFont}Bhujmandir-Hari-B.ttf') format('truetype');font-style:normal;font-weight:700 900;font-display:swap}
+ @page{size:A4 portrait;margin:9mm 10mm}
+ :root{--ink:#302b26;--warm:#a45c3b;--border:#e9d8c9;--font:Bhujmandir,'Noto Sans Gujarati','Nirmala UI','Shruti',sans-serif}
+ *{box-sizing:border-box}
+ body{margin:0;background:#f7f1e9;color:var(--ink);font:16px/1.54 var(--font);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .report{max-width:850px;margin:0 auto;padding:24px 26px 30px;background:white}
+ .toolbar{display:flex;justify-content:center;align-items:center;gap:12px;padding:12px;background:#f9f0e7;border:1px solid var(--border);border-radius:10px;margin-bottom:19px}
+ .toolbar button{background:#a95c3b;color:white;border:0;border-radius:8px;padding:10px 19px;font:700 15px var(--font);cursor:pointer}
+ .toolbar span{font-size:12px;color:#806b5b}
+ .report-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:2px solid #b56d4b;padding-bottom:11px;margin-bottom:2px}
+ .report-head h1{margin:0;font-size:23px;font-weight:800;line-height:1.5}
+ .report-head .sub{margin:1px 0 0;font-size:13px;color:#826e5d}
+ .report-stats{font-size:12.5px;color:#8a6a52;text-align:right;white-space:nowrap;padding-bottom:3px}
+ .division{margin:0;padding:7px 0 6px;border-bottom:1px solid var(--border);break-inside:auto;page-break-inside:auto}
+ .division:last-child{border-bottom:0}
+ .division-head{display:flex;align-items:center;gap:9px;margin:0 0 5px;break-after:avoid;page-break-after:avoid}
+ .division-index{display:inline-grid;place-items:center;flex:0 0 auto;min-width:30px;height:30px;border-radius:7px;background:#f8ede5;color:#a35435;font-size:14px;font-weight:800}
+ .division h2{flex:1;margin:0;font-size:19px;font-weight:800;line-height:1.4}
+ .division-total{color:#917865;font-size:12px;white-space:nowrap}
+ .division-columns{display:grid;grid-template-columns:minmax(0, 36fr) minmax(0, 64fr);gap:16px;align-items:start}
+ .division-columns.one-side{display:block}
+ .division-part{min-width:0;break-inside:auto}
+ .division-part+ .division-part{border-left:1px solid #f1e4d9;padding-left:12px}
+ .division-columns.one-side .division-part{border-left:0;padding-left:0}
+ .division-part h3{font-size:15.5px;color:#a05b3e;margin:0 0 4px;font-weight:800;break-after:avoid}
+ ol{margin:0;padding:0;list-style:none}
+ li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:3px;margin:0 0 0;font-size:16.3px;line-height:1.38;break-inside:avoid;page-break-inside:avoid}
+ .serial{font-size:13px;color:#a26e52;text-align:left;padding-top:2px}
+ .entry{overflow-wrap:anywhere}
+ .no-entry{color:#9b8878;margin:0}
+ .division-note{white-space:pre-wrap;font-size:13.5px;line-height:1.5;margin:9px 0 0;color:#655447}
+ .division-note strong{color:#a45c3b}
+ @media print {
+  html,body{background:#fff!important;width:auto!important}
+  .report{width:100%;max-width:none;margin:0;padding:0;background:#fff}
+  .toolbar{display:none!important}
+  .division{orphans:2;widows:2}
+ }
+ @media screen and (max-width:580px){
+  body{font-size:16px}.report{padding:15px}
+  .toolbar{display:block;text-align:center}.toolbar span{display:block;margin-top:8px}
+  .report-head{display:block}.report-stats{text-align:left;margin-top:6px}
+  .division-columns{display:block}.division-part+.division-part{margin-top:12px;padding:11px 0 0;border-left:0;border-top:1px solid #f1e4d9}
+  .division-total{display:none}
+ }
+ </style></head><body><main class="report">
+ <div class="toolbar"><button type="button" id="doPrint">PDF તરીકે સાચવો</button><span>પ્રિન્ટમાં “Save as PDF” પસંદ કરો.</span></div>
+ <header class="report-head"><div><h1>સંત વિચરણ — વિભાગવાર આયોજન</h1><p class="sub">ગામડાં અને સંતોની ફાળવણી</p></div><div class="report-stats">${gu(rows.length)} વિભાગ · ${gu(totalV)} ગામડાં · ${gu(totalS)} સંતો</div></header>
+ ${report}</main><script>
+  document.getElementById('doPrint').addEventListener('click',async()=>{await document.fonts.ready;window.print()});
+ <\/script></body></html>`;
+ const popup=window.open('','_blank');if(!popup){alert('PDF બનાવવાનું પાનું ખોલવા માટે pop-up મંજૂર કરો.');return;}
+ popup.document.open();popup.document.write(html);popup.document.close();popup.focus();
 }
 document.getElementById('addBtn').addEventListener('click',addSection);
 document.getElementById('pdfBtn').addEventListener('click',printAssignedPdf);
