@@ -62,23 +62,37 @@ svg { width: 19px; height: 19px; flex: 0 0 auto; }
 
 /* Topbar */
 .topbar { background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 2px 14px rgba(68, 38, 18, 0.04); }
-.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 94px; padding-block: 18px; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 94px; padding-block: 16px; flex-wrap: wrap; }
 .brand { display: flex; gap: 14px; align-items: center; min-width: 0; }
 .brand-mark { width: 48px; height: 48px; flex: 0 0 auto; display: grid; place-items: center; background: linear-gradient(135deg, #fde8d7, #fbd5b5); color: var(--accent); border: 1px solid #f5c29b; border-radius: 14px; }
 .brand-mark svg { width: 25px; height: 25px; }
 .brand h1 { margin: 0; font-size: clamp(21px, 2.5vw, 27px); font-weight: 800; line-height: 1.35; color: #3b180b; }
 .brand p { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); font-weight: 500; }
-.top-actions { display: flex; gap: 10px; align-items: center; flex: 0 0 auto; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 11px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; font-size: 14px; white-space: nowrap; transition: all .15s ease; }
+.top-actions { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 9px 14px; border-radius: 11px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 700; font-size: 13.5px; white-space: nowrap; transition: all .15s ease; }
 .btn:hover { background: var(--soft); border-color: #cfa98a; }
 .btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(154, 62, 27, 0.22); }
 .btn.primary:hover { border-color: var(--accent-hover); background: var(--accent-hover); }
+.btn.github-btn { border-color: #166534; background: #f0fdf4; color: #166534; }
+.btn.github-btn:hover { background: #dcfce7; }
+.btn.github-btn.has-unsaved { border-color: #b45309; background: #fef3c7; color: #92400e; animation: pulseSave 2s infinite; }
+@keyframes pulseSave { 0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.3); } 50% { box-shadow: 0 0 0 5px rgba(217, 119, 6, 0); } }
 #imageBtn { border-color: #e6b89c; background: #fff7f0; color: #8c3818; }
 #imageBtn:hover { background: #fde8d7; border-color: #c98a63; }
 
+/* Sync Bar */
+.sync-banner { background: #fff8f1; border-bottom: 1px solid #ead8c5; padding: 8px 0; font-size: 13px; color: #5c3a24; }
+.sync-banner-inner { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sync-status { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #9ca3af; display: inline-block; }
+.dot.ok { background: #16a34a; }
+.dot.warn { background: #d97706; }
+.dot.err { background: #dc2626; }
+
 /* Main Content */
-main.container { padding-block: 28px 55px; }
+main.container { padding-block: 26px 55px; }
 .section-intro { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; }
 .section-intro h2 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 20px; line-height: 1.35; font-weight: 800; color: #3b180b; }
 .section-count { color: var(--accent); background: var(--accent-light); border: 1px solid #f5c29b; border-radius: 9px; padding: 2px 10px; font-size: 14px; font-weight: 800; }
@@ -133,16 +147,15 @@ main.container { padding-block: 28px 55px; }
 .card-notes textarea:focus { outline: none; border-color: #c98a63; background: #ffffff; }
 
 .empty-state { grid-column: 1/-1; padding: 56px 20px; background: #fff; border: 2px dashed #d6bfa9; border-radius: 16px; text-align: center; color: var(--muted); font-weight: 600; }
-.autosave { margin: 22px 2px 0; font-size: 12.5px; color: #7c6b5e; text-align: center; }
 
-/* Modal Picker */
+/* Modal Picker & Settings */
 .modal-open { overflow: hidden; }
 .modal-backdrop[hidden] { display: none; }
 .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: center; align-items: center; padding: 20px; background: rgba(28, 19, 13, 0.58); backdrop-filter: blur(4px); }
-.picker { display: flex; flex-direction: column; width: min(580px, 100%); max-height: min(740px, calc(100dvh - 40px)); min-height: 330px; background: #fffdfa; border: 1px solid #ead8c5; border-radius: 20px; box-shadow: 0 26px 70px rgba(28, 19, 13, 0.3); overflow: hidden; }
-.picker-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 22px 24px 12px; background: #fdf8f2; border-bottom: 1px solid #f0e2d3; }
+.picker { display: flex; flex-direction: column; width: min(580px, 100%); max-height: min(740px, calc(100dvh - 40px)); min-height: 280px; background: #fffdfa; border: 1px solid #ead8c5; border-radius: 20px; box-shadow: 0 26px 70px rgba(28, 19, 13, 0.3); overflow: hidden; }
+.picker-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 20px 24px 12px; background: #fdf8f2; border-bottom: 1px solid #f0e2d3; }
 .picker-kicker { color: var(--accent); font-weight: 800; font-size: 13px; margin: 0 0 2px; }
-.picker-header h2 { font-size: 22px; margin: 0; line-height: 1.35; font-weight: 800; color: #291d16; }
+.picker-header h2 { font-size: 21px; margin: 0; line-height: 1.35; font-weight: 800; color: #291d16; }
 .picker-header .icon-btn { background: #f3e6d8; color: #6e5d52; }
 .picker-header .icon-btn:hover { background: #e6d2be; color: #291d16; }
 .picker-tools { padding: 12px 24px; }
@@ -152,6 +165,14 @@ main.container { padding-block: 28px 55px; }
 .search-wrap input { flex: 1; min-width: 0; border: 0; outline: none; height: 100%; background: transparent; font-size: 14.5px; color: var(--ink); }
 .picker-subline { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 10px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
 .picker-selection { color: var(--accent); font-weight: 800; }
+
+/* Settings Form */
+.settings-body { padding: 20px 24px; overflow-y: auto; display: grid; gap: 15px; }
+.field-group { display: grid; gap: 6px; }
+.field-group label { font-size: 13.5px; font-weight: 800; color: #3b180b; }
+.field-group input { height: 44px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font-size: 14px; font-family: monospace; }
+.field-group input:focus { border-color: var(--accent); outline: none; }
+.field-help { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin: 0; background: #fdf6ee; padding: 10px 12px; border-radius: 10px; border: 1px solid #ead8c5; }
 
 /* Nearby Chips */
 .nearby-panel { padding: 10px 24px 12px; border-top: 1px solid #f0e2d3; background: #faf5ee; }
@@ -186,7 +207,7 @@ main.container { padding-block: 28px 55px; }
 .picker.is-saints .option.selected .option-label { color: #1e3a8a; }
 
 .picker-footer { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 24px 18px; border-top: 1px solid var(--line); background: #fdf8f2; }
-.picker-hint { font-size: 12px; color: var(--muted); max-width: 210px; line-height: 1.5; }
+.picker-hint { font-size: 12px; color: var(--muted); max-width: 230px; line-height: 1.5; }
 .picker-footer-actions { display: flex; gap: 10px; }
 
 @media(max-width: 880px) {
@@ -195,8 +216,8 @@ main.container { padding-block: 28px 55px; }
 }
 @media(max-width: 600px) {
   .container { width: min(100% - 28px, 1120px); }
-  .topbar-inner { flex-direction: column; align-items: stretch; gap: 15px; padding-block: 16px; }
-  .top-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 9px; }
+  .topbar-inner { flex-direction: column; align-items: stretch; gap: 14px; padding-block: 14px; }
+  .top-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 8px; }
   .card { padding: 14px; border-radius: 15px; }
   .card-header { margin: -14px -14px 14px; padding: 13px 14px; }
   .modal-backdrop { align-items: flex-end; padding: 0; }
@@ -218,19 +239,39 @@ main.container { padding-block: 28px 55px; }
       <div><h1>સંત વિચરણ આયોજન</h1><p>ગામડાં અને સંતોની વિભાગવાર ફાળવણી</p></div>
     </div>
     <div class="top-actions">
+      <button class="btn github-btn" id="syncSaveBtn" type="button" title="GitHub માં કાયમી સેવ કરો">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <span id="syncSaveText">GitHub સેવ</span>
+      </button>
+      <button class="btn" id="settingsBtn" type="button" title="GitHub ટોકન સેટિંગ્સ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        સેટિંગ્સ
+      </button>
       <button class="btn" id="imageBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4.5 17.5v3h15v-3"/></svg>ફોટો ડાઉનલોડ</button>
       <button class="btn primary" id="addBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>નવો વિભાગ</button>
     </div>
   </div>
 </header>
+
+<div class="sync-banner">
+  <div class="container sync-banner-inner">
+    <div class="sync-status">
+      <span class="dot" id="syncDot"></span>
+      <span id="syncStatusMsg">GitHub ડેટા તપાસી રહ્યા છીએ...</span>
+    </div>
+    <button type="button" id="reloadGithubBtn" style="background:none;border:0;color:var(--accent);font-weight:700;text-decoration:underline;font-size:12.5px;padding:0;">ફરી લોડ કરો</button>
+  </div>
+</div>
+
 <main class="container">
   <div class="section-intro">
     <div><h2>વિભાગો <span class="section-count" id="sectionCount">૫</span></h2><p>ગામડાં અથવા સંતોના બોક્સ પર ક્લિક કરીને નામ પસંદ કરો.</p></div>
     <div class="overview"><span class="status-villages"><strong id="villageStatus">૦/૨૫</strong> ગામડાં</span><span class="status-saints"><strong id="saintStatus">૦/૨૩</strong> સંતો</span></div>
   </div>
   <div class="cards" id="cards"></div>
-  <p class="autosave">ફાળવણી આ બ્રાઉઝરમાં આપમેળે સાચવાય છે.</p>
 </main>
+
+<!-- Picker Modal -->
 <div class="modal-backdrop" id="pickerBackdrop" hidden>
   <section class="picker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" aria-describedby="pickerHint">
     <header class="picker-header">
@@ -250,6 +291,41 @@ main.container { padding-block: 28px 55px; }
     <footer class="picker-footer"><span class="picker-hint" id="pickerHint">એક નામ માત્ર એક જ વિભાગમાં રહેશે.</span><div class="picker-footer-actions"><button class="btn" id="cancelPicker" type="button">રદ કરો</button><button class="btn primary" id="savePicker" type="button">પસંદગી સાચવો</button></div></footer>
   </section>
 </div>
+
+<!-- GitHub Settings Modal -->
+<div class="modal-backdrop" id="settingsBackdrop" hidden>
+  <section class="picker" style="min-height:auto;" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <header class="picker-header">
+      <div><p class="picker-kicker">કાયમી ડેટા સ્ટોરેજ</p><h2 id="settingsTitle">GitHub સેટિંગ્સ</h2></div>
+      <button class="icon-btn" id="closeSettings" type="button" aria-label="બંધ કરો"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </header>
+    <div class="settings-body">
+      <p class="field-help">
+        તમારી પસંદગી કાયમ માટે GitHub માં <strong>data.json</strong> ફાઇલમાં સેવ રાખવા માટે નીચેની વિગત ભરો. એક વખત ટોકન નાખ્યા પછી ફરી નાખવો નહીં પડે.
+      </p>
+      <div class="field-group">
+        <label for="ghOwner">GitHub યુઝરનેમ (Owner)</label>
+        <input type="text" id="ghOwner" value="SwamiNilkanthjivandasji">
+      </div>
+      <div class="field-group">
+        <label for="ghRepo">રિપોઝીટરી નામ (Repository)</label>
+        <input type="text" id="ghRepo" value="gaam-vicharan-vibhag">
+      </div>
+      <div class="field-group">
+        <label for="ghToken">GitHub Personal Access Token (Fine-grained / Classic)</label>
+        <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx અથવા github_pat_xxxx">
+      </div>
+    </div>
+    <footer class="picker-footer">
+      <span class="picker-hint">ટોકન ફક્ત તમારા ફોન/PC માં જ સુરક્ષિત રહેશે.</span>
+      <div class="picker-footer-actions">
+        <button class="btn" id="cancelSettings" type="button">રદ કરો</button>
+        <button class="btn primary" id="saveSettingsBtn" type="button">સેટિંગ્સ સાચવો</button>
+      </div>
+    </footer>
+  </section>
+</div>
+
 <script>
 'use strict';
 const villages=['માધાપર જુનાવાસ','માધાપર નવાવાસ','હરિપર','ભચાઉ','નવાગામ','ખોખરા','ચીરઈ','ખારોઈ','ચોબારી','આધોઈ','કંથકોટ','સરદાર નગર','ધાણેટી','દુધઈ','ઈન્દ્રપ્રસ્થ','ધમડકા','ભીમાસર','હિરાપર','મોડસર','નિંગાળ','મનફરા','સિનોગ્રા','દેવડિયા','કુંભારીયા','ગોલ્ડન સિટી'];
@@ -266,10 +342,185 @@ const nearbyAreas = [
  {id:'adhoi',label:'આધોઈ–કંથકોટ',villages:['આધોઈ','કંથકોટ']}
 ];
 
-const STORE='sant-vicharan-planner-v1';
+const STORE = 'sant-vicharan-planner-v1';
+const GH_CFG_KEY = 'sant-vicharan-gh-config-v1';
+const DATA_FILE_PATH = 'data.json';
+
 const digits='૦૧૨૩૪૫૬૭૮૯';
 const gu=n=>String(n).replace(/\d/g,d=>digits[Number(d)]);
 
+/* =========================================================================
+   GITHUB CLOUD SYNC ENGINE
+   ========================================================================= */
+let ghConfig = {
+  owner: 'SwamiNilkanthjivandasji',
+  repo: 'gaam-vicharan-vibhag',
+  branch: 'main',
+  token: ''
+};
+let currentFileSha = null;
+let hasUnsavedChanges = false;
+let autoSaveTimer = null;
+
+function loadGhConfig() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(GH_CFG_KEY));
+    if (saved && typeof saved === 'object') {
+      ghConfig = { ...ghConfig, ...saved };
+    }
+  } catch (e) {}
+}
+
+function saveGhConfig() {
+  try {
+    localStorage.setItem(GH_CFG_KEY, JSON.stringify(ghConfig));
+  } catch (e) {}
+}
+
+function setSyncUI(status, text) {
+  const dot = document.getElementById('syncDot');
+  const msg = document.getElementById('syncStatusMsg');
+  const btn = document.getElementById('syncSaveBtn');
+  dot.className = 'dot ' + (status === 'ok' ? 'ok' : status === 'warn' ? 'warn' : status === 'err' ? 'err' : '');
+  msg.textContent = text;
+  btn.classList.toggle('has-unsaved', hasUnsavedChanges);
+}
+
+// UTF-8 Safe Base64 Encode/Decode for Gujarati Text
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function base64ToUtf8(b64) {
+  const bin = atob(b64.replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+async function fetchFromGitHub() {
+  setSyncUI('', 'GitHub પરથી ડેટા લોડ થાય છે...');
+  const apiUrl = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${DATA_FILE_PATH}?ref=${ghConfig.branch}&t=${Date.now()}`;
+  const headers = { 'Accept': 'application/vnd.github+json' };
+  if (ghConfig.token) headers['Authorization'] = `Bearer ${ghConfig.token}`;
+
+  try {
+    const res = await fetch(apiUrl, { headers });
+    if (res.status === 404) {
+      currentFileSha = null;
+      if (ghConfig.token) {
+        setSyncUI('warn', 'GitHub માં હજુ data.json ફાઇલ બની નથી. "GitHub સેવ" દબાવો.');
+      } else {
+        setSyncUI('warn', 'સેટિંગ્સમાં GitHub ટોકન નાખો જેથી ડેટા કાયમી સેવ થાય.');
+      }
+      return;
+    }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+
+    const fileObj = await res.json();
+    currentFileSha = fileObj.sha;
+    const decodedText = base64ToUtf8(fileObj.content);
+    const parsedData = JSON.parse(decodedText);
+
+    if (validLoaded(parsedData)) {
+      state = parsedData;
+      localStorage.setItem(STORE, JSON.stringify(state));
+      hasUnsavedChanges = false;
+      render();
+      const timeStr = new Date().toLocaleTimeString('gu-IN', { hour: '2-digit', minute: '2-digit' });
+      setSyncUI('ok', `GitHub સાથે જોડાયેલ છે · છેલ્લું અપડેટ: ${gu(timeStr)}`);
+    } else {
+      setSyncUI('err', 'GitHub ફાઇલનું ફોર્મેટ અમાન્ય છે.');
+    }
+  } catch (err) {
+    console.warn('GitHub Fetch Error:', err);
+    setSyncUI('err', 'ઓફલાઇન મોડ: હાલ ફોન/બ્રાઉઝરનો ડેટા દેખાય છે.');
+  }
+}
+
+async function pushToGitHub(isSilent = false) {
+  if (!ghConfig.token) {
+    if (!isSilent) openSettings();
+    setSyncUI('warn', 'GitHub માં સેવ કરવા માટે "સેટિંગ્સ" માં ટોકન નાખો.');
+    return;
+  }
+
+  const btn = document.getElementById('syncSaveBtn');
+  const btnText = document.getElementById('syncSaveText');
+  btn.disabled = true;
+  btnText.textContent = 'સેવ થાય છે...';
+  setSyncUI('warn', 'GitHub માં ડેટા સેવ થઈ રહ્યો છે...');
+
+  const apiUrl = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${DATA_FILE_PATH}`;
+  const headers = {
+    'Accept': 'application/vnd.github+json',
+    'Authorization': `Bearer ${ghConfig.token}`,
+    'Content-Type': 'application/json'
+  };
+
+  try {
+    // Get latest SHA first to avoid conflict if edited from another device
+    const checkRes = await fetch(`${apiUrl}?ref=${ghConfig.branch}&t=${Date.now()}`, {
+      headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${ghConfig.token}` }
+    });
+    if (checkRes.ok) {
+      const latest = await checkRes.json();
+      currentFileSha = latest.sha;
+    }
+
+    const jsonString = JSON.stringify(state, null, 2);
+    const body = {
+      message: 'સંત વિચરણ આયોજન ડેટા અપડેટ',
+      content: utf8ToBase64(jsonString),
+      branch: ghConfig.branch
+    };
+    if (currentFileSha) body.sha = currentFileSha;
+
+    const putRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify(body)
+    });
+
+    if (!putRes.ok) {
+      const errData = await putRes.json().catch(() => ({}));
+      throw new Error(errData.message || 'HTTP ' + putRes.status);
+    }
+
+    const result = await putRes.json();
+    currentFileSha = result.content.sha;
+    hasUnsavedChanges = false;
+    const timeStr = new Date().toLocaleTimeString('gu-IN', { hour: '2-digit', minute: '2-digit' });
+    setSyncUI('ok', `GitHub માં સુરક્ષિત સેવ થઈ ગયું છે (${gu(timeStr)})`);
+  } catch (err) {
+    console.error('GitHub Save Error:', err);
+    setSyncUI('err', 'GitHub સેવ નિષ્ફળ: ' + err.message);
+    if (!isSilent) alert('GitHub માં સેવ થઈ શક્યું નથી.\nકારણ: ' + err.message + '\n\nકૃપા કરીને સેટિંગ્સમાં ટોકન તપાસો.');
+  } finally {
+    btn.disabled = false;
+    btnText.textContent = 'GitHub સેવ';
+  }
+}
+
+function scheduleAutoGitHubSave() {
+  hasUnsavedChanges = true;
+  if (!ghConfig.token) {
+    setSyncUI('warn', 'ફેરફાર થયા છે · GitHub માં સેવ કરવા "સેટિંગ્સ" માં ટોકન નાખો.');
+    return;
+  }
+  setSyncUI('warn', 'ફેરફાર સેવ થઈ રહ્યા છે...');
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer = setTimeout(() => {
+    pushToGitHub(true);
+  }, 1500);
+}
+
+/* =========================================================================
+   CORE APP LOGIC
+   ========================================================================= */
 const icons={
  village:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m3 11 9-7 9 7v9H3v-9Z"/><path d="M9 20v-7h6v7"/></svg>',
  saint:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="7" r="3.3"/><path d="M4.5 20v-2.3a7.5 7.5 0 0 1 15 0V20H4.5Z"/></svg>',
@@ -294,7 +545,12 @@ function validLoaded(s){
 
 function load(){try{const data=JSON.parse(localStorage.getItem(STORE));if(validLoaded(data))return data;}catch(error){}return initial();}
 let state=load();
-function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(error){console.warn('બ્રાઉઝરમાં સાચવી શકાયું નથી.',error);}}
+
+function save(){
+  try{localStorage.setItem(STORE,JSON.stringify(state));}catch(error){console.warn('બ્રાઉઝરમાં સાચવી શકાયું નથી.',error);}
+  scheduleAutoGitHubSave();
+}
+
 function selectedFor(type,id){return (type==='villages'?villages:saints).filter(name=>state.assignments[type][name]===id);}
 
 function render(){
@@ -450,6 +706,36 @@ function savePicker(){
  save();closePicker();render();
 }
 
+/* Settings Modal Logic */
+const settingsBackdrop = document.getElementById('settingsBackdrop');
+function openSettings() {
+  document.getElementById('ghOwner').value = ghConfig.owner;
+  document.getElementById('ghRepo').value = ghConfig.repo;
+  document.getElementById('ghToken').value = ghConfig.token;
+  settingsBackdrop.hidden = false;
+  document.body.classList.add('modal-open');
+}
+function closeSettings() {
+  settingsBackdrop.hidden = true;
+  document.body.classList.remove('modal-open');
+}
+document.getElementById('settingsBtn').addEventListener('click', openSettings);
+document.getElementById('closeSettings').addEventListener('click', closeSettings);
+document.getElementById('cancelSettings').addEventListener('click', closeSettings);
+settingsBackdrop.addEventListener('mousedown', e => { if (e.target === settingsBackdrop) closeSettings(); });
+document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+  ghConfig.owner = document.getElementById('ghOwner').value.trim() || 'SwamiNilkanthjivandasji';
+  ghConfig.repo = document.getElementById('ghRepo').value.trim() || 'gaam-vicharan-vibhag';
+  ghConfig.token = document.getElementById('ghToken').value.trim();
+  saveGhConfig();
+  closeSettings();
+  if (ghConfig.token) {
+    pushToGitHub(false);
+  } else {
+    fetchFromGitHub();
+  }
+});
+
 /* =========================================================================
    UPGRADED HIGH-CONTRAST EXPORT PHOTO GENERATOR
    ========================================================================= */
@@ -462,24 +748,18 @@ const PHOTO_COLOR = {
   white: '#ffffff',
   ink: '#241710',
   muted: '#695649',
-  
-  // Header & Card Title (Royal Saffron / Maroon)
   accent: '#9a3e1b',
   accentDark: '#6e260c',
   accentSoft: '#fbd5b5',
   accentPale: '#fff3e6',
   accentBorder: '#e8c4a6',
   line: '#decbb6',
-
-  // Villages (Rich Emerald Green)
   villageBg: '#f0fdf4',
   villageRail: '#dcfce7',
   villageInk: '#14532d',
   villageLine: '#bbf7d0',
   villageChip: '#ffffff',
   villageChipBorder: '#86efac',
-
-  // Saints (Deep Royal Navy Blue)
   saintBg: '#eff6ff',
   saintRail: '#dbeafe',
   saintInk: '#1e3a8a',
@@ -487,26 +767,13 @@ const PHOTO_COLOR = {
   saintChip: '#ffffff',
   saintChipBorder: '#93c5fd',
   saintText: '#172554',
-
   notesBg: '#fffbeb',
   notesText: '#78350f'
 };
 
-function photoFont(size, weight = 400) {
-  return `${weight} ${size}px ${PHOTO_FONT}`;
-}
-
-function photoRounded(ctx, x, y, w, h, r, color) {
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, r);
-  ctx.fill();
-}
-
-function photoRule(ctx, x, y, w, color = PHOTO_COLOR.line) {
-  ctx.fillStyle = color;
-  ctx.fillRect(x, y, w, 1.5);
-}
+function photoFont(size, weight = 400) { return `${weight} ${size}px ${PHOTO_FONT}`; }
+function photoRounded(ctx, x, y, w, h, r, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+function photoRule(ctx, x, y, w, color = PHOTO_COLOR.line) { ctx.fillStyle = color; ctx.fillRect(x, y, w, 1.5); }
 
 function photoWrap(ctx, value, maxWidth) {
   const output = [];
@@ -570,8 +837,7 @@ function photoSaintLayout(ctx, names, width) {
 
 function photoBuildLayout(ctx) {
   const rows = state.sections.map((section, index) => ({
-    section,
-    index,
+    section, index,
     villages: selectedFor('villages', section.id),
     saints: selectedFor('saints', section.id)
   })).filter(row => row.villages.length || row.saints.length);
@@ -587,13 +853,10 @@ function photoBuildLayout(ctx) {
     const sectionTitle = gu(row.section.name);
     const titleLines = photoWrap(ctx, sectionTitle, innerW - 330);
     const headerH = Math.max(72, 16 + titleLines.length * 42 + 12);
-    
     const villageLayout = row.villages.length ? photoVillageLayout(ctx, row.villages, contentW) : null;
     const villageH = villageLayout ? Math.max(72, villageLayout.height + 28) : 0;
-    
     const saintLayout = row.saints.length ? photoSaintLayout(ctx, row.saints, contentW) : null;
     const saintH = saintLayout ? Math.max(72, saintLayout.height + 24) : 0;
-    
     let notes = null, notesH = 0;
     const noteText = (row.section.notes || '').trim();
     if (noteText) {
@@ -601,33 +864,13 @@ function photoBuildLayout(ctx) {
       notes = photoWrap(ctx, 'નોંધ : ' + gu(noteText), innerW - 44);
       notesH = notes.length * 33 + 22;
     }
-
     const cardH = headerH + villageH + saintH + notesH;
-    cards.push({
-      ...row,
-      sectionTitle,
-      x: PHOTO_PAD,
-      y,
-      w: innerW,
-      h: cardH,
-      titleLines,
-      headerH,
-      villageH,
-      saintH,
-      notesH,
-      notes,
-      villageLayout,
-      saintLayout,
-      labelWidth,
-      contentW
-    });
+    cards.push({ ...row, sectionTitle, x: PHOTO_PAD, y, w: innerW, h: cardH, titleLines, headerH, villageH, saintH, notesH, notes, villageLayout, saintLayout, labelWidth, contentW });
     y += cardH + 16;
   }
 
   return {
-    rows,
-    cards,
-    height: Math.ceil(y + 44), // Extra space for clean footer
+    rows, cards, height: Math.ceil(y + 44),
     totalVillages: rows.reduce((n, r) => n + r.villages.length, 0),
     totalSaints: rows.reduce((n, r) => n + r.saints.length, 0)
   };
@@ -640,127 +883,77 @@ function photoDrawTableRow(ctx, card, y, h, kind) {
   const ink = isVillage ? PHOTO_COLOR.villageInk : PHOTO_COLOR.saintInk;
   const edge = isVillage ? PHOTO_COLOR.villageLine : PHOTO_COLOR.saintLine;
 
-  ctx.fillStyle = bg;
-  ctx.fillRect(card.x + 1, y, card.w - 2, h);
-  
-  ctx.fillStyle = rail;
-  ctx.fillRect(card.x + 1, y, card.labelWidth, h);
-  
-  ctx.fillStyle = edge;
-  ctx.fillRect(card.x + card.labelWidth + 1, y, 2, h);
-
-  ctx.fillStyle = ink;
-  ctx.font = photoFont(26, 800);
+  ctx.fillStyle = bg; ctx.fillRect(card.x + 1, y, card.w - 2, h);
+  ctx.fillStyle = rail; ctx.fillRect(card.x + 1, y, card.labelWidth, h);
+  ctx.fillStyle = edge; ctx.fillRect(card.x + card.labelWidth + 1, y, 2, h);
+  ctx.fillStyle = ink; ctx.font = photoFont(26, 800);
   ctx.fillText(isVillage ? 'ગામડાં' : 'સંતો', card.x + 20, y + 18);
   photoRule(ctx, card.x + 1, y, card.w - 2, edge);
 }
 
 function drawPhoto(ctx, layout) {
-  // Background
-  ctx.fillStyle = PHOTO_COLOR.page;
-  ctx.fillRect(0, 0, PHOTO_W, layout.height);
-
-  // Top Header Banner
+  ctx.fillStyle = PHOTO_COLOR.page; ctx.fillRect(0, 0, PHOTO_W, layout.height);
   const headerW = PHOTO_W - PHOTO_PAD * 2;
   photoRounded(ctx, PHOTO_PAD, 24, headerW, 128, 16, PHOTO_COLOR.white);
-  ctx.strokeStyle = PHOTO_COLOR.accentBorder;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.roundRect(PHOTO_PAD + 0.5, 24.5, headerW - 1, 127, 16);
-  ctx.stroke();
-
-  // Left Accent Strip on Header
+  ctx.strokeStyle = PHOTO_COLOR.accentBorder; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(PHOTO_PAD + 0.5, 24.5, headerW - 1, 127, 16); ctx.stroke();
   photoRounded(ctx, PHOTO_PAD, 24, 9, 128, [16, 0, 0, 16], PHOTO_COLOR.accent);
 
-  ctx.fillStyle = PHOTO_COLOR.accent;
-  ctx.font = photoFont(20, 800);
+  ctx.fillStyle = PHOTO_COLOR.accent; ctx.font = photoFont(20, 800);
   ctx.fillText('॥ શ્રી સ્વામિનારાયણો વિજયતે ॥', PHOTO_PAD + 26, 35);
-
-  ctx.fillStyle = PHOTO_COLOR.ink;
-  ctx.font = photoFont(42, 800);
+  ctx.fillStyle = PHOTO_COLOR.ink; ctx.font = photoFont(42, 800);
   ctx.fillText('સંત વિચરણ વિભાગો', PHOTO_PAD + 26, 62);
-
-  ctx.fillStyle = PHOTO_COLOR.muted;
-  ctx.font = photoFont(21, 600);
+  ctx.fillStyle = PHOTO_COLOR.muted; ctx.font = photoFont(21, 600);
   ctx.fillText('ગામડાં અને સંતોની વિભાગવાર ફાળવણી યાદી', PHOTO_PAD + 27, 113);
 
-  // Summary Pill on Right of Header
   const badgeW = 250;
   const badgeX = PHOTO_W - PHOTO_PAD - badgeW - 18;
   photoRounded(ctx, badgeX, 44, badgeW, 86, 12, PHOTO_COLOR.accentPale);
-  ctx.strokeStyle = PHOTO_COLOR.accentBorder;
-  ctx.lineWidth = 1.2;
-  ctx.beginPath();
-  ctx.roundRect(badgeX + 0.5, 44.5, badgeW - 1, 85, 12);
-  ctx.stroke();
+  ctx.strokeStyle = PHOTO_COLOR.accentBorder; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.roundRect(badgeX + 0.5, 44.5, badgeW - 1, 85, 12); ctx.stroke();
 
-  ctx.fillStyle = PHOTO_COLOR.accentDark;
-  ctx.font = photoFont(26, 800);
+  ctx.fillStyle = PHOTO_COLOR.accentDark; ctx.font = photoFont(26, 800);
   ctx.fillText('કુલ ' + gu(layout.rows.length) + ' વિભાગ', badgeX + 18, 54);
-
-  ctx.fillStyle = PHOTO_COLOR.ink;
-  ctx.font = photoFont(19, 700);
+  ctx.fillStyle = PHOTO_COLOR.ink; ctx.font = photoFont(19, 700);
   ctx.fillText(gu(layout.totalVillages) + ' ગામડાં  •  ' + gu(layout.totalSaints) + ' સંતો', badgeX + 18, 94);
 
-  // Division Cards
   for (const card of layout.cards) {
     ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(card.x, card.y, card.w, card.h, 15);
-    ctx.clip();
+    ctx.beginPath(); ctx.roundRect(card.x, card.y, card.w, card.h, 15); ctx.clip();
+    ctx.fillStyle = PHOTO_COLOR.white; ctx.fillRect(card.x, card.y, card.w, card.h);
+    ctx.fillStyle = PHOTO_COLOR.accentPale; ctx.fillRect(card.x, card.y, card.w, card.headerH);
+    ctx.fillStyle = PHOTO_COLOR.accent; ctx.fillRect(card.x, card.y, 6, card.headerH);
 
-    ctx.fillStyle = PHOTO_COLOR.white;
-    ctx.fillRect(card.x, card.y, card.w, card.h);
-
-    // Card Header
-    ctx.fillStyle = PHOTO_COLOR.accentPale;
-    ctx.fillRect(card.x, card.y, card.w, card.headerH);
-    ctx.fillStyle = PHOTO_COLOR.accent;
-    ctx.fillRect(card.x, card.y, 6, card.headerH);
-
-    // Number Badge
     photoRounded(ctx, card.x + 18, card.y + 14, 48, 44, 10, PHOTO_COLOR.accent);
-    ctx.fillStyle = PHOTO_COLOR.white;
-    ctx.font = photoFont(24, 800);
+    ctx.fillStyle = PHOTO_COLOR.white; ctx.font = photoFont(24, 800);
     ctx.fillText(gu(String(card.index + 1).padStart(2, '0')), card.x + 26, card.y + 21);
 
-    // Section Title
-    ctx.fillStyle = PHOTO_COLOR.accentDark;
-    ctx.font = photoFont(35, 800);
+    ctx.fillStyle = PHOTO_COLOR.accentDark; ctx.font = photoFont(35, 800);
     card.titleLines.forEach((title, j) => ctx.fillText(title, card.x + 80, card.y + 16 + j * 42));
 
-    // Card Right Stats Pill
     const stats = gu(card.villages.length) + ' ગામડાં  •  ' + gu(card.saints.length) + ' સંતો';
     ctx.font = photoFont(20, 700);
     const statsW = ctx.measureText(stats).width + 24;
     const statsX = card.x + card.w - statsW - 18;
     photoRounded(ctx, statsX, card.y + 18, statsW, 36, 8, PHOTO_COLOR.white);
-    ctx.fillStyle = PHOTO_COLOR.accentDark;
-    ctx.fillText(stats, statsX + 12, card.y + 24);
+    ctx.fillStyle = PHOTO_COLOR.accentDark; ctx.fillText(stats, statsX + 12, card.y + 24);
 
     let y = card.y + card.headerH;
     const contentX = card.x + card.labelWidth + 18;
 
-    // Villages Row
     if (card.villageLayout) {
       photoDrawTableRow(ctx, card, y, card.villageH, 'villages');
       for (const tag of card.villageLayout.items) {
         const tx = contentX + tag.x, ty = y + 14 + tag.y;
         photoRounded(ctx, tx, ty, tag.w, tag.h, 9, PHOTO_COLOR.villageChip);
-        ctx.strokeStyle = PHOTO_COLOR.villageChipBorder;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.roundRect(tx + 0.5, ty + 0.5, tag.w - 1, tag.h - 1, 9);
-        ctx.stroke();
-
-        ctx.fillStyle = PHOTO_COLOR.villageInk;
-        ctx.font = photoFont(28, 700);
+        ctx.strokeStyle = PHOTO_COLOR.villageChipBorder; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(tx + 0.5, ty + 0.5, tag.w - 1, tag.h - 1, 9); ctx.stroke();
+        ctx.fillStyle = PHOTO_COLOR.villageInk; ctx.font = photoFont(28, 700);
         tag.lines.forEach((text, j) => ctx.fillText(text, tx + 16, ty + 8 + j * 38));
       }
       y += card.villageH;
     }
 
-    // Saints Row
     if (card.saintLayout) {
       photoDrawTableRow(ctx, card, y, card.saintH, 'saints');
       const grid = card.saintLayout;
@@ -770,21 +963,13 @@ function drawPhoto(ctx, layout) {
           const entry = row.entries[c];
           const x = contentX + c * (grid.colW + grid.gap);
           const w = row.paired ? grid.colW : grid.width;
-
           photoRounded(ctx, x, yy, w - 2, row.h, 9, PHOTO_COLOR.saintChip);
-          ctx.strokeStyle = PHOTO_COLOR.saintChipBorder;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.roundRect(x + 0.5, yy + 0.5, w - 3, row.h - 1, 9);
-          ctx.stroke();
-
+          ctx.strokeStyle = PHOTO_COLOR.saintChipBorder; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.roundRect(x + 0.5, yy + 0.5, w - 3, row.h - 1, 9); ctx.stroke();
           const textY = yy + Math.max(9, (row.h - entry.lines.length * 39) / 2);
-          ctx.fillStyle = PHOTO_COLOR.saintInk;
-          ctx.font = photoFont(22, 800);
+          ctx.fillStyle = PHOTO_COLOR.saintInk; ctx.font = photoFont(22, 800);
           ctx.fillText(gu(entry.index + 1) + '.', x + 13, textY + 3);
-
-          ctx.fillStyle = PHOTO_COLOR.saintText;
-          ctx.font = photoFont(29, 700);
+          ctx.fillStyle = PHOTO_COLOR.saintText; ctx.font = photoFont(29, 700);
           entry.lines.forEach((line, j) => ctx.fillText(line, x + 44, textY + j * 39));
         }
         yy += row.h + 8;
@@ -792,29 +977,21 @@ function drawPhoto(ctx, layout) {
       y += card.saintH;
     }
 
-    // Notes Row
     if (card.notes) {
-      ctx.fillStyle = PHOTO_COLOR.notesBg;
-      ctx.fillRect(card.x + 1, y, card.w - 2, card.notesH);
+      ctx.fillStyle = PHOTO_COLOR.notesBg; ctx.fillRect(card.x + 1, y, card.w - 2, card.notesH);
       photoRule(ctx, card.x + 1, y, card.w - 2, '#fde68a');
-      ctx.fillStyle = PHOTO_COLOR.notesText;
-      ctx.font = photoFont(23, 600);
+      ctx.fillStyle = PHOTO_COLOR.notesText; ctx.font = photoFont(23, 600);
       card.notes.forEach((line, j) => ctx.fillText(line, card.x + 20, y + 10 + j * 33));
     }
 
     ctx.restore();
-    ctx.strokeStyle = PHOTO_COLOR.line;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.roundRect(card.x + 0.8, card.y + 0.8, card.w - 1.6, card.h - 1.6, 15);
-    ctx.stroke();
+    ctx.strokeStyle = PHOTO_COLOR.line; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.roundRect(card.x + 0.8, card.y + 0.8, card.w - 1.6, card.h - 1.6, 15); ctx.stroke();
   }
 
-  // Bottom Footer Date Stamp
   const today = new Date();
   const dateStr = gu(`${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`);
-  ctx.fillStyle = PHOTO_COLOR.muted;
-  ctx.font = photoFont(18, 600);
+  ctx.fillStyle = PHOTO_COLOR.muted; ctx.font = photoFont(18, 600);
   const footerLeft = 'સંત વિચરણ આયોજન';
   const footerRight = 'તારીખ : ' + dateStr;
   ctx.fillText(footerLeft, PHOTO_PAD + 6, layout.height - 32);
@@ -853,6 +1030,8 @@ async function exportPhoto(){
  finally{button.disabled=false;button.innerHTML=label;}
 }
 
+document.getElementById('syncSaveBtn').addEventListener('click', () => pushToGitHub(false));
+document.getElementById('reloadGithubBtn').addEventListener('click', fetchFromGitHub);
 document.getElementById('addBtn').addEventListener('click',addSection);
 document.getElementById('imageBtn').addEventListener('click',exportPhoto);
 document.getElementById('pickerSearch').addEventListener('input',()=>{document.getElementById('pickerList').scrollTop=0;renderPickerList();});
@@ -861,8 +1040,11 @@ document.getElementById('closePicker').addEventListener('click',closePicker);
 document.getElementById('savePicker').addEventListener('click',savePicker);
 backdrop.addEventListener('mousedown',event=>{if(event.target===backdrop)closePicker();});
 document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){
+   if(!settingsBackdrop.hidden){closeSettings();return;}
+   if(picker){event.preventDefault();closePicker();}
+ }
  if(!picker)return;
- if(event.key==='Escape'){event.preventDefault();closePicker();}
  if(event.key==='Tab'){
   const focusable=Array.from(backdrop.querySelectorAll('button:not([disabled]),input:not([disabled])')).filter(node=>node.getClientRects().length);
   if(!focusable.length)return;
@@ -871,7 +1053,10 @@ document.addEventListener('keydown',event=>{
   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
  }
 });
+
+loadGhConfig();
 render();
+fetchFromGitHub();
 </script>
 </body>
 </html>
